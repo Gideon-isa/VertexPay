@@ -1,6 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 
-namespace VertextPay.Common.Domain;
+namespace VertexPay.Common.Domain;
 
 public abstract class Entity<TKey> where TKey : notnull
 {

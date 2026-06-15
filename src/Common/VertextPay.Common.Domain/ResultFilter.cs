@@ -1,4 +1,4 @@
-﻿namespace VertextPay.Common.Domain;
+﻿namespace VertexPay.Common.Domain;
 
 public class ResultFilter
 {

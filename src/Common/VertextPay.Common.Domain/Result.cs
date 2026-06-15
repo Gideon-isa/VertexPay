@@ -1,7 +1,7 @@
 ﻿using System.Diagnostics.CodeAnalysis;
-using VertextPay.Common.Domain.Error;
+using VertexPay.Common.Domain.Error;
 
-namespace VertextPay.Common.Domain;
+namespace VertexPay.Common.Domain;
 
 public class Result
 {
@@ -25,10 +25,9 @@ public class Result
 
     public static Result Success() => new(true, DomainError.None);
 
+    public static Result Failure(DomainError error) => new(false, error);
     public static Result<TValue> Success<TValue>(TValue value) =>
         new(value, true, DomainError.None);
-
-    public static Result Failure(DomainError error) => new(false, error);
 
     public static Result<TValue> Failure<TValue>(DomainError error) =>
         new(default, false, error);
@@ -36,7 +35,7 @@ public class Result
 
 public class Result<TValue> : Result
 {
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Style", "IDE0032")]
+    [SuppressMessage("Style", "IDE0032")]
     private readonly TValue? _value;
 
     public Result(TValue? value, bool isSuccess, DomainError error)
@@ -51,7 +50,7 @@ public class Result<TValue> : Result
         : throw new InvalidOperationException("The value of a failure result can't be accessed.");
 
     public static implicit operator Result<TValue>(TValue? value) =>
-        value is not null ? Success(value) : Failure<TValue>(DomainError.NullValue);
+        value is not null ? Success<TValue>(value) : Failure<TValue>(DomainError.NullValue);
 
     public static Result<TValue> ValidationFailure(DomainError error) =>
         new(default, false, error);

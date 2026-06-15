@@ -1,4 +1,4 @@
-﻿namespace VertextPay.Common.Domain.Event;
+﻿namespace VertexPay.Common.Domain.Event;
 
 public abstract class DomainEvent : IDomainEvent
 {

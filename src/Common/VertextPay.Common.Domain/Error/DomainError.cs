@@ -1,4 +1,4 @@
-﻿namespace VertextPay.Common.Domain.Error;
+﻿namespace VertexPay.Common.Domain.Error;
 
 public record DomainError
 {

@@ -7,10 +7,16 @@
   <Folder Name="/src/" />
   <Folder Name="/src/API/" />
   <Folder Name="/src/Common/">
-    <Project Path="src/Common/VertextPay.Common.Domain/VertextPay.Common.Domain.csproj" Id="c4ecf847-aae1-40b8-a2e6-29264b631c33" />
+    <Project Path="src/Common/VertexPay.Common.Application/VertexPay.Common.Application.csproj" Id="8cc38ce2-3b15-420e-a229-fa89d9bb2a4e" />
+    <Project Path="src/Common/VertexPay.Common.Infrastructure/VertexPay.Common.Infrastructure.csproj" Id="28100358-a351-446f-96a7-8bb332dbf6b3" />
+    <Project Path="src/Common/VertextPay.Common.Domain/VertexPay.Common.Domain.csproj" Id="c4ecf847-aae1-40b8-a2e6-29264b631c33" />
   </Folder>
   <Folder Name="/src/Modules/" />
   <Folder Name="/src/Modules/Users/">
-    <Project Path="src/Modules/Vertex.Modules.User.Domain/VertexPay.Modules.User.Domain.csproj" Id="d8783648-4895-4955-8a7e-b85741af61e5" />
+    <Project Path="src/Modules/Users/VertexPay.Modules.Users.Application/VertexPay.Modules.Users.Application.csproj" Id="de76b019-7810-4716-9702-1edaa468f75d" />
+    <Project Path="src/Modules/Users/VertexPay.Modules.Users.Domain/VertexPay.Modules.Users.Domain.csproj" Id="84a95682-81ab-43d2-a874-31a1fd9cd24b" />
+    <Project Path="src/Modules/Users/VertexPay.Modules.Users.Infrastructure/VertexPay.Modules.Users.Infrastructure.csproj" Id="97b01e7c-6e51-40b4-b334-c31b2bba0c2f" />
+    <Project Path="src/Modules/Users/VertexPay.Modules.Users.IntegrationEvents/VertexPay.Modules.Users.IntegrationEvents.csproj" Id="51669c28-fd01-4d23-a170-ce64e8b22d59" />
+    <Project Path="src/Modules/Users/VertexPay.Modules.Users.Presentation/VertexPay.Modules.Users.Presentation.csproj" Id="cdc87637-9f1f-4ef3-ae82-fcea19fb3be5" />
   </Folder>
 </Solution>
