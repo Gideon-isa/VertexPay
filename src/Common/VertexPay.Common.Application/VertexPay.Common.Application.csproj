@@ -10,4 +10,8 @@
     <Folder Include="Messaging\Publisher\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\VertextPay.Common.Domain\VertexPay.Common.Domain.csproj" />
+  </ItemGroup>
+
 </Project>

@@ -1,0 +1,53 @@
+using Serilog;
+using VertexPay.Api.Extensions;
+using VertexPay.Api.Middleware;
+using VertexPay.Common.Infrastructure;
+using VertexPay.Common.Infrastructure.EventBus;
+using Wolverine;
+
+WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+
+builder.Host.UseSerilog((context, loggerConfig) => loggerConfig
+    .ReadFrom.Configuration(context.Configuration));
+
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
+
+
+builder.Services.AddOpenApiDocumentation(builder.Configuration);
+
+string databaseConnectionString = builder.Configuration.GetConnectionString("Database")!;
+string redisConnectionString = builder.Configuration.GetConnectionString("Cache")!;
+
+RabbitMqSettings rabbitMqSettings = builder
+    .Configuration
+    .GetSection(nameof(RabbitMqSettings))
+    .Get<RabbitMqSettings>()!;
+
+builder.Services.AddInfrastructure(
+    builder, 
+    rabbitMqSettings, 
+    "test", 
+    databaseConnectionString, 
+    redisConnectionString);
+
+WebApplication app = builder.Build();
+
+app.UseExceptionHandler();
+
+// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.UseOpenApiDocumentation();
+}
+
+app.UseHttpsRedirection();
+
+app.UseAuthentication();
+
+app.UseAuthorization();
+
+await app.RunAsync();

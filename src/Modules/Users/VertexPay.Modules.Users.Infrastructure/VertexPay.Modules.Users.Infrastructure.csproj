@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\VertexPay.Common.Infrastructure\VertexPay.Common.Infrastructure.csproj" />
+  </ItemGroup>
+
 </Project>

@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+	<FrameworkReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="AspNetCore.HealthChecks.NpgSql" Version="8.0.2" />
     <PackageReference Include="AspNetCore.HealthChecks.Rabbitmq" Version="8.0.2" />
     <PackageReference Include="AspNetCore.HealthChecks.Redis" Version="8.0.1" />
@@ -24,6 +25,13 @@
     <PackageReference Include="OpenTelemetry.Instrumentation.StackExchangeRedis" Version="1.15.1-beta.2" />
     <PackageReference Include="Quartz.Extensions.Hosting" Version="3.18.1" />
     <PackageReference Include="Scrutor" Version="7.0.0" />
+    <PackageReference Include="WolverineFx" Version="6.10.0" />
+    <PackageReference Include="WolverineFx.RabbitMQ" Version="6.10.0" />
+    <PackageReference Include="WolverineFx.RuntimeCompilation" Version="6.10.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VertexPay.Common.Application\VertexPay.Common.Application.csproj" />
   </ItemGroup>
 
 </Project>
