@@ -11,6 +11,7 @@
   <Folder Name="/src/Common/">
     <Project Path="src/Common/VertexPay.Common.Application/VertexPay.Common.Application.csproj" Id="8cc38ce2-3b15-420e-a229-fa89d9bb2a4e" />
     <Project Path="src/Common/VertexPay.Common.Infrastructure/VertexPay.Common.Infrastructure.csproj" Id="28100358-a351-446f-96a7-8bb332dbf6b3" />
+    <Project Path="src/Common/VertexPay.Common.Presentation/VertexPay.Common.Presentation.csproj" Id="841e4405-5c28-4b70-a98a-f550fa83c61f" />
     <Project Path="src/Common/VertextPay.Common.Domain/VertexPay.Common.Domain.csproj" Id="c4ecf847-aae1-40b8-a2e6-29264b631c33" />
   </Folder>
   <Folder Name="/src/Modules/" />

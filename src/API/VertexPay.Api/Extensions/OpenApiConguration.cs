@@ -15,7 +15,7 @@ internal static class OpenApiConguration
 {
     internal static IServiceCollection AddOpenApiDocumentation(this IServiceCollection services, IConfiguration config)
     {
-        SwaggerSettings? swaggerSettings = config.GetSection(nameof(SwaggerSettings)).Get<SwaggerSettings>();
+        SwaggerSettings swaggerSettings = config.GetSection(nameof(SwaggerSettings)).Get<SwaggerSettings>()!;
         services.AddEndpointsApiExplorer();
 
         // Versioning
@@ -23,43 +23,34 @@ internal static class OpenApiConguration
         {
             options.AssumeDefaultVersionWhenUnspecified = true;
             options.DefaultApiVersion = new ApiVersion(1, 0);
-            options.ApiVersionReader = new UrlSegmentApiVersionReader();
-        })
-        .AddApiExplorer(options =>
-        {
-            options.GroupNameFormat = "'v'VVV";
-            options.SubstituteApiVersionInUrl = true;
+            options.ReportApiVersions = true;
         });
 
-        IApiVersionDescriptionProvider provider = services.BuildServiceProvider().GetRequiredService<IApiVersionDescriptionProvider>();
-
-        foreach (ApiVersionDescription description in provider.ApiVersionDescriptions)
+        services.AddOpenApiDocument(document =>
         {
-            services.AddOpenApiDocument((document, serviceProvider) =>
-            {
-                document.SchemaSettings.UseXmlDocumentation = true;
-                document.DocumentName = description.GroupName;
-                document.ApiGroupNames = new[] { description.GroupName };
-                document.SchemaSettings.SchemaNameGenerator = new CustomSchemaNameGenerator();
+            document.DocumentName = "v1";
 
-                // apply shared configuration
-                ConfigureDocument(document, swaggerSettings!);
+            document.SchemaSettings.UseXmlDocumentation = true;
+            document.SchemaSettings.SchemaNameGenerator =
+                new CustomSchemaNameGenerator();
 
-                // apply version-specific configuration
-                document.PostProcess = doc =>
-                {
-                    doc.Info.Version = description.ApiVersion.ToString();
-                };
-            });
-        }
+            ConfigureDocument(document, swaggerSettings);
+
+        });
+
         return services;
+
     }
 
-    public static IApplicationBuilder UseOpenApiDocumentation(this IApplicationBuilder app)
+    public static IApplicationBuilder UseOpenApiDocumentation(
+        this IApplicationBuilder app)
     {
         app.UseOpenApi();
+
         app.UseSwaggerUi(options =>
         {
+            options.DocumentTitle = "VertexPay API";
+
             options.DefaultModelsExpandDepth = -1;
             options.DocExpansion = "none";
             options.TagsSorter = "alpha";
@@ -67,6 +58,7 @@ internal static class OpenApiConguration
 
         return app;
     }
+
 
     #region Private Methods
     private static void ConfigureDocument(AspNetCoreOpenApiDocumentGeneratorSettings document, SwaggerSettings swaggerSettings)

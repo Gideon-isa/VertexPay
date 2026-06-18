@@ -8,6 +8,12 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\Common\VertexPay.Common.Infrastructure\VertexPay.Common.Infrastructure.csproj" />
+    <ProjectReference Include="..\VertexPay.Modules.Users.Application\VertexPay.Modules.Users.Application.csproj" />
+    <ProjectReference Include="..\VertexPay.Modules.Users.Presentation\VertexPay.Modules.Users.Presentation.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Database\Migrations\" />
   </ItemGroup>
 
 </Project>

@@ -9,11 +9,11 @@
       "BatchSize": 20
     },
     "KeyCloak": {
-      "AdminUrl": "http://evently.identity:8080/admin/realms/evently/",
-      "TokenUrl": "http://evently.identity:8080/realms/evently/protocol/openid-connect/token",
-      "ConfidentialClientId": "evently-confidential-client",
-      "ConfidentialClientSecret": "y4QJ1M29DAO93wFNNpKhid0RGXUwF7hL",
-      "PublicClientId": "evently-public-client"
+      "AdminUrl": "http://vertexpay.identity:8080/admin/realms/vertexpay/",
+      "TokenUrl": "http://vertexpay.identity:8080/realms/vertexpay/protocol/openid-connect/token",
+      "ConfidentialClientId": "vertexpay-confidential-client",
+      "ConfidentialClientSecret": "1yaktTWtVDoet7zTBItXv5qBXAJroN1g",
+      "PublicClientId": "vertexpay-public-client"
     }
   }
 }

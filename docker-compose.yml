@@ -31,7 +31,7 @@ services:
       timeout: 5s
       retries: 10 
 
-  evently.identity:
+  vertexpay.identity:
     image: quay.io/keycloak/keycloak:26.5.7
     container_name: VertexPay.Identity
     command: start-dev #--import-realm
@@ -45,7 +45,7 @@ services:
     ports:
       - 18081:8080
 
-  evently.seq:
+  vertexpay.seq:
     image: datalust/seq:latest
     container_name: VertexPay.Seq   
     environment:
@@ -57,14 +57,14 @@ services:
     volumes:
       - ./.containers/seq:/data
   
-  evently.redis:
+  vertexpay.redis:
     image: redis:8.6.2  
     container_name: VertexPay.Redis
     restart: always
     ports:
       - 6379:6379
   
-  evently.jaeger:
+  vertexpay.jaeger:
     image: jaegertracing/all-in-one:1.76.0
     container_name: VertexPay.Jaeger
     ports:
@@ -72,7 +72,7 @@ services:
       - 4318:4318    # OTLP HTTP
       - 16686:16686  # UI 
 
-  evently.queue:
+  vertexpay.queue:
     image: rabbitmq:4.3.1-management-alpine
     container_name: Vertex.Queue
     hostname: vertexpay-queue

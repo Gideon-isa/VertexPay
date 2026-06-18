@@ -1,6 +1,4 @@
-﻿using VertexPay.Common.Domain.Error;
-
-namespace VertexPay.Common.Domain;
+﻿namespace VertexPay.Common.Domain;
 
 public sealed record ValidationError : DomainError
 {

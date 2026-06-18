@@ -1,5 +1,4 @@
 ﻿using System.Diagnostics.CodeAnalysis;
-using VertexPay.Common.Domain.Error;
 
 namespace VertexPay.Common.Domain;
 

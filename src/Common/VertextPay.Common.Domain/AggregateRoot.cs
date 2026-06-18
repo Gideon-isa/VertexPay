@@ -1,6 +1,4 @@
-﻿using VertexPay.Common.Domain.Event;
-
-namespace VertexPay.Common.Domain;
+﻿namespace VertexPay.Common.Domain;
 
 public abstract class AggregateRoot<TKey> : Entity<TKey> where TKey : notnull
 {

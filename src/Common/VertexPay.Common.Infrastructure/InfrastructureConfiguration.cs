@@ -25,9 +25,7 @@ public static class InfrastructureConfiguration
 {
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Major Code Smell", "S125:Sections of code should not be commented out", Justification = "<Pending>")]
     public static IServiceCollection AddInfrastructure(
-        this IServiceCollection services, 
-        IHostApplicationBuilder hostBuilder, 
-        RabbitMqSettings rabbitMqSettings, 
+        this IServiceCollection services,  
         string serviceName,
         string databaseConnectionString,
         string redisConnectionString)
@@ -62,17 +60,22 @@ public static class InfrastructureConfiguration
         services.TryAddSingleton<ICacheService, CacheService>();
         services.TryAddScoped<IEventBus, EventBus.EventBus>();
 
-        hostBuilder.UseWolverine(option =>
-        {
-            option.UseRuntimeCompilation();
-            option.UseRabbitMq(conn =>      
-            {
-                conn.HostName = rabbitMqSettings.Host;
-                conn.Port = int.Parse(rabbitMqSettings.Port, CultureInfo.InvariantCulture);
-                conn.UserName = rabbitMqSettings.UserName;
-                conn.Password = rabbitMqSettings.Password;
-            });
-        });
+        //hostBuilder.UseWolverine(option =>
+        //{
+        //    option.Discovery.IncludeAssembly(typeof(RegisterUserHandler).Assembly);
+        //    option.Durability.MessageStorageSchemaName = "wolverine";
+        //    option.MultipleHandlerBehavior = MultipleHandlerBehavior.Separated;
+        //    option.Durability.MessageIdentity = MessageIdentity.IdAndDestination;
+
+        //    option.UseRuntimeCompilation();
+        //    option.UseRabbitMq(conn =>      
+        //    {
+        //        conn.HostName = rabbitMqSettings.Host;
+        //        conn.Port = int.Parse(rabbitMqSettings.Port, CultureInfo.InvariantCulture);
+        //        conn.UserName = rabbitMqSettings.UserName;
+        //        conn.Password = rabbitMqSettings.Password;
+        //    });
+        //});
 
         services.AddOpenTelemetry()
                 .ConfigureResource(resource => resource.AddService(serviceName))

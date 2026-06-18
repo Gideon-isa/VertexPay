@@ -1,4 +1,4 @@
-﻿using VertexPay.Common.Domain.Error;
+﻿using VertexPay.Common.Domain;
 
 namespace VertexPay.Common.Application.Exceptions;
 
