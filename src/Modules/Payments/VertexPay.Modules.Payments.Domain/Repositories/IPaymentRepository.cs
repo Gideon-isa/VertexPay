@@ -1,0 +1,19 @@
+﻿using VertexPay.Modules.Payments.Domain.Entities;
+using VertexPay.Modules.Payments.Domain.Enum;
+
+namespace VertexPay.Modules.Payments.Domain.Repositories;
+
+public interface IPaymentRepository
+{
+    Task<Payment?> GetByIdAsync(Guid paymentId, CancellationToken cancellationToken = default);
+
+    Task<Payment?> GetByTransactionIdAsync(Guid transactionId, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Used to resolve an inbound webhook back to the Payment it concerns, after
+    /// signature verification and dedup have already happened in Infrastructure.
+    /// </summary>
+    Task<Payment?> GetByProviderReferenceAsync(PaymentProvider provider, string providerReference, CancellationToken cancellationToken = default);
+
+    void Insert(Payment payment);
+}

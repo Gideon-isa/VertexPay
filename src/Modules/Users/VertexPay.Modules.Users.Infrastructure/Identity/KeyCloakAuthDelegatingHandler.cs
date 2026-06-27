@@ -29,21 +29,10 @@ internal sealed partial class KeyCloakAuthDelegatingHandler(IOptions<KeyCloakOpt
             new("grant_type", "client_credentials")
         };
 
-        Console.WriteLine($"TokenUrl: {_options.TokenUrl}");
-        Console.WriteLine($"ClientId: {_options.ConfidentialClientId}");
-        Console.WriteLine($"Secret Length: {_options.ConfidentialClientSecret?.Length}");
-
-
         using var authRequestContent = new FormUrlEncodedContent(authRequestParameters);
         using var authRequest = new HttpRequestMessage(HttpMethod.Post, new Uri(_options.TokenUrl));
         authRequest.Content = authRequestContent;
         using HttpResponseMessage authorizationResponse = await base.SendAsync(authRequest,cancellation);
-        string body = await authorizationResponse.Content.ReadAsStringAsync(cancellation);
-        if (!authorizationResponse.IsSuccessStatusCode)
-        {
-            throw new Exception(
-                $"Keycloak failed. Status: {authorizationResponse.StatusCode}, Body: {body}");
-        }
         authorizationResponse.EnsureSuccessStatusCode();
         return await authorizationResponse.Content.ReadFromJsonAsync<AuthToken>(cancellation);
     }

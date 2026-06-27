@@ -1,4 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-
-
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\VertextPay.Common.Domain\VertexPay.Common.Domain.csproj" />
+  </ItemGroup>
 </Project>
