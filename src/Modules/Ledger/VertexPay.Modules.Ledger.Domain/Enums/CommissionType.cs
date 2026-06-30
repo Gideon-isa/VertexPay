@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace VertexPay.Modules.Ledger.Domain.Enums;
+﻿namespace VertexPay.Modules.Ledger.Domain.Enums;
 
 public enum CommissionType
 {

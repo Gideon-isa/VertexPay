@@ -38,8 +38,6 @@ public sealed class LedgerAccountReference : Entity<Guid>
             // ForWallet(...) for user wallet accounts since those require a reference id.
             throw new InvalidOperationException("Use ForWallet(walletId) for UserWallet accounts.");
         }
-
         return new LedgerAccountReference(type, referenceId: null);
     }
-
 }

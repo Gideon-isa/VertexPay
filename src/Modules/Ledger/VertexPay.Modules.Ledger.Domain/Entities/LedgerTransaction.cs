@@ -69,7 +69,7 @@ public sealed class LedgerTransaction : AggregateRoot<Guid>
         var ledgerTransaction = new LedgerTransaction(Guid.NewGuid(), businessTransactionId, DateTime.UtcNow, reversesLedgerTransactionId);
         DateTime postedAt = ledgerTransaction.CreatedAtUtc;
 
-        ledgerTransaction._entries.Add(new LedgerEntry(Guid.NewGuid(), debitAccount, LedgerEntryType.Debit, amount, ledgerTransaction.Id, postedAt));
+        ledgerTransaction._entries.Add(new LedgerEntry(Guid.NewGuid(), debitAccount, LedgerEntryType.Debit,  amount, ledgerTransaction.Id, postedAt));
         ledgerTransaction._entries.Add(new LedgerEntry(Guid.NewGuid(), creditAccount, LedgerEntryType.Credit, amount, ledgerTransaction.Id, postedAt));
 
         ledgerTransaction.Raise(new LedgerTransactionPostedDomainEvent(

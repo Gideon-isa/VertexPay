@@ -4,6 +4,10 @@ namespace VertexPay.Modules.Ledger.Domain;
 
 public interface ILedgerRepository
 {
+    Task AddAsync(LedgerTransaction transaction, CancellationToken cancellationToken = default);
+    Task AddRangeAsync(IEnumerable<LedgerTransaction> transactions, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<LedgerTransaction>> GetByBusinessTransactionIdAsync(Guid businessTransactionId, CancellationToken ct = default);
+
     Task<LedgerTransaction?> GetByIdAsync(Guid ledgerTransactionId, CancellationToken cancellationToken = default);
 
     /// <summary>
