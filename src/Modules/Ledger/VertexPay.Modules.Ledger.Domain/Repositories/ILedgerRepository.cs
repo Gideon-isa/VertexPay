@@ -1,6 +1,7 @@
-﻿using VertexPay.Modules.Ledger.Domain.Entities;
+﻿using VertexPay.Common.Domain.ValueObjects;
+using VertexPay.Modules.Ledger.Domain.Entities;
 
-namespace VertexPay.Modules.Ledger.Domain;
+namespace VertexPay.Modules.Ledger.Domain.Repositories;
 
 public interface ILedgerRepository
 {
@@ -16,10 +17,4 @@ public interface ILedgerRepository
     /// this is what backs Wallet's "balance retrieval (computed, not cached)" rule.
     /// </summary>
     Task<IReadOnlyList<LedgerEntry>> GetEntriesForAccountAsync(LedgerAccountReference account, CancellationToken cancellationToken = default);
-
-    /// <summary>
-    /// Append-only by design — there is intentionally no Update or Delete here.
-    /// </summary>
-    void Insert(LedgerTransaction ledgerTransaction);
-
 }

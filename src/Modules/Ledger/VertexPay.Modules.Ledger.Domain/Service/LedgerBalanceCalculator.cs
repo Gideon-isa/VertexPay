@@ -3,7 +3,7 @@ using VertexPay.Common.Domain.ValueObjects;
 using VertexPay.Modules.Ledger.Domain.Entities;
 using VertexPay.Modules.Ledger.Domain.Enums;
 
-namespace VertexPay.Modules.Ledger.Domain;
+namespace VertexPay.Modules.Ledger.Domain.Service;
 
 /// <summary>
 /// Computing a balance is domain logic (PRD §4.2: "Balance = SUM of all ledger credits

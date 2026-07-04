@@ -23,6 +23,8 @@ public sealed class VendingPostingPlanner
     {
         CommissionCalculation calc = policy.Calculate(grossAmount.Amount);
 
+        // Transaction 1: user pays the full gross amount to the provider's payable account.
+        // This is the "user → provider" leg — always happens, commission or not.
         Result<LedgerTransaction> fundingResult = LedgerTransaction.Create(
             businessTransactionId,
             debitAccount: userWalletAccount,
@@ -34,11 +36,16 @@ public sealed class VendingPostingPlanner
             return Result<LedgerTransaction>.Failure<VendingPostingPlan>(fundingResult.Error);
         }
 
+        // No commission configured as a non-zero amount? Skip transaction 2 entirely —
+        // there's nothing to carve out, and LedgerTransaction.Create rejects zero amounts.
         if (calc.CommissionAmount == 0)
         {
             return new VendingPostingPlan(fundingResult.Value, ComissionTransaction: null);
         }
 
+        // Transaction 2: redirect the commission slice out of what's payable to the
+        // provider, into VertexPay's own revenue account. Same BusinessTransactionId —
+        // both legs of this purchase correlate back to one business event.
         Result<Money> commissionMoney = Money.Create(calc.CommissionAmount, grossAmount.Currency);
 
         Result<LedgerTransaction> commissionResult = LedgerTransaction.Create(
@@ -55,13 +62,3 @@ public sealed class VendingPostingPlanner
         return new VendingPostingPlan(fundingResult.Value, commissionResult.Value);
     }
 }
-
-
-/// <summary>
-/// The output of planning — one or two LedgerTransactions ready to be persisted
-/// together. Not an entity, not persisted on its own; just a carrier between the
-/// domain service and the application handler.
-/// </summary>
-public sealed record VendingPostingPlan(
-    LedgerTransaction FundingTransaction, 
-    LedgerTransaction? ComissionTransaction);
