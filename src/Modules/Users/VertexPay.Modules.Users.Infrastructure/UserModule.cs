@@ -34,7 +34,7 @@ public static class UserModule
 
         services.AddInfrastructure(configuration);
 
-        services.AddEndpoints(Presentation.AssemblyReference.Assembly);
+        services.AddEndpoints(Presentation.UserPresentationAssemblyReference.PresentationAssembly);
 
         services.AddSingleton<IModuleMessagingConfiguration, UsersModuleMessagingConfiguration>();
 
@@ -79,7 +79,7 @@ public static class UserModule
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Style", "IDE0060:Remove unused parameter", Justification = "<Pending>")]
     private static void AddDomainEventHandlers(this IServiceCollection services)
     {
-        //Type[] domainEventHandlers = Application.AssemblyReference.Assembly
+        //Type[] domainEventHandlers = Application.UserPresentationAssemblyReference.ApplicationAssembly
         //    .GetTypes()
         //    .Where(t => t.IsAssignableTo(typeof(IDomainEventHandler)))
         //    .ToArray();
@@ -103,7 +103,7 @@ public static class UserModule
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Style", "IDE0060:Remove unused parameter", Justification = "<Pending>")]
     private static void AddIntegrationEventHandlers(this IServiceCollection services)
     {
-        //Type[] integrationEventHandlers = Presentation.AssemblyReference.Assembly
+        //Type[] integrationEventHandlers = Presentation.UserPresentationAssemblyReference.ApplicationAssembly
         //    .GetTypes()
         //    .Where(t => t.IsAssignableTo(typeof(IIntegrationEventHandler)))
         //    .ToArray();

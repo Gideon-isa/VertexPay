@@ -45,7 +45,7 @@ internal sealed partial class ProcessOutboxJob(IDbConnectionFactory dbConnection
 
                 using IServiceScope scope = serviceScopeFactory.CreateScope();
 
-                IEnumerable<IDomainEventHandler> domainEventHandlers = DomainEventHandlersFactory.GetHandlers(domainEvent.GetType(), scope.ServiceProvider, Application.AssemblyReference.Assembly);
+                IEnumerable<IDomainEventHandler> domainEventHandlers = DomainEventHandlersFactory.GetHandlers(domainEvent.GetType(), scope.ServiceProvider, Application.LedgerApplicationAssemblyReference.ApplicationAssembly);
                  
                 foreach (IDomainEventHandler domainEventHandler in domainEventHandlers)
                 {

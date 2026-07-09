@@ -19,7 +19,6 @@ builder.Host.UseSerilog((context, loggerConfig) => loggerConfig
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 
-
 builder.Services.AddOpenApiDocumentation(builder.Configuration);
 
 string databaseConnectionString = builder.Configuration.GetConnectionString("Database")!;
@@ -31,7 +30,8 @@ RabbitMqSettings rabbitMqSettings = builder
     .Get<RabbitMqSettings>()!;
 
 builder.Services.AddApplication([
-    VertexPay.Modules.Users.Application.AssemblyReference.Assembly,]);
+    VertexPay.Modules.Users.Application.UserApplicationAssemblyReference.ApplicationAssembly,
+    VertexPay.Modules.Ledger.Application.LedgerApplicationAssemblyReference.ApplicationAssembly]);
 
 builder.Services.AddUsersModule(builder.Configuration);
 

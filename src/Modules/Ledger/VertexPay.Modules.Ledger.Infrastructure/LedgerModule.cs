@@ -4,10 +4,12 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using VertexPay.Common.Application.Messaging;
+using VertexPay.Common.Domain.EventBus;
 using VertexPay.Common.Infrastructure.Outbox;
 using VertexPay.Modules.Ledger.Application.Abstractions.Data;
 using VertexPay.Modules.Ledger.Domain.Repositories;
 using VertexPay.Modules.Ledger.Infrastructure.Database;
+using VertexPay.Modules.Ledger.Infrastructure.Inbox;
 using VertexPay.Modules.Ledger.Infrastructure.Ledger;
 using VertexPay.Modules.Ledger.Infrastructure.Outbox;
 
@@ -19,6 +21,7 @@ public static class LedgerModule
     {
         services.AddInfrastructure(configuration);
         services.AddDomainEventHandlers();
+        services.AddIntegrationEventHandlers(); 
         return services;
     }
 
@@ -45,7 +48,7 @@ public static class LedgerModule
 
     private static void AddDomainEventHandlers(this IServiceCollection services)
     {
-        Type[] domainEventHandlers = [.. Application.AssemblyReference.Assembly
+        Type[] domainEventHandlers = [.. Application.LedgerApplicationAssemblyReference.ApplicationAssembly
             .GetTypes()
             .Where(t => t.IsAssignableTo(typeof(IDomainEventHandler)))];
 
@@ -60,6 +63,30 @@ public static class LedgerModule
 
             Type closedIdempotentHandler = typeof(IdempotentDomainEventHandler<>).MakeGenericType(domainEvent);
             services.Decorate(domainEventHandler, closedIdempotentHandler);
+        }
+    }
+
+    private static void AddIntegrationEventHandlers(this IServiceCollection services)
+    {
+        Type[] integrationEventHandlers = Presentation.LedgerPresentaionAssemblyReference.PresentationAssembly
+            .GetTypes()
+            .Where(t => t.IsAssignableTo(typeof(IIntegrationEventHandler)))
+            .ToArray();
+
+        foreach (Type integrationEventHandler in integrationEventHandlers)
+        {
+            services.TryAddScoped(integrationEventHandler);
+
+            Type integrationEvent = integrationEventHandler
+                .GetInterfaces()
+                .Single(i => i.IsGenericType)
+                .GetGenericArguments()
+                .Single();
+
+            Type closedIdempotentHandler =
+                typeof(IdempotentIntegrationEventHandler<>).MakeGenericType(integrationEvent);
+
+            services.Decorate(integrationEventHandler, closedIdempotentHandler);
         }
     }
     #endregion

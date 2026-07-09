@@ -3,6 +3,7 @@ using VertexPay.Common.Domain.Messaging;
 using VertexPay.Common.Messages.Topology;
 using VertexPay.Modules.Users.Application;
 using VertexPay.Modules.Users.Application.Users.RegisterUser;
+using VertexPay.Modules.Users.Presentation;
 using Wolverine;
 using Wolverine.RabbitMQ;
 
@@ -10,7 +11,7 @@ namespace VertexPay.Modules.Users.Infrastructure.Messaging;
 
 public sealed class UsersModuleMessagingConfiguration : IModuleMessagingConfiguration
 {
-    public Assembly HandlerAssembly => AssemblyReference.Assembly;
+    public Assembly[] HandlerAssemblies =>  [UserApplicationAssemblyReference.ApplicationAssembly, UserPresentationAssemblyReference.PresentationAssembly];
 
     public void Configure(WolverineOptions opts)
     {

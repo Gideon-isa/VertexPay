@@ -5,6 +5,6 @@ namespace VertexPay.Common.Domain.Messaging;
 
 public interface IModuleMessagingConfiguration
 {
-    Assembly HandlerAssembly { get; }   
+    Assembly[] HandlerAssemblies { get; }   
     void Configure(WolverineOptions opts);
 }

@@ -4,6 +4,7 @@ using VertexPay.Common.Messages.Ledger;
 using VertexPay.Common.Messages.Topology;
 using VertexPay.Common.Messages.Wallets;
 using VertexPay.Modules.Ledger.Application;
+using VertexPay.Modules.Ledger.Presentation;
 using Wolverine;
 using Wolverine.RabbitMQ;
 using static VertexPay.Common.Messages.Topology.MessagingTopology;
@@ -12,7 +13,7 @@ namespace VertexPay.Modules.Ledger.Infrastructure.Messaging;
 
 public class LedgerModuleMessagingConfiguration : IModuleMessagingConfiguration
 {
-    public Assembly HandlerAssembly => AssemblyReference.Assembly;
+    public Assembly[] HandlerAssemblies => [ LedgerApplicationAssemblyReference.ApplicationAssembly, LedgerPresentaionAssemblyReference.PresentationAssembly];
 
     public void Configure(WolverineOptions opts)
     {

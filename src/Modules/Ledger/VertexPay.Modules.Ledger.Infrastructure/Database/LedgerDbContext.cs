@@ -1,4 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using VertexPay.Common.Infrastructure.Inbox;
+using VertexPay.Common.Infrastructure.Outbox;
 using VertexPay.Modules.Ledger.Application.Abstractions.Data;
 using VertexPay.Modules.Ledger.Domain.Entities;
 using VertexPay.Modules.Ledger.Infrastructure.Ledger;
@@ -13,9 +15,15 @@ public class LedgerDbContext(DbContextOptions<LedgerDbContext> options) : DbCont
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasDefaultSchema(Schemas.Ledger);
-        modelBuilder.ApplyConfiguration<LedgerEntry>(new LedgerEntryConfiguration());
-        modelBuilder.ApplyConfiguration<CommissionPolicy>(new CommissionPolicyConfiguration());
-        modelBuilder.ApplyConfiguration<LedgerTransaction>(new LedgerTransactionConfiguration());
+
+        modelBuilder.ApplyConfiguration(new InboxMessageConfiguration());
+        modelBuilder.ApplyConfiguration(new InboxMessageConsumerConfiguration());
+        modelBuilder.ApplyConfiguration(new OutboxMessageConfiguration());
+        modelBuilder.ApplyConfiguration(new OutboxMessageConsumerConfiguration());
+
+        modelBuilder.ApplyConfiguration(new LedgerEntryConfiguration());
+        modelBuilder.ApplyConfiguration(new CommissionPolicyConfiguration());
+        modelBuilder.ApplyConfiguration(new LedgerTransactionConfiguration());
 
         base.OnModelCreating(modelBuilder);
     }

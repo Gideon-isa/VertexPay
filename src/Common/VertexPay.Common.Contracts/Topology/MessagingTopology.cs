@@ -34,13 +34,13 @@ public static class MessagingTopology
         // UserRegistered → consumed by KYC (future)
         public const string UserRegistered_Kyc = "users.registered.kyc";
 
-        // PaymentConfirmed → consumed by Ledger
+        // PaymentConfirmedIntegrationEvent → consumed by Ledger
         public const string PaymentConfirmed_Ledger = "payments.confirmed.ledger";
 
-        // PaymentConfirmed → consumed by Transactions
+        // PaymentConfirmedIntegrationEvent → consumed by Transactions
         public const string PaymentConfirmed_Transactions = "payments.confirmed.transactions";
 
-        // PaymentConfirmed → consumed by Notifications
+        // PaymentConfirmedIntegrationEvent → consumed by Notifications
         public const string PaymentConfirmed_Notifications = "payments.confirmed.notifications";
 
         // WalletCredited → consumed by Transactions

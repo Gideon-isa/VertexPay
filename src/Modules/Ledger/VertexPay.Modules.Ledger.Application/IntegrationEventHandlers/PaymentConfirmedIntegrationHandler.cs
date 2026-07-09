@@ -17,7 +17,7 @@ public sealed class PaymentConfirmedIntegrationHandler
         _eventBus = eventBus;      
     }
 
-    public async Task Handle(PaymentConfirmed payment, CancellationToken cancellationToken)
+    public async Task Handle(PaymentConfirmedIntegrationEvent payment, CancellationToken cancellationToken)
     {
         var cmd = new PostWalletFundingCommand(payment.TransactionId, payment.WalletId, payment.Amount, payment.Currency);
         Result result = await _handler.Handle(cmd, cancellationToken);

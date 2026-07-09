@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using ImTools;
+using Microsoft.Extensions.DependencyInjection;
 using VertexPay.Common.Domain.Messaging;
 using Wolverine;
 
@@ -11,9 +12,9 @@ internal static class ModuleMessagingConfiguration
         ServiceProvider tempProvider = services.BuildServiceProvider();
         IEnumerable<IModuleMessagingConfiguration> configurations = tempProvider.GetServices<IModuleMessagingConfiguration>();
 
-        foreach (IModuleMessagingConfiguration config in  configurations)
+        foreach (IModuleMessagingConfiguration config in configurations)
         {
-            opts.Discovery.IncludeAssembly(config.HandlerAssembly);
+            config.HandlerAssemblies.ForEach(assembly => opts.Discovery.IncludeAssembly(assembly));
             config.Configure(opts);
         }
         return opts;

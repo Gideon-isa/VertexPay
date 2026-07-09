@@ -1,4 +1,6 @@
-﻿namespace VertexPay.Common.Messages.Payments;
+﻿using VertexPay.Common.Domain.EventBus;
+
+namespace VertexPay.Common.Messages.Payments;
 
 public sealed record PaymentInitiated(
     Guid TransactionId,
@@ -6,4 +8,4 @@ public sealed record PaymentInitiated(
     string Provider,
     decimal Amount,
     string Currency,
-    DateTimeOffset InitiatedAt);
+    DateTimeOffset InitiatedAt) : IntegrationEvent;
