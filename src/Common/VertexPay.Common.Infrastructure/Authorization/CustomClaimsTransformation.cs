@@ -1,8 +1,8 @@
 ﻿using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.Extensions.DependencyInjection;
-using VertexPay.Common.Application.Authorization;
-using VertexPay.Common.Application.Exceptions;
+using VertexPay.Common.Domain.Authorization;
+using VertexPay.Common.Domain.Exceptions;
 using VertexPay.Common.Domain;
 using VertexPay.Common.Infrastructure.Authentication;
 

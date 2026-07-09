@@ -1,5 +1,5 @@
 ﻿using System.Security.Claims;
-using VertexPay.Common.Application.Exceptions;
+using VertexPay.Common.Domain.Exceptions;
 
 namespace VertexPay.Common.Infrastructure.Authentication;
 

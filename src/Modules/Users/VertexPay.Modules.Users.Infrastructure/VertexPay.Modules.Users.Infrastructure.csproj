@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\VertexPay.Common.Contracts\VertexPay.Common.Messages.csproj" />
     <ProjectReference Include="..\..\..\Common\VertexPay.Common.Infrastructure\VertexPay.Common.Infrastructure.csproj" />
     <ProjectReference Include="..\VertexPay.Modules.Users.Application\VertexPay.Modules.Users.Application.csproj" />
     <ProjectReference Include="..\VertexPay.Modules.Users.Presentation\VertexPay.Modules.Users.Presentation.csproj" />

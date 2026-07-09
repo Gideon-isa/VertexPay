@@ -1,7 +1,7 @@
 ﻿using System.Buffers;
 using System.Text.Json;
 using Microsoft.Extensions.Caching.Distributed;
-using VertexPay.Common.Application.Caching;
+using VertexPay.Common.Domain.Caching;
 
 namespace VertexPay.Common.Infrastructure.Caching;
 

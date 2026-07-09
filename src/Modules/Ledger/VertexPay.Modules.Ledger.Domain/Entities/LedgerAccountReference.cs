@@ -8,7 +8,7 @@ namespace VertexPay.Modules.Ledger.Domain.Entities;
 /// WalletId it points at; system accounts (clearing, payable, revenue) don't reference
 /// any particular row — there's exactly one of each per currency, at least at MVP scale.
 /// </summary>
-public sealed class LedgerAccountReference : Entity<Guid>
+public sealed class LedgerAccountReference
 {
     private LedgerAccountReference(LedgerAccountType type, Guid? referenceId)
     {
@@ -24,7 +24,7 @@ public sealed class LedgerAccountReference : Entity<Guid>
     {
         if (walletId == Guid.Empty)
         {
-            return Result.Failure<LedgerAccountReference>(new DomainError("404", "A wallet account reference requires a valid wallet id.", ErrorType.Failure));
+            return Result.Failure<LedgerAccountReference>(new DomainError("400", "A wallet account reference requires a valid wallet id.", ErrorType.Failure));
         }
 
         return new LedgerAccountReference(LedgerAccountType.UserWallet, walletId);

@@ -38,24 +38,20 @@ internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
         builder.OwnsOne(u => u.PhoneNumber, phone =>
         {
             phone.Property(p => p.Value)
-                .HasColumnName("phone_number")
                 .HasMaxLength(20);
         });
 
         builder.OwnsOne(u => u.FullName, fullName =>
         {
             fullName.Property(f => f.FirstName)
-                .HasColumnName("first_name")
                 .IsRequired()
                 .HasMaxLength(100);
 
             fullName.Property(f => f.LastName)
-                .HasColumnName("last_name")
                 .IsRequired()
                 .HasMaxLength(100);
 
             fullName.Property(f => f.MiddleName)
-                .HasColumnName("middle_name")
                 .IsRequired()
                 .HasMaxLength(100); 
         });
@@ -63,26 +59,20 @@ internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
         builder.OwnsOne(u => u.Address, address =>
         {
             address.Property(a => a.Area)
-                .HasColumnName("area")
                 .HasMaxLength(200);
 
             address.Property(a => a.AddressDetails)
-                .HasColumnName("address_details")
                 .HasMaxLength(200);
 
             address.Property(a => a.State)
-                .HasColumnName("state")
                 .HasMaxLength(100);
 
             address.Property(a => a.Landmark)
-                .HasColumnName("landmark")
                 .HasMaxLength(200);
 
-            address.Property(a => a.PostalCode)
-                .HasColumnName("postal_code");
+            address.Property(a => a.PostalCode);
 
             address.Property(a => a.LGA)
-                .HasColumnName("lga")
                 .HasMaxLength(20);
         });
     }

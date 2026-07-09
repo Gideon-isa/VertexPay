@@ -1,22 +1,29 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System.Reflection;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
-using VertexPay.Common.Application.Authorization;
+using VertexPay.Common.Domain.Authorization;
+using VertexPay.Common.Domain.Messaging;
 using VertexPay.Common.Presentation.Endpoints;
 using VertexPay.Modules.Users.Application.Abstractions.Data;
 using VertexPay.Modules.Users.Application.Abstractions.Identity;
+using VertexPay.Modules.Users.Application.Users.RegisterUser;
 using VertexPay.Modules.Users.Domain;
 using VertexPay.Modules.Users.Infrastructure.Authorization;
 using VertexPay.Modules.Users.Infrastructure.Database;
 using VertexPay.Modules.Users.Infrastructure.Identity;
+using VertexPay.Modules.Users.Infrastructure.Messaging;
 using VertexPay.Modules.Users.Infrastructure.Users;
+using Wolverine;
+using Wolverine.RabbitMQ;
 
 namespace VertexPay.Modules.Users.Infrastructure;
 
 public static class UserModule
 {
+
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Major Code Smell", "S125:Sections of code should not be commented out", Justification = "<Pending>")]
     public static IServiceCollection AddUsersModule(
         this IServiceCollection services,
@@ -29,11 +36,11 @@ public static class UserModule
 
         services.AddEndpoints(Presentation.AssemblyReference.Assembly);
 
+        services.AddSingleton<IModuleMessagingConfiguration, UsersModuleMessagingConfiguration>();
+
         return services;
 
     }
-
-
 
     #region Private Method
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Major Code Smell", "S125:Sections of code should not be commented out", Justification = "<Pending>")]
@@ -117,6 +124,5 @@ public static class UserModule
         //    services.Decorate(integrationEventHandler, closedIdempotentHandler);
         //}
     }
-
     #endregion
 }

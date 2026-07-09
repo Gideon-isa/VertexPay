@@ -1,6 +1,6 @@
 ﻿using VertexPay.Common.Domain;
 
-namespace VertexPay.Common.Application.Exceptions;
+namespace VertexPay.Common.Domain.Exceptions;
 
 public class EventlyException : Exception
 {

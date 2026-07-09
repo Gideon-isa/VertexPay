@@ -33,11 +33,11 @@ public sealed class LedgerEntry : Entity<Guid>
         CreatedAtUtc = createdAtUtc;
     }
 
-    public LedgerAccountReference Account { get; private set; } = null!;
+    public LedgerAccountReference Account { get; init; } = null!;
 
-    public LedgerEntryType Type { get; private set; }
+    public LedgerEntryType Type { get; init; }
 
-    public Money Amount { get; private set; } = null!;
+    public Money Amount { get; init; } = null!;
 
     /// <summary>
     /// Correlates the two lines of one posting back to their parent LedgerTransaction.

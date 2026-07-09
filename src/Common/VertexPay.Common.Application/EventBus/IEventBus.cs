@@ -1,4 +1,6 @@
-﻿namespace VertexPay.Common.Application.EventBus;
+﻿using VertexPay.Common.Domain.EventBus;
+
+namespace VertexPay.Common.Application.EventBus;
 
 public interface IEventBus
 {

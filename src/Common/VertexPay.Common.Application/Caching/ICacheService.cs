@@ -1,4 +1,4 @@
-﻿namespace VertexPay.Common.Application.Caching;
+﻿namespace VertexPay.Common.Domain.Caching;
 
 public interface ICacheService
 {

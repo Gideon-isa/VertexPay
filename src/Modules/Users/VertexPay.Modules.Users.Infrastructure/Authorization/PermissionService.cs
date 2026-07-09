@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using VertexPay.Common.Application.Authorization;
+using VertexPay.Common.Domain.Authorization;
 using VertexPay.Common.Domain;
 
 namespace VertexPay.Modules.Users.Infrastructure.Authorization;

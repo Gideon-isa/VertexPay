@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+
+  <ItemGroup>
+    <Folder Include="Notifications\" />
+    <Folder Include="Users\" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <ProjectReference Include="..\VertexPay.Common.Application\VertexPay.Common.Application.csproj" />
+  </ItemGroup>
+
+</Project>
+

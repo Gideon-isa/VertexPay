@@ -1,0 +1,40 @@
+﻿using System.Reflection;
+using VertexPay.Common.Domain.Messaging;
+using VertexPay.Common.Messages.Topology;
+using VertexPay.Modules.Users.Application;
+using VertexPay.Modules.Users.Application.Users.RegisterUser;
+using Wolverine;
+using Wolverine.RabbitMQ;
+
+namespace VertexPay.Modules.Users.Infrastructure.Messaging;
+
+public sealed class UsersModuleMessagingConfiguration : IModuleMessagingConfiguration
+{
+    public Assembly HandlerAssembly => AssemblyReference.Assembly;
+
+    public void Configure(WolverineOptions opts)
+    {
+        // This says:
+        // 1. Create a fanout exchange called "users.exchange"
+        // 2. Create a queue called "users.registered.wallets"
+        // 3. BIND that queue to "users.exchange"
+        // 4. Create a queue called "users.registered.kyc"
+        // 5. BIND that queue to "users.exchange"
+        //
+        // When UserRegistered is published to "users.exchange", RabbitMQ fans it out
+        // to BOTH queues simultaneously — each module gets its own independent copy.
+        opts.PublishMessage<RegisterUser>()
+            .ToRabbitExchange(MessagingTopology.Exchanges.Users, configure =>
+            {
+                // every bound queue gets a copy
+                configure.ExchangeType = ExchangeType.Fanout;
+
+                // THIS is the binding — connecting the exchange to each subscriber's queue
+                configure.BindQueue(MessagingTopology.Queues.UserRegistered_Wallets);
+
+            });
+
+        // What User LISTENS TO
+        opts.ListenToRabbitQueue(MessagingTopology.Queues.KycTierApproved_Users);
+    }
+}
