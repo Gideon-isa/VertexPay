@@ -13,7 +13,7 @@ internal sealed class IdempotentDomainEventHandler<TDomainEvent>(
     IDbConnectionFactory dbConnectionFactory) 
     : DomainEventHandler<TDomainEvent> where TDomainEvent : IDomainEvent
 {
-    public override async Task Handle(TDomainEvent domainEvent, CancellationToken cancellationToken = default)
+    public override async Task Handle(TDomainEvent domainEvent, CancellationToken cancelToken = default)
     {
         await using DbConnection connection = await dbConnectionFactory.OpenConnectionAsync();
         var outboxMessagConsumer = new OutboxMessageConsumer(domainEvent.Id, decorated.GetType().Name);
@@ -22,7 +22,7 @@ internal sealed class IdempotentDomainEventHandler<TDomainEvent>(
         {
             return;
         }
-        await decorated.Handle(domainEvent, cancellationToken);
+        await decorated.Handle(domainEvent, cancelToken);
         await InsertOutboxConsumerAsync(connection, outboxMessagConsumer);
     }
 

@@ -6,13 +6,13 @@ namespace VertexPay.Common.Application.Messaging;
 public interface IDomainEventHandler<in TDomainEvent> : IDomainEventHandler
     where TDomainEvent : IDomainEvent
 {
-    Task Handle(TDomainEvent domainEvent, CancellationToken cancellationToken = default);
+    Task Handle(TDomainEvent domainEvent, CancellationToken cancelToken = default);
 }
 
 
 
 public interface IDomainEventHandler
 {
-    Task Handle(IDomainEvent domainEvent, CancellationToken cancellationToken = default);
+    Task Handle(IDomainEvent domainEvent, CancellationToken cancelToken = default);
 }
 

@@ -23,7 +23,7 @@ public sealed class CommissionPolicy : AggregateRoot<Guid>
         UtilityType productType,
         CommissionType type,
         decimal rateOrAmount,
-        DateTime effectiveFromUtc)
+        DateTimeOffset effectiveFromUtc)
         : base(id)
     {
         ProviderId = providerId;
@@ -39,8 +39,8 @@ public sealed class CommissionPolicy : AggregateRoot<Guid>
     public CommissionType CommissionType { get; private set; }              // Percentage or Fixed
     public decimal RateOrAmount { get; private set; }              // e.g. 0.03m (3%) or 20m (₦20 flat)
     public bool IsActive { get; private set; }
-    public DateTime EffectiveFromUtc { get; private set; }
-    public DateTime? DeactivatedAtUtc { get; private set; }
+    public DateTimeOffset EffectiveFromUtc { get; private set; }
+    public DateTimeOffset? DeactivatedAtUtc { get; private set; }
 
     public static Result<CommissionPolicy> Create(
         Guid providerId,

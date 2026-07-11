@@ -10,7 +10,7 @@ public sealed class Notification : AggregateRoot<Guid>
         // EF Core
     }
 
-    private Notification(Guid id, Guid? userId, NotificationChannel channel, NotificationEvent notificationEvent, string message, DateTime createdAtUtc)
+    private Notification(Guid id, Guid? userId, NotificationChannel channel, NotificationEvent notificationEvent, string message, DateTimeOffset createdAtUtc)
         : base(id)
     {
         UserId = userId;
@@ -37,9 +37,9 @@ public sealed class Notification : AggregateRoot<Guid>
 
     public string? FailureReason { get; private set; }
 
-    public DateTime CreatedAtUtc { get; private set; }
+    public DateTimeOffset CreatedAtUtc { get; private set; }
 
-    public DateTime? SentAtUtc { get; private set; }
+    public DateTimeOffset? SentAtUtc { get; private set; }
 
     public static Result<Notification> Create(Guid? userId, NotificationChannel channel, NotificationEvent notificationEvent, string message, NotificationAudience audience)
     {
@@ -53,7 +53,7 @@ public sealed class Notification : AggregateRoot<Guid>
             return Result.Failure<Notification>(new DomainError("400", "Notification.MessageRequired, Notification message content is required.", ErrorType.Failure));
         }
 
-        return new Notification(Guid.NewGuid(), userId, channel, notificationEvent, message, DateTime.UtcNow);
+        return new Notification(Guid.NewGuid(), userId, channel, notificationEvent, message, DateTimeOffset.Now);
     }
 
     public Result MarkSent()
@@ -64,7 +64,7 @@ public sealed class Notification : AggregateRoot<Guid>
         }
 
         Status = NotificationStatus.Sent;
-        SentAtUtc = DateTime.UtcNow;
+        SentAtUtc = DateTimeOffset.Now;
 
         return Result.Success();
     }

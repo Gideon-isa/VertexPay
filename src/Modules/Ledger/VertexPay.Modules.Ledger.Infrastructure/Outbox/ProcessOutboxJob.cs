@@ -34,7 +34,7 @@ internal sealed partial class ProcessOutboxJob(IDbConnectionFactory dbConnection
         await using DbConnection connection = await dbConnectionFactory.OpenConnectionAsync();
         await using DbTransaction transaction = await connection.BeginTransactionAsync();
 
-        IReadOnlyList<OutboxMessageResponse> outboxMessages = await GetOutboxMessageAsync(connection, transaction);
+        IReadOnlyList<OutboxMessageResponse> outboxMessages = await GetOutboxMessagesAsync(connection, transaction);
 
         foreach (OutboxMessageResponse outboxMessage in outboxMessages)
         {
@@ -78,7 +78,7 @@ internal sealed partial class ProcessOutboxJob(IDbConnectionFactory dbConnection
             transaction: transaction);
     }
   
-    private async Task<IReadOnlyList<OutboxMessageResponse>> GetOutboxMessageAsync(
+    private async Task<IReadOnlyList<OutboxMessageResponse>> GetOutboxMessagesAsync(
         IDbConnection connection, 
         IDbTransaction transaction)
     {

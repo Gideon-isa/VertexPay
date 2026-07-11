@@ -43,7 +43,7 @@ public sealed class PostVendingTransactionHandler
         Result<LedgerAccountReference> walletAccountResult = LedgerAccountReference.ForWallet(cmd.WalletId);
         if (walletAccountResult.IsFailure)
         {
-            return Result.Failure(walletAccountResult.Error);
+            return walletAccountResult;
         }
 
         var providerPayableAccount = LedgerAccountReference.ForSystemAccount(LedgerAccountType.UtilityProviderPayableAccount);
@@ -54,7 +54,7 @@ public sealed class PostVendingTransactionHandler
 
         if (grossMoneyResult.IsFailure)
         {
-            return Result.Failure(grossMoneyResult.Error);
+            return grossMoneyResult;
         }
 
         Result<VendingPostingPlan> planResult = VendingPostingPlanner.Plan(

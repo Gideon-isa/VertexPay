@@ -1,5 +1,5 @@
 {
-  "Users": {
+  "Transaction": {
     "Outbox": {
       "IntervalInSeconds": 15,
       "BatchSize": 20

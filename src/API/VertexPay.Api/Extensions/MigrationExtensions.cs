@@ -1,5 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using VertexPay.Modules.Ledger.Infrastructure.Database;
 using VertexPay.Modules.Users.Infrastructure.Database;
+using VertexPay.Modules.Wallets.Infrastructure.Database;
 
 namespace VertexPay.Api.Extensions;
 
@@ -9,6 +11,8 @@ internal static class MigrationExtensions
     {
         using IServiceScope scope = app.ApplicationServices.CreateScope();
         ApplyMigration<UsersDbContext>(scope);
+        ApplyMigration<WalletDbContext>(scope);
+        ApplyMigration<LedgerDbContext>(scope);
     }
 
     private static void ApplyMigration<TDbContext>(IServiceScope scope) where TDbContext : DbContext

@@ -1,6 +1,7 @@
 ﻿using System.Reflection;
 using VertexPay.Common.Domain.Messaging;
 using VertexPay.Common.Messages.Topology;
+using VertexPay.Common.Messages.Users;
 using VertexPay.Modules.Users.Application;
 using VertexPay.Modules.Users.Application.Users.RegisterUser;
 using VertexPay.Modules.Users.Presentation;
@@ -13,6 +14,7 @@ public sealed class UsersModuleMessagingConfiguration : IModuleMessagingConfigur
 {
     public Assembly[] HandlerAssemblies =>  [UserApplicationAssemblyReference.ApplicationAssembly, UserPresentationAssemblyReference.PresentationAssembly];
 
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Major Code Smell", "S125:Sections of code should not be commented out", Justification = "<Pending>")]
     public void Configure(WolverineOptions opts)
     {
         // This says:
@@ -24,7 +26,7 @@ public sealed class UsersModuleMessagingConfiguration : IModuleMessagingConfigur
         //
         // When UserRegistered is published to "users.exchange", RabbitMQ fans it out
         // to BOTH queues simultaneously — each module gets its own independent copy.
-        opts.PublishMessage<RegisterUser>()
+        opts.PublishMessage<UserRegisterdIntegrationEvent>()
             .ToRabbitExchange(MessagingTopology.Exchanges.Users, configure =>
             {
                 // every bound queue gets a copy
@@ -36,6 +38,6 @@ public sealed class UsersModuleMessagingConfiguration : IModuleMessagingConfigur
             });
 
         // What User LISTENS TO
-        opts.ListenToRabbitQueue(MessagingTopology.Queues.KycTierApproved_Users);
+        //opts.ListenToRabbitQueue(MessagingTopology.Queues.KycTierApproved_Users);
     }
 }

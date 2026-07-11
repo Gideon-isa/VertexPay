@@ -10,5 +10,4 @@ public static class LedgerErrors
     public static DomainError InvalidUtilityType(string utility) => new("400", $"invalid utility type: {utility}", ErrorType.Failure);
 
     public static DomainError RefundAlreadyPosted(Guid transactionId) => new("409", $"Ledger.RefundAlreadyPosted A refund has already been posted for transaction '{transactionId}'.", ErrorType.Conflict);
-
 }

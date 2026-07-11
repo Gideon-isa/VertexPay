@@ -13,5 +13,5 @@ public interface IWalletRepository
     /// </summary>
     Task<Wallet?> GetByUserIdAsync(Guid userId, CancellationToken cancellationToken = default);
 
-    void Insert(Wallet wallet);
+    Task AddAsync(Wallet wallet, CancellationToken cancellationToken = default);
 }

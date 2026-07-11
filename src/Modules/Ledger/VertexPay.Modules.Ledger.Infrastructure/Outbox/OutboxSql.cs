@@ -1,4 +1,6 @@
-﻿namespace VertexPay.Modules.Ledger.Infrastructure.Outbox;
+﻿using VertexPay.Modules.Ledger.Infrastructure.Database;
+
+namespace VertexPay.Modules.Ledger.Infrastructure.Outbox;
 
 internal static class OutboxSql
 {
@@ -7,7 +9,7 @@ internal static class OutboxSql
         SELECT
             id,   
             content
-        FROM users.outbox_messages
+        FROM {Schemas.Ledger}.outbox_messages
         WHERE processed_on_utc IS NULL
         ORDER BY occurred_on_utc
         LIMIT @Batch
@@ -15,24 +17,24 @@ internal static class OutboxSql
         """;
 
     public const string UpdateMessages =
-        $""""
-        UPDATE users.outbox_messages
+        $"""
+        UPDATE {Schemas.Ledger}.outbox_messages
         SET processed_on_utc = @ProcessedOnUtc,
             error = @Error
         WHERE id = @Id
-        """";
+        """;
 
     public const string InsertOutboxConsumerMessages =
-        """
-        INSERT INTO ticketing.outbox_message_consumers(outbox_message_id, name)
+        $"""
+        INSERT INTO {Schemas.Ledger}.outbox_message_consumers(outbox_message_id, name)
         VALUES (@OutboxMessageId, @Name)
         """;
 
     public const string OutboxConsumerMessagesExists =
-        """
+        $"""
         SELECT EXISTS(
             SELECT 1
-            FROM ticketing.outbox_message_consumers
+            FROM {Schemas.Ledger}.outbox_message_consumers
             WHERE outbox_Message_id = @OutboxMessageId AND name = @Name)
         """;
 }

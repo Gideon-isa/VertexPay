@@ -3,7 +3,7 @@ using VertexPay.Modules.Ledger.Domain.Repositories;
 
 namespace VertexPay.Modules.Ledger.Infrastructure.Ledger;
 
-internal class LedgerRepository : ILedgerRepository
+internal sealed class LedgerRepository : ILedgerRepository
 {
     public Task AddAsync(LedgerTransaction transaction, CancellationToken cancellationToken = default)
     {

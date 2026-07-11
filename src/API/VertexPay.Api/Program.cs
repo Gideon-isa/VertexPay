@@ -5,7 +5,9 @@ using VertexPay.Common.Domain;
 using VertexPay.Common.Infrastructure;
 using VertexPay.Common.Infrastructure.EventBus;
 using VertexPay.Common.Presentation.Endpoints;
+using VertexPay.Modules.Ledger.Infrastructure;
 using VertexPay.Modules.Users.Infrastructure;
+using VertexPay.Modules.Wallets.Infrastructure;
 using Wolverine;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
@@ -34,6 +36,8 @@ builder.Services.AddApplication([
     VertexPay.Modules.Ledger.Application.LedgerApplicationAssemblyReference.ApplicationAssembly]);
 
 builder.Services.AddUsersModule(builder.Configuration);
+builder.Services.AddWalletModule(builder.Configuration);
+builder.Services.AddLedgerModule(builder.Configuration);
 
 
 builder.Services.AddCommonInfrastructure(
@@ -43,7 +47,7 @@ builder.Services.AddCommonInfrastructure(
     databaseConnectionString, 
     redisConnectionString);
 
-builder.Configuration.AddModuleConfiguration(["users", "kyc", "payments", "ledger", "admin", "notifications", "providers", "reconciliation", "refunds", "transaction"]);
+builder.Configuration.AddModuleConfiguration(["users", "kyc", "payments", "wallet", "ledger", "admin", "notifications", "providers", "reconciliation", "refunds", "transaction"]);
 
 
 WebApplication app = builder.Build();

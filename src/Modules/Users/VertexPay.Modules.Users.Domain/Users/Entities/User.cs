@@ -1,6 +1,7 @@
 ﻿using VertexPay.Common.Domain;
 using VertexPay.Modules.Users.Domain.User.Enum;
 using VertexPay.Modules.Users.Domain.User.ValueObjects;
+using VertexPay.Modules.Users.Domain.Users.DomainEvents;
 using VertexPay.Modules.Users.Domain.Users.ValueObjects;
 
 namespace VertexPay.Modules.Users.Domain.Users.Entities;
@@ -42,7 +43,8 @@ public sealed class User : AggregateRoot<Guid>
             FullName = fullName,
             IdentityId = identityId
         };
-
+        user._roles.Add(Role.Member);
+        user.Raise(new UserRegisteredDomainEvent(user.Id));
         return user;
     }
 

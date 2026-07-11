@@ -23,7 +23,7 @@ public sealed class LedgerEntry : Entity<Guid>
         LedgerEntryType type,
         Money amount,
         Guid ledgerTransactionId,
-        DateTime createdAtUtc)
+        DateTimeOffset createdAtUtc)
         : base(id)
     {
         Account = account;
@@ -44,6 +44,6 @@ public sealed class LedgerEntry : Entity<Guid>
     /// </summary>
     public Guid LedgerTransactionId { get; private set; }
 
-    public DateTime CreatedAtUtc { get; private set; }
+    public DateTimeOffset CreatedAtUtc { get; private set; }
 
 }

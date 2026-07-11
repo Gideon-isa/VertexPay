@@ -5,11 +5,11 @@ namespace VertexPay.Common.Application.Messaging;
 public abstract class DomainEventHandler<TDomainEvent> : IDomainEventHandler<TDomainEvent>
     where TDomainEvent : IDomainEvent
 {
-    public abstract Task Handle(TDomainEvent domainEvent, CancellationToken cancellationToken = default);
+    public abstract Task Handle(TDomainEvent domainEvent, CancellationToken cancelToken = default);
 
-    public Task Handle(IDomainEvent domainEvent, CancellationToken cancellationToken = default)
+    public Task Handle(IDomainEvent domainEvent, CancellationToken cancelToken = default)
     {
-        return Handle((TDomainEvent)domainEvent, cancellationToken);
+        return Handle((TDomainEvent)domainEvent, cancelToken);
     }
 }
 

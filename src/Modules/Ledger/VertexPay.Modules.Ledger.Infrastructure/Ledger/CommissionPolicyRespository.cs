@@ -4,7 +4,7 @@ using VertexPay.Modules.Ledger.Domain.Repositories;
 
 namespace VertexPay.Modules.Ledger.Infrastructure.Ledger;
 
-internal class CommissionPolicyRespository : ICommissionPolicyRepository
+internal sealed class CommissionPolicyRespository : ICommissionPolicyRepository
 {
     public Task AddAsync(CommissionPolicy policy, CancellationToken ct = default)
     {

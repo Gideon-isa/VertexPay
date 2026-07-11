@@ -3,7 +3,6 @@
 
   <ItemGroup>
     <Folder Include="Notifications\" />
-    <Folder Include="Users\" />
   </ItemGroup>
 
 

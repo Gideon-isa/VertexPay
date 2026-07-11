@@ -2,9 +2,9 @@
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.Extensions.DependencyInjection;
 using VertexPay.Common.Domain.Authorization;
-using VertexPay.Common.Domain.Exceptions;
 using VertexPay.Common.Domain;
 using VertexPay.Common.Infrastructure.Authentication;
+using VertexPay.Common.Application.Exceptions;
 
 namespace VertexPay.Common.Infrastructure.Authorization;
 
@@ -25,7 +25,7 @@ internal sealed class CustomClaimsTransformation(IServiceScopeFactory serviceSco
 
         if (result.IsFailure)
         {
-            throw new EventlyException(nameof(IPermissionService.GetUserPermissionsAsync), result.Error);
+            throw new VertexPayException(nameof(IPermissionService.GetUserPermissionsAsync), result.Error);
         }
 
         var claimsIdentity = new ClaimsIdentity();

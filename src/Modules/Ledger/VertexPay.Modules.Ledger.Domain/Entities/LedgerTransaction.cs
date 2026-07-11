@@ -14,7 +14,7 @@ public sealed class LedgerTransaction : AggregateRoot<Guid>
         // EF Core
     }
 
-    private LedgerTransaction(Guid id, Guid businessTransactionId, DateTime createdAtUtc, Guid? reversesLedgerTransactionId)
+    private LedgerTransaction(Guid id, Guid businessTransactionId, DateTimeOffset createdAtUtc, Guid? reversesLedgerTransactionId)
         : base(id)
     {
         BusinessTransactionId = businessTransactionId;
@@ -24,7 +24,7 @@ public sealed class LedgerTransaction : AggregateRoot<Guid>
 
     public Guid BusinessTransactionId { get; private set; }
 
-    public DateTime CreatedAtUtc { get; private set; }
+    public DateTimeOffset CreatedAtUtc { get; private set; }
 
     /// <summary>
     /// Set when this posting exists to reverse an earlier one (PRD §4.3 refund example
@@ -66,8 +66,8 @@ public sealed class LedgerTransaction : AggregateRoot<Guid>
             return Result.Failure<LedgerTransaction>(new DomainError("400", "Ledger.AccountsMustDiffer The debit and credit accounts in a posting must be different.", ErrorType.Failure));
         }
 
-        var ledgerTransaction = new LedgerTransaction(Guid.NewGuid(), businessTransactionId, DateTime.UtcNow, reversesLedgerTransactionId);
-        DateTime postedAt = ledgerTransaction.CreatedAtUtc;
+        var ledgerTransaction = new LedgerTransaction(Guid.NewGuid(), businessTransactionId, DateTimeOffset.Now, reversesLedgerTransactionId);
+        DateTimeOffset postedAt = ledgerTransaction.CreatedAtUtc;
 
         ledgerTransaction._entries.Add(new LedgerEntry(Guid.NewGuid(), debitAccount, LedgerEntryType.Debit,  amount, ledgerTransaction.Id, postedAt));
         ledgerTransaction._entries.Add(new LedgerEntry(Guid.NewGuid(), creditAccount, LedgerEntryType.Credit, amount, ledgerTransaction.Id, postedAt));
