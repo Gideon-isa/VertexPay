@@ -10,9 +10,9 @@ using OpenTelemetry.Trace;
 using Quartz;
 using StackExchange.Redis;
 using VertexPay.Common.Application.Clock;
+using VertexPay.Common.Application.Data;
 using VertexPay.Common.Application.EventBus;
 using VertexPay.Common.Domain.Caching;
-using VertexPay.Common.Domain.Data;
 using VertexPay.Common.Infrastructure.Authentication;
 using VertexPay.Common.Infrastructure.Authorization;
 using VertexPay.Common.Infrastructure.Caching;
@@ -85,7 +85,8 @@ public static class InfrastructureConfiguration
                 conn.Port = int.Parse(rabbitMqSettings.Port, CultureInfo.InvariantCulture);
                 conn.UserName = rabbitMqSettings.UserName;
                 conn.Password = rabbitMqSettings.Password;
-            });
+            })
+            .AutoProvision();
 
             option.ApplyModuleMessagingConfiguration(builder.Services);
 

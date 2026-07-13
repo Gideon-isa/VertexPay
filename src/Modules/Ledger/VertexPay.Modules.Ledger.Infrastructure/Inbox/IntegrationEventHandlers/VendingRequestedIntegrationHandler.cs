@@ -17,20 +17,20 @@ public sealed class VendingRequestedIntegrationHandler
         _eventBus = eventBus;
     }
 
-    public async Task Handle(FulfillmentRequested requested, CancellationToken cancellationToken)
+    public async Task Handle(FulfillmentRequested requested, CancellationToken cancelToken)
     {
 
         var cmd = new PostVendingTransactionCommand(requested.TransactionId, requested.WalletId, requested.ProviderId, requested.Type, requested.Amount, requested.Currency);
 
-        Result result = await _handler.Handle(cmd, cancellationToken);
+        Result result = await _handler.Handle(cmd, cancelToken);
 
         if (result.IsSuccess)
         {
-            await _eventBus.PublishAsync(new VendingLedgerPosted(requested.TransactionId, requested.RequestedAt), cancellationToken);
+            await _eventBus.PublishAsync(new VendingLedgerPosted(requested.TransactionId, requested.RequestedAt), cancelToken);
         }
         else
         {
-            await _eventBus.PublishAsync(new VendingLedgerPostingFailed(requested.TransactionId, result.Error.ToString(), result.Error.Description, requested.RequestedAt), cancellationToken);
+            await _eventBus.PublishAsync(new VendingLedgerPostingFailed(requested.TransactionId, result.Error.ToString(), result.Error.Description, requested.RequestedAt), cancelToken);
         }
     }
 }

@@ -1,6 +1,6 @@
 ﻿using System.Data.Common;
 
-namespace VertexPay.Common.Domain.Data;
+namespace VertexPay.Common.Application.Data;
 
 public interface IDbConnectionFactory
 {

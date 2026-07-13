@@ -53,7 +53,6 @@ public sealed class User : AggregateRoot<Guid>
         FullName = fullName;
     }
 
-
     public void Suspend()
     {
         Status = UserStatus.Suspended;

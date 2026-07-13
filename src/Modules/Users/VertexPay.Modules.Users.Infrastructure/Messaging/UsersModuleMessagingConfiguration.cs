@@ -6,6 +6,7 @@ using VertexPay.Modules.Users.Application;
 using VertexPay.Modules.Users.Application.Users.RegisterUser;
 using VertexPay.Modules.Users.Presentation;
 using Wolverine;
+using Wolverine.Configuration;
 using Wolverine.RabbitMQ;
 
 namespace VertexPay.Modules.Users.Infrastructure.Messaging;
@@ -26,7 +27,10 @@ public sealed class UsersModuleMessagingConfiguration : IModuleMessagingConfigur
         //
         // When UserRegistered is published to "users.exchange", RabbitMQ fans it out
         // to BOTH queues simultaneously — each module gets its own independent copy.
-        opts.PublishMessage<UserRegisterdIntegrationEvent>()
+
+        PublishingExpression publishing = opts.PublishMessage<UserRegisteredIntegrationEvent>();
+
+        publishing
             .ToRabbitExchange(MessagingTopology.Exchanges.Users, configure =>
             {
                 // every bound queue gets a copy
@@ -34,6 +38,8 @@ public sealed class UsersModuleMessagingConfiguration : IModuleMessagingConfigur
 
                 // THIS is the binding — connecting the exchange to each subscriber's queue
                 configure.BindQueue(MessagingTopology.Queues.UserRegistered_Wallets);
+
+
 
             });
 

@@ -10,8 +10,8 @@ using VertexPay.Modules.Ledger.Application.Abstractions.Data;
 using VertexPay.Modules.Ledger.Domain.Repositories;
 using VertexPay.Modules.Ledger.Infrastructure.Database;
 using VertexPay.Modules.Ledger.Infrastructure.Inbox;
-using VertexPay.Modules.Ledger.Infrastructure.Ledger;
 using VertexPay.Modules.Ledger.Infrastructure.Outbox;
+using VertexPay.Modules.Ledger.Infrastructure.Persistence.Repositories;
 
 namespace VertexPay.Modules.Ledger.Infrastructure;
 

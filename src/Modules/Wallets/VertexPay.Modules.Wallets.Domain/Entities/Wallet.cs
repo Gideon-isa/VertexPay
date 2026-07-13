@@ -21,19 +21,16 @@ public sealed class Wallet : AggregateRoot<Guid>
         // EF Core
     }
 
-    private Wallet(Guid id, Guid userId, WalletStatus status, DateTimeOffset createdAtUtc)
+    private Wallet(Guid id, Guid userId, WalletStatus status)
         : base(id)
     {
         UserId = userId;
         Status = status;
-        CreatedAtUtc = createdAtUtc;
     }
 
     public Guid UserId { get; private set; }
 
     public WalletStatus Status { get; private set; }
-
-    public DateTimeOffset CreatedAtUtc { get; private set; }
 
     public DateTimeOffset? FrozenAtUtc { get; private set; }
 
@@ -54,7 +51,7 @@ public sealed class Wallet : AggregateRoot<Guid>
             return Result.Failure<Wallet>(new DomainError("404", "UserId can not be empty", ErrorType.NotFound));
         }
 
-        var wallet = new Wallet(Guid.NewGuid(), userId, WalletStatus.Active, DateTimeOffset.Now);
+        var wallet = new Wallet(Guid.NewGuid(), userId, WalletStatus.Active);
 
         wallet.Raise(new WalletCreatedDomainEvent(wallet.Id, wallet.UserId));
 

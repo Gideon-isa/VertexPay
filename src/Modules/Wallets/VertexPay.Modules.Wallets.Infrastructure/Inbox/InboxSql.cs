@@ -10,8 +10,8 @@ internal static class InboxSql
             id,
             content 
         FROM {Schemas.Wallet}.inbox_messages
-        WHERE processed_on_utc IS NULL
-        ORDER BY occurred_on_utc
+        WHERE processed_at IS NULL
+        ORDER BY occurred_at
         LIMIT @Batch
         FOR UPDATE SKIP LOCKED
         """;
@@ -25,7 +25,7 @@ internal static class InboxSql
     public const string UpdateInboxMessage =
         $"""
             UPDATE {Schemas.Wallet}.inbox_messages
-        SET processed_on_utc = @ProcessedOnUtc,
+        SET processed_at = @ProcessedAt,
             error = @Error
         WHERE id = @Id
         """;

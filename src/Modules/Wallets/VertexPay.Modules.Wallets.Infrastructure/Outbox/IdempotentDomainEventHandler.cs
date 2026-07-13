@@ -1,9 +1,9 @@
 ﻿using System.Data;
 using System.Data.Common;
 using Dapper;
+using VertexPay.Common.Application.Data;
 using VertexPay.Common.Application.Messaging;
 using VertexPay.Common.Domain;
-using VertexPay.Common.Domain.Data;
 using VertexPay.Common.Infrastructure.Outbox;
 
 namespace VertexPay.Modules.Wallets.Infrastructure.Outbox;

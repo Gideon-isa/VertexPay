@@ -10,8 +10,8 @@ internal static class OutboxSql
             id,   
             content
         FROM {Schemas.Users}.outbox_messages
-        WHERE processed_on_utc IS NULL
-        ORDER BY occurred_on_utc
+        WHERE processed_at IS NULL
+        ORDER BY occurred_at
         LIMIT @Batch
         FOR UPDATE SKIP LOCKED
         """;
@@ -19,7 +19,7 @@ internal static class OutboxSql
     public const string UpdateMessages =
         $"""
         UPDATE {Schemas.Users}.outbox_messages
-        SET processed_on_utc = @ProcessedOnUtc,
+        SET processed_at = @ProcessedAt,
             error = @Error
         WHERE id = @Id
         """;

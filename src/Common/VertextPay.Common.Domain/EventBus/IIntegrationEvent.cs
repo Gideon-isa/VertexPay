@@ -3,5 +3,5 @@
 public interface IIntegrationEvent
 {
     Guid Id { get; }
-    DateTimeOffset OccurredOnUtc { get; }
+    DateTimeOffset OccurredAt { get; }
 }

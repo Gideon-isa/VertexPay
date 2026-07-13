@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Newtonsoft.Json;
 using VertexPay.Common.Domain;
@@ -8,20 +9,17 @@ namespace VertexPay.Common.Infrastructure.Outbox;
 
 public class InsertOutboxMessagesInterceptor : SaveChangesInterceptor
 {
-    public override ValueTask<int> SavedChangesAsync(
-        SaveChangesCompletedEventData eventData, 
-        int result, 
-        CancellationToken cancellationToken = default)
+    public override ValueTask<InterceptionResult<int>> SavingChangesAsync(DbContextEventData eventData, InterceptionResult<int> result, CancellationToken cancellationToken = default)
     {
         if (eventData.Context is not null)
         {
             InsertOutboxMessages(eventData.Context);
         }
-        return base.SavedChangesAsync(eventData, result, cancellationToken);
+        return base.SavingChangesAsync(eventData, result, cancellationToken);
     }
 
     private void InsertOutboxMessages(DbContext context)
-    {   
+    {
        var aggregates = context
             .ChangeTracker
             .Entries<IHasDomainEvents>()
@@ -32,15 +30,13 @@ public class InsertOutboxMessagesInterceptor : SaveChangesInterceptor
                 IReadOnlyCollection<IDomainEvent> domainEvents = entity.DomainEvents;
                 entity.ClearDomainEvents();
                 return domainEvents;
-            })
-            .Select(domainEvent => new OutboxMessage
+            }).Select(domainEvent => new OutboxMessage
             {
                 Id = domainEvent.Id,
-                OccurredOnUtc = domainEvent.OccurredAtUtc,
+                OccurredAt = domainEvent.OccurredAt,
                 Type = domainEvent.GetType().AssemblyQualifiedName!,
                 Content = JsonConvert.SerializeObject(domainEvent, SerializerSettings.Instance)
-            })
-            .ToList();
+            }).ToList();
 
         context.Set<OutboxMessage>().AddRange(aggregates);
     }

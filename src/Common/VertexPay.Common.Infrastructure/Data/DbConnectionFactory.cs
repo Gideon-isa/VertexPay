@@ -1,6 +1,6 @@
 ﻿using System.Data.Common;
-using VertexPay.Common.Domain.Data;
 using Npgsql;
+using VertexPay.Common.Application.Data;
 
 namespace VertexPay.Common.Infrastructure.Data;
 

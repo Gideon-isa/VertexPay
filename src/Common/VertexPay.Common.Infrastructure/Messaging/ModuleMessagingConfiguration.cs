@@ -18,5 +18,6 @@ internal static class ModuleMessagingConfiguration
             config.Configure(opts);
         }
         return opts;
+
     }
 }

@@ -1,7 +1,7 @@
 ﻿using System.Data.Common;
 using Dapper;
 using Newtonsoft.Json;
-using VertexPay.Common.Domain.Data;
+using VertexPay.Common.Application.Data;
 using VertexPay.Common.Infrastructure.Inbox;
 using VertexPay.Common.Infrastructure.Serializer;
 using VertexPay.Common.Messages.Payments;
@@ -27,7 +27,7 @@ public sealed class PaymentConfirmedIntegrationHandler
             Id = paymentEvent.Id,
             Type = paymentEvent.GetType().Name,
             Content = JsonConvert.SerializeObject(paymentEvent, SerializerSettings.Instance),
-            OccurredOnUtc = paymentEvent.OccurredOnUtc,
+            OccurredAt = paymentEvent.OccurredAt,
         };
 
         string sql = InboxSql.InserInboxMessage;

@@ -3,7 +3,7 @@ using VertexPay.Common.Infrastructure.Inbox;
 using VertexPay.Common.Infrastructure.Outbox;
 using VertexPay.Modules.Users.Application.Abstractions.Data;
 using VertexPay.Modules.Users.Domain.Users.Entities;
-using VertexPay.Modules.Users.Infrastructure.Users;
+using VertexPay.Modules.Users.Infrastructure.Configuration;
 
 namespace VertexPay.Modules.Users.Infrastructure.Database;
 

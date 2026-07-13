@@ -12,7 +12,7 @@ public sealed class Payment : AggregateRoot<Guid>
         // EF Core
     }
 
-    private Payment(Guid id, Guid transactionId, PaymentProvider provider, string providerReference, Money amount, DateTimeOffset createdAtUtc)
+    private Payment(Guid id, Guid transactionId, PaymentProvider provider, string providerReference, Money amount, DateTimeOffset createdAt)
         : base(id)
     {
         TransactionId = transactionId;
@@ -20,8 +20,8 @@ public sealed class Payment : AggregateRoot<Guid>
         ProviderReference = providerReference;
         Amount = amount;
         Status = PaymentStatus.Initiated;
-        CreatedAtUtc = createdAtUtc;
-        UpdatedAtUtc = createdAtUtc;
+        CreatedAt = createdAt;
+        ModifiedAt = createdAt;
     }
 
     public Guid TransactionId { get; private set; }
@@ -43,9 +43,6 @@ public sealed class Payment : AggregateRoot<Guid>
 
     public string? LastWebhookPayloadHash { get; private set; }
 
-    public DateTimeOffset CreatedAtUtc { get; private set; }
-
-    public DateTimeOffset UpdatedAtUtc { get; private set; }
 
     /// <summary>
     /// Records a payment session that has already been created with the provider —
@@ -178,6 +175,6 @@ public sealed class Payment : AggregateRoot<Guid>
         return Result.Success();
     }
 
-    private void Touch() => UpdatedAtUtc = DateTimeOffset.Now;
+    private void Touch() => ModifiedAt = DateTimeOffset.Now;
 
 }

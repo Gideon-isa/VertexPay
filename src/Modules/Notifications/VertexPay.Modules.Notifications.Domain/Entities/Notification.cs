@@ -10,7 +10,7 @@ public sealed class Notification : AggregateRoot<Guid>
         // EF Core
     }
 
-    private Notification(Guid id, Guid? userId, NotificationChannel channel, NotificationEvent notificationEvent, string message, DateTimeOffset createdAtUtc)
+    private Notification(Guid id, Guid? userId, NotificationChannel channel, NotificationEvent notificationEvent, string message, DateTimeOffset createdAt)
         : base(id)
     {
         UserId = userId;
@@ -18,7 +18,7 @@ public sealed class Notification : AggregateRoot<Guid>
         Event = notificationEvent;
         Message = message;
         Status = NotificationStatus.Pending;
-        CreatedAtUtc = createdAtUtc;
+        CreatedAt = createdAt;
     }
 
     /// <summary>
@@ -37,9 +37,7 @@ public sealed class Notification : AggregateRoot<Guid>
 
     public string? FailureReason { get; private set; }
 
-    public DateTimeOffset CreatedAtUtc { get; private set; }
-
-    public DateTimeOffset? SentAtUtc { get; private set; }
+    public DateTimeOffset? SentAt { get; private set; }
 
     public static Result<Notification> Create(Guid? userId, NotificationChannel channel, NotificationEvent notificationEvent, string message, NotificationAudience audience)
     {
@@ -64,7 +62,7 @@ public sealed class Notification : AggregateRoot<Guid>
         }
 
         Status = NotificationStatus.Sent;
-        SentAtUtc = DateTimeOffset.Now;
+        SentAt = DateTimeOffset.Now;
 
         return Result.Success();
     }

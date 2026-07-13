@@ -40,13 +40,13 @@ namespace VertexPay.Modules.Ledger.Infrastructure.Database.Migrations
                         .HasColumnType("text")
                         .HasColumnName("error");
 
-                    b.Property<DateTimeOffset>("OccurredOnUtc")
+                    b.Property<DateTimeOffset>("OccurredAt")
                         .HasColumnType("timestamp with time zone")
-                        .HasColumnName("occurred_on_utc");
+                        .HasColumnName("occurred_at");
 
-                    b.Property<DateTimeOffset?>("ProcessedOnUtc")
+                    b.Property<DateTimeOffset?>("ProcessedAt")
                         .HasColumnType("timestamp with time zone")
-                        .HasColumnName("processed_on_utc");
+                        .HasColumnName("processed_at");
 
                     b.Property<string>("Type")
                         .IsRequired()
@@ -93,13 +93,13 @@ namespace VertexPay.Modules.Ledger.Infrastructure.Database.Migrations
                         .HasColumnType("text")
                         .HasColumnName("error");
 
-                    b.Property<DateTime>("OccurredOnUtc")
+                    b.Property<DateTimeOffset>("OccurredAt")
                         .HasColumnType("timestamp with time zone")
-                        .HasColumnName("occurred_on_utc");
+                        .HasColumnName("occurred_at");
 
-                    b.Property<DateTime?>("ProcessedOnUtc")
+                    b.Property<DateTimeOffset?>("ProcessedAt")
                         .HasColumnType("timestamp with time zone")
-                        .HasColumnName("processed_on_utc");
+                        .HasColumnName("processed_at");
 
                     b.Property<string>("Type")
                         .IsRequired()
@@ -141,6 +141,14 @@ namespace VertexPay.Modules.Ledger.Infrastructure.Database.Migrations
                         .HasColumnType("text")
                         .HasColumnName("commission_type");
 
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
                     b.Property<DateTimeOffset?>("DeactivatedAtUtc")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("deactivated_at_utc");
@@ -156,6 +164,14 @@ namespace VertexPay.Modules.Ledger.Infrastructure.Database.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean")
                         .HasColumnName("is_deleted");
+
+                    b.Property<DateTimeOffset?>("ModifiedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modified_at");
+
+                    b.Property<Guid>("ModifiedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modified_by");
 
                     b.Property<string>("ProductType")
                         .IsRequired()
@@ -188,9 +204,13 @@ namespace VertexPay.Modules.Ledger.Infrastructure.Database.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
-                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                    b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
-                        .HasColumnName("created_at_utc");
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean")
@@ -200,6 +220,14 @@ namespace VertexPay.Modules.Ledger.Infrastructure.Database.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("ledger_transaction_id");
 
+                    b.Property<DateTimeOffset?>("ModifiedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modified_at");
+
+                    b.Property<Guid>("ModifiedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modified_by");
+
                     b.Property<string>("Type")
                         .IsRequired()
                         .HasColumnType("text")
@@ -207,9 +235,6 @@ namespace VertexPay.Modules.Ledger.Infrastructure.Database.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_ledger_entries");
-
-                    b.HasIndex("CreatedAtUtc")
-                        .HasDatabaseName("ix_ledger_entries_created_at_utc");
 
                     b.HasIndex("LedgerTransactionId")
                         .HasDatabaseName("ix_ledger_entries_ledger_transaction_id");
@@ -231,13 +256,29 @@ namespace VertexPay.Modules.Ledger.Infrastructure.Database.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("business_transaction_id");
 
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
                     b.Property<DateTimeOffset>("CreatedAtUtc")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at_utc");
 
+                    b.Property<Guid>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean")
                         .HasColumnName("is_deleted");
+
+                    b.Property<DateTimeOffset?>("ModifiedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modified_at");
+
+                    b.Property<Guid>("ModifiedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modified_by");
 
                     b.Property<Guid?>("ReversesLedgerTransactionId")
                         .HasColumnType("uuid")

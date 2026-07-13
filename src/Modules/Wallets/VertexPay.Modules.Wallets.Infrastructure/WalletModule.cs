@@ -5,12 +5,14 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using VertexPay.Common.Application.Messaging;
 using VertexPay.Common.Domain.EventBus;
+using VertexPay.Common.Domain.Messaging;
 using VertexPay.Common.Infrastructure.Outbox;
 using VertexPay.Modules.Ledger.Infrastructure.Database;
 using VertexPay.Modules.Wallets.Application;
 using VertexPay.Modules.Wallets.Application.Abstractions.Data;
 using VertexPay.Modules.Wallets.Infrastructure.Database;
 using VertexPay.Modules.Wallets.Infrastructure.Inbox;
+using VertexPay.Modules.Wallets.Infrastructure.Messaging;
 using VertexPay.Modules.Wallets.Infrastructure.Outbox;
 using VertexPay.Modules.Wallets.Presentation;
 
@@ -23,6 +25,7 @@ public static class WalletModule
         services.AddInfrastructure(configuration);
         services.AddDomainEventHandlers();
         services.AddIntegrationEventHandlers(); 
+        services.AddSingleton<IModuleMessagingConfiguration, WalletModuleMessagingConfiguration>();
         return services;
     }
 

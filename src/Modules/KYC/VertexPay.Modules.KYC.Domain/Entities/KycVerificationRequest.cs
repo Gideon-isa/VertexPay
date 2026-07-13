@@ -22,7 +22,7 @@ public sealed class KycVerificationRequest : AggregateRoot<Guid>
         // EF Core
     }
 
-    private KycVerificationRequest(Guid id, Guid userId, KycTier requestedTier, KycDocumentType documentType, string documentReference, DateTime submittedAtUtc)
+    private KycVerificationRequest(Guid id, Guid userId, KycTier requestedTier, KycDocumentType documentType, string documentReference, DateTimeOffset submittedAt)
         : base(id)
     {
         UserId = userId;
@@ -30,7 +30,7 @@ public sealed class KycVerificationRequest : AggregateRoot<Guid>
         DocumentType = documentType;
         DocumentReference = documentReference;
         Status = KycVerificationStatus.Pending;
-        SubmittedAtUtc = submittedAtUtc;
+        SubmittedAt = submittedAt;
     }
 
     public Guid UserId { get; private set; }
@@ -43,11 +43,11 @@ public sealed class KycVerificationRequest : AggregateRoot<Guid>
 
     public KycVerificationStatus Status { get; private set; }
 
-    public DateTime SubmittedAtUtc { get; private set; }
+    public DateTimeOffset SubmittedAt { get; private set; }
 
     public Guid? ReviewedByAdminId { get; private set; }
 
-    public DateTime? ReviewedAtUtc { get; private set; }
+    public DateTimeOffset? ReviewedAt { get; private set; }
 
     public string? RejectionReason { get; private set; }
 
@@ -99,7 +99,7 @@ public sealed class KycVerificationRequest : AggregateRoot<Guid>
 
         Status = KycVerificationStatus.Approved;
         ReviewedByAdminId = adminId;
-        ReviewedAtUtc = DateTime.UtcNow;
+        ReviewedAt = DateTimeOffset.Now;
 
         Raise(new KycTierApprovedDomainEvent(Id, UserId, RequestedTier));
 
@@ -125,7 +125,7 @@ public sealed class KycVerificationRequest : AggregateRoot<Guid>
 
         Status = KycVerificationStatus.Rejected;
         ReviewedByAdminId = adminId;
-        ReviewedAtUtc = DateTime.UtcNow;
+        ReviewedAt = DateTimeOffset.UtcNow;
         RejectionReason = reason;
 
         Raise(new KycTierRejectedDomainEvent(Id, UserId, RequestedTier, reason));

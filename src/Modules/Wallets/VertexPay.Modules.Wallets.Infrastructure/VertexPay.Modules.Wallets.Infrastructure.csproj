@@ -5,4 +5,7 @@
     <ProjectReference Include="..\VertexPay.Modules.Wallets.Application\VertexPay.Modules.Wallets.Application.csproj" />
     <ProjectReference Include="..\VertexPay.Modules.Wallets.Presentation\VertexPay.Modules.Wallets.Presentation.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Database\Migrations\" />
+  </ItemGroup>
 </Project>

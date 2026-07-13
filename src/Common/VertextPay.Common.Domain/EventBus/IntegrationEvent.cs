@@ -6,12 +6,12 @@ public abstract record IntegrationEvent : IIntegrationEvent
     {
         
     }
-    protected IntegrationEvent(Guid id, DateTimeOffset occuredOnUtc)
+    protected IntegrationEvent(Guid id, DateTimeOffset occuredAt)
     {
         Id = id;
-        OccurredOnUtc = occuredOnUtc;
+        OccurredAt = occuredAt;
     }
     public Guid Id { get; init; }
 
-    public DateTimeOffset OccurredOnUtc { get; init; }
+    public DateTimeOffset OccurredAt { get; init; }
 }

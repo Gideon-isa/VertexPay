@@ -1,13 +1,13 @@
 ﻿using System.Data.Common;
 using Dapper;
+using VertexPay.Common.Application.Data;
 using VertexPay.Common.Application.Messaging;
 using VertexPay.Common.Domain;
-using VertexPay.Common.Domain.Data;
 using VertexPay.Common.Infrastructure.Outbox;
 
 namespace VertexPay.Modules.Users.Infrastructure.Outbox;
 
-internal sealed class IdempotentDomainEventHandlerr<TDomainEvent>(
+internal sealed class IdempotentDomainEventHandler<TDomainEvent>(
     IDomainEventHandler<TDomainEvent> decorated,
     IDbConnectionFactory dbConnectionFactory)
     : DomainEventHandler<TDomainEvent>
@@ -30,7 +30,7 @@ internal sealed class IdempotentDomainEventHandlerr<TDomainEvent>(
         DbConnection dbConnection,
         OutboxMessageConsumer outboxMessageConsumer)
     {
-        string sql = OutboxSql.InsertOutboxConsumerMessages;
+        string sql = OutboxSql.OutboxConsumerMessagesExists;
         return await dbConnection.ExecuteScalarAsync<bool>(sql, outboxMessageConsumer);
     }
 
@@ -38,7 +38,7 @@ internal sealed class IdempotentDomainEventHandlerr<TDomainEvent>(
         DbConnection dbConnection,
         OutboxMessageConsumer outboxMessageConsumer)
     {
-        string sql = OutboxSql.OutboxConsumerMessagesExists;
+        string sql = OutboxSql.InsertOutboxConsumerMessages;
         await dbConnection.ExecuteAsync(sql, outboxMessageConsumer);
     }
 }

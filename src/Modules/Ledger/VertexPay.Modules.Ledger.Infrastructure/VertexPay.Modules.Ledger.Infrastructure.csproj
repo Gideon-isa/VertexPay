@@ -7,5 +7,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Database\Migrations\" />
+    <Folder Include="Persistence\Queries\" />
   </ItemGroup>
 </Project>

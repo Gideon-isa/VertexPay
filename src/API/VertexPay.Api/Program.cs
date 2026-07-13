@@ -40,15 +40,14 @@ builder.Services.AddWalletModule(builder.Configuration);
 builder.Services.AddLedgerModule(builder.Configuration);
 
 
+builder.Configuration.AddModuleConfiguration(["users", "kyc", "payments", "wallet", "ledger", "admin", "notifications", "providers", "reconciliation", "refunds", "transaction"]);
+
 builder.Services.AddCommonInfrastructure(
     builder,
     "test",
     rabbitMqSettings,
     databaseConnectionString, 
     redisConnectionString);
-
-builder.Configuration.AddModuleConfiguration(["users", "kyc", "payments", "wallet", "ledger", "admin", "notifications", "providers", "reconciliation", "refunds", "transaction"]);
-
 
 WebApplication app = builder.Build();
 

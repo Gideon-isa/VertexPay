@@ -7,9 +7,9 @@ using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
 using Quartz;
 using VertexPay.Common.Application.Clock;
+using VertexPay.Common.Application.Data;
 using VertexPay.Common.Application.Messaging;
 using VertexPay.Common.Domain;
-using VertexPay.Common.Domain.Data;
 using VertexPay.Common.Infrastructure.Outbox;
 using VertexPay.Common.Infrastructure.Serializer;
 
@@ -72,7 +72,7 @@ internal sealed partial class ProcessOutboxJob(IDbConnectionFactory dbConnection
             new
             {
                 outboxMessage.Id,
-                ProcessedOnUtc = dateTimeProvider.UtcNow,
+                ProcessedOnUtc = dateTimeProvider.Now,
                 Error = exception?.ToString()
             },
             transaction: transaction);
@@ -92,7 +92,7 @@ internal sealed partial class ProcessOutboxJob(IDbConnectionFactory dbConnection
             },
             transaction: transaction);
 
-        return [.. outboxMessages];
+        return outboxMessages.ToList();
     }
     #endregion
 }

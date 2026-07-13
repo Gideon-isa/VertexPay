@@ -3,21 +3,25 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
+using VertexPay.Common.Application.Messaging;
 using VertexPay.Common.Domain.Authorization;
 using VertexPay.Common.Domain.Messaging;
+using VertexPay.Common.Infrastructure.Outbox;
 using VertexPay.Common.Presentation.Endpoints;
+using VertexPay.Modules.Users.Application;
 using VertexPay.Modules.Users.Application.Abstractions.Data;
 using VertexPay.Modules.Users.Application.Abstractions.Identity;
-using VertexPay.Modules.Users.Application.Users.RegisterUser;
-using VertexPay.Modules.Users.Domain;
+using VertexPay.Modules.Users.Application.Abstractions.Queries;
+using VertexPay.Modules.Users.Domain.Repositories;
 using VertexPay.Modules.Users.Infrastructure.Authorization;
 using VertexPay.Modules.Users.Infrastructure.Database;
 using VertexPay.Modules.Users.Infrastructure.Identity;
 using VertexPay.Modules.Users.Infrastructure.Messaging;
-using VertexPay.Modules.Users.Infrastructure.Users;
-using Wolverine;
-using Wolverine.RabbitMQ;
+using VertexPay.Modules.Users.Infrastructure.Outbox;
+using VertexPay.Modules.Users.Infrastructure.Persistence.Queries;
+using VertexPay.Modules.Users.Infrastructure.Persistence.Respositories;
 
 namespace VertexPay.Modules.Users.Infrastructure;
 
@@ -29,8 +33,8 @@ public static class UserModule
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        //services.AddDomainEventHandlers();
-        //services.AddIntegrationEventHandlers();
+        services.AddDomainEventHandlers();
+        services.AddIntegrationEventHandlers();
 
         services.AddInfrastructure(configuration);
 
@@ -66,37 +70,37 @@ public static class UserModule
                     configuration.GetConnectionString("Database"),
                     npgsqlOptions => npgsqlOptions
                         .MigrationsHistoryTable(HistoryRepository.DefaultTableName, Schemas.Users))
-                //.AddInterceptors(sp.GetRequiredService<InsertOutboxMessagesInterceptor>())
+                .AddInterceptors(sp.GetRequiredService<InsertOutboxMessagesInterceptor>())
                 .UseSnakeCaseNamingConvention());
 
         services.AddScoped<IUserRepository, UserRepository>();
-        services.AddScoped<IUnitOfWork, UsersDbContext>();
-        //services.Configure<Outbox.OutboxOptions>(configuration.GetSection("Users:Outbox"));
-        //services.ConfigureOptions<ConfigureProcessOutboxJob>();
+        services.AddScoped<IUserQuery, UserQuery>();
+        services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<UsersDbContext>());
+        services.Configure<Outbox.OutboxOptions>(configuration.GetSection("Users:Outbox"));
+        services.ConfigureOptions<ConfigureProcessOutboxJob>();
     }
 
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Major Code Smell", "S125:Sections of code should not be commented out", Justification = "<Pending>")]
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Style", "IDE0060:Remove unused parameter", Justification = "<Pending>")]
+
     private static void AddDomainEventHandlers(this IServiceCollection services)
     {
-        //Type[] domainEventHandlers = Application.UserPresentationAssemblyReference.ApplicationAssembly
-        //    .GetTypes()
-        //    .Where(t => t.IsAssignableTo(typeof(IDomainEventHandler)))
-        //    .ToArray();
+        Type[] domainEventHandlers = UserApplicationAssemblyReference.ApplicationAssembly
+            .GetTypes()
+            .Where(t => t.IsAssignableTo(typeof(IDomainEventHandler)))
+            .ToArray();
 
-        //foreach (Type domainEventHandler in domainEventHandlers)
-        //{
-        //    services.TryAddScoped(domainEventHandler);
+        foreach (Type domainEventHandler in domainEventHandlers)
+        {
+            services.TryAddScoped(domainEventHandler);
 
-        //    Type domainEvent = domainEventHandler
-        //        .GetInterfaces()
-        //        .Single(i => i.IsGenericType)
-        //        .GetGenericArguments()
-        //        .Single();
+            Type domainEvent = domainEventHandler
+                .GetInterfaces()
+                .Single(i => i.IsGenericType)
+                .GetGenericArguments()
+                .Single();
 
-        //    Type closedIdempotenntHandler = typeof(IdempotentDomainEventHandler<>).MakeGenericType(domainEvent);
-        //    services.Decorate(domainEventHandler, closedIdempotenntHandler);
-        //}
+            Type closedIdempotenntHandler = typeof(IdempotentDomainEventHandler<>).MakeGenericType(domainEvent);
+            services.Decorate(domainEventHandler, closedIdempotenntHandler);
+        }
     }
 
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Major Code Smell", "S125:Sections of code should not be commented out", Justification = "<Pending>")]

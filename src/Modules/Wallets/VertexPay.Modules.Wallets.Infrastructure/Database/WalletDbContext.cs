@@ -3,7 +3,7 @@ using VertexPay.Common.Infrastructure.Inbox;
 using VertexPay.Common.Infrastructure.Outbox;
 using VertexPay.Modules.Ledger.Infrastructure.Database;
 using VertexPay.Modules.Wallets.Application.Abstractions.Data;
-using VertexPay.Modules.Wallets.Infrastructure.Wallet;
+using VertexPay.Modules.Wallets.Infrastructure.Configuration;
 
 namespace VertexPay.Modules.Wallets.Infrastructure.Database;
 

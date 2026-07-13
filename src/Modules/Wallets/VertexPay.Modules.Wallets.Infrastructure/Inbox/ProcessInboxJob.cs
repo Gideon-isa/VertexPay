@@ -7,7 +7,7 @@ using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
 using Quartz;
 using VertexPay.Common.Application.Clock;
-using VertexPay.Common.Domain.Data;
+using VertexPay.Common.Application.Data;
 using VertexPay.Common.Domain.EventBus;
 using VertexPay.Common.Infrastructure.Inbox;
 using VertexPay.Common.Infrastructure.Serializer;
@@ -109,7 +109,7 @@ internal sealed class ProcessInboxJob(
             new
             {
                 inboxMessage.Id,
-                ProcessedOnUtc = dateTimeProvider.UtcNow,
+                ProcessedAt = dateTimeProvider.Now,
                 Error = exception?.ToString()
             },
             transaction: transaction);
