@@ -28,7 +28,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\Modules\Ledger\VertexPay.Modules.Ledger.Infrastructure\VertexPay.Modules.Ledger.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Modules\Users\VertexPay.Modules.Users.Infrastructure\VertexPay.Modules.Users.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Wallets\VertexPay.Modules.Wallets.Infrastructure\VertexPay.Modules.Wallets.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

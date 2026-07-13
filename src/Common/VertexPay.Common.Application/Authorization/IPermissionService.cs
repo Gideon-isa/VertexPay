@@ -1,6 +1,6 @@
 ﻿using VertexPay.Common.Domain;
 
-namespace VertexPay.Common.Application.Authorization;
+namespace VertexPay.Common.Domain.Authorization;
 
 public interface IPermissionService
 {

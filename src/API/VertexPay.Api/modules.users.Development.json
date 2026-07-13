@@ -12,7 +12,7 @@
       "AdminUrl": "http://vertexpay.identity:8080/admin/realms/vertexpay/",
       "TokenUrl": "http://vertexpay.identity:8080/realms/vertexpay/protocol/openid-connect/token",
       "ConfidentialClientId": "vertexpay-confidential-client",
-      "ConfidentialClientSecret": "1yaktTWtVDoet7zTBItXv5qBXAJroN1g",
+      "ConfidentialClientSecret": "RYu6k8UH37gipfCCSNxX06cT5k5eaGSZ",
       "PublicClientId": "vertexpay-public-client"
     }
   }

@@ -1,6 +1,6 @@
-﻿using VertexPay.Common.Application.EventBus;
+﻿using VertexPay.Common.Domain.EventBus;
 
-namespace VertexPay.Common.Application.EventBus;
+namespace VertexPay.Common.Domain.EventBus;
 
 public interface IIntegrationEventHandler<in TIntegrationEvent> : IIntegrationEventHandler
     where TIntegrationEvent : IIntegrationEvent

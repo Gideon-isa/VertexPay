@@ -7,6 +7,8 @@ services:
     depends_on:
        vertex.database:
           condition: service_healthy
+       vertexpay.queue:
+          condition: service_healthy
     build:
       context: .
       dockerfile: src/API/VertexPay.Api/Dockerfile
@@ -86,6 +88,13 @@ services:
     environment:
       RABBITMQ_DEFAULT_USER: admin
       RABBITMQ_DEFAULT_PASS: admin
+
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "check_running"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 
 volumes:
    rabbitmq_data:

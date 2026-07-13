@@ -1,7 +1,7 @@
 ﻿using VertexPay.Common.Domain;
 using VertexPay.Modules.Users.Application.Abstractions.Data;
 using VertexPay.Modules.Users.Application.Abstractions.Identity;
-using VertexPay.Modules.Users.Domain;
+using VertexPay.Modules.Users.Domain.Repositories;
 using VertexPay.Modules.Users.Domain.Users.Entities;
 using VertexPay.Modules.Users.Domain.Users.ValueObjects;
 
@@ -31,10 +31,15 @@ public sealed class RegisterUserHandler(
             fullName: null,
             identityId: registrationResult.Value);
 
+        if (userResult.IsFailure)
+        {
+            return Result.Failure<Guid>(userResult.Error);
+        }
+
         userRepository.Insert(userResult.Value);
 
-        await unitOfWork.SaveChangesAsync(cancellationToken);
-
+        int rows = await unitOfWork.SaveChangesAsync(cancellationToken);
+        Console.WriteLine(rows);
         return userResult.Value.Id;
     }
 }

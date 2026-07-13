@@ -1,5 +1,5 @@
 {
-  "Users": {
+  "Providers": {
     "Outbox": {
       "IntervalInSeconds": 15,
       "BatchSize": 20

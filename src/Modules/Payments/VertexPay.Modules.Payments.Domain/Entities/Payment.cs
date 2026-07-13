@@ -2,7 +2,6 @@
 using VertexPay.Common.Domain.ValueObjects;
 using VertexPay.Modules.Payments.Domain.DomainEvents;
 using VertexPay.Modules.Payments.Domain.Enum;
-using static System.Net.WebRequestMethods;
 
 namespace VertexPay.Modules.Payments.Domain.Entities;
 
@@ -13,7 +12,7 @@ public sealed class Payment : AggregateRoot<Guid>
         // EF Core
     }
 
-    private Payment(Guid id, Guid transactionId, PaymentProvider provider, string providerReference, Money amount, DateTime createdAtUtc)
+    private Payment(Guid id, Guid transactionId, PaymentProvider provider, string providerReference, Money amount, DateTimeOffset createdAt)
         : base(id)
     {
         TransactionId = transactionId;
@@ -21,8 +20,8 @@ public sealed class Payment : AggregateRoot<Guid>
         ProviderReference = providerReference;
         Amount = amount;
         Status = PaymentStatus.Initiated;
-        CreatedAtUtc = createdAtUtc;
-        UpdatedAtUtc = createdAtUtc;
+        CreatedAt = createdAt;
+        ModifiedAt = createdAt;
     }
 
     public Guid TransactionId { get; private set; }
@@ -44,9 +43,6 @@ public sealed class Payment : AggregateRoot<Guid>
 
     public string? LastWebhookPayloadHash { get; private set; }
 
-    public DateTime CreatedAtUtc { get; private set; }
-
-    public DateTime UpdatedAtUtc { get; private set; }
 
     /// <summary>
     /// Records a payment session that has already been created with the provider —
@@ -70,7 +66,7 @@ public sealed class Payment : AggregateRoot<Guid>
             return Result.Failure<Payment>(new DomainError("400", "Payment.AmountMustBePositive, A payment amount must be greater than zero.", ErrorType.Failure));
         }
 
-        var payment = new Payment(Guid.NewGuid(), transactionId, provider, providerReference, amount, DateTime.UtcNow);
+        var payment = new Payment(Guid.NewGuid(), transactionId, provider, providerReference, amount, DateTimeOffset.UtcNow);
 
         payment.Raise(new PaymentInitiatedDomainEvent(payment.Id, transactionId, provider, amount));
 
@@ -179,6 +175,6 @@ public sealed class Payment : AggregateRoot<Guid>
         return Result.Success();
     }
 
-    private void Touch() => UpdatedAtUtc = DateTime.UtcNow;
+    private void Touch() => ModifiedAt = DateTimeOffset.Now;
 
 }

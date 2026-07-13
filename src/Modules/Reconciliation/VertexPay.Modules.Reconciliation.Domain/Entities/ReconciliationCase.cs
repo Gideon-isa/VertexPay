@@ -11,7 +11,7 @@ public class ReconciliationCase : AggregateRoot<Guid>
         // EF Core
     }
 
-    private ReconciliationCase(Guid id, Guid transactionId, ReconciliationCaseType caseType, string details, ReconciliationCaseStatus status, DateTime detectedAtUtc)
+    private ReconciliationCase(Guid id, Guid transactionId, ReconciliationCaseType caseType, string details, ReconciliationCaseStatus status, DateTimeOffset detectedAtUtc)
         : base(id)
     {
         TransactionId = transactionId;
@@ -29,13 +29,13 @@ public class ReconciliationCase : AggregateRoot<Guid>
 
     public string Details { get; private set; } = null!;
 
-    public DateTime DetectedAtUtc { get; private set; }
+    public DateTimeOffset DetectedAtUtc { get; private set; }
 
     public Guid? ResolvedByAdminId { get; private set; }
 
     public string? Resolution { get; private set; }
 
-    public DateTime? ResolvedAtUtc { get; private set; }
+    public DateTimeOffset? ResolvedAtUtc { get; private set; }
 
     /// <summary>
     /// LedgerMismatch cases are created directly into Escalated — see
@@ -57,7 +57,7 @@ public class ReconciliationCase : AggregateRoot<Guid>
             ? ReconciliationCaseStatus.Escalated
             : ReconciliationCaseStatus.Open;
 
-        var reconciliationCase = new ReconciliationCase(Guid.NewGuid(), transactionId, caseType, details, initialStatus, DateTime.UtcNow);
+        var reconciliationCase = new ReconciliationCase(Guid.NewGuid(), transactionId, caseType, details, initialStatus, DateTimeOffset.Now);
 
         reconciliationCase.Raise(new ReconciliationCaseDetectedDomainEvent(reconciliationCase.Id, transactionId, caseType, initialStatus));
 
@@ -97,7 +97,7 @@ public class ReconciliationCase : AggregateRoot<Guid>
         Status = ReconciliationCaseStatus.Resolved;
         ResolvedByAdminId = adminId;
         Resolution = resolution;
-        ResolvedAtUtc = DateTime.UtcNow;
+        ResolvedAtUtc = DateTimeOffset.Now;
 
         Raise(new ReconciliationCaseResolvedDomainEvent(Id, TransactionId, adminId, resolution));
 

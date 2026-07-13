@@ -1,5 +1,5 @@
-﻿using MassTransit;
-using VertexPay.Common.Application.EventBus;
+﻿using VertexPay.Common.Application.EventBus;
+using VertexPay.Common.Domain.EventBus;
 using Wolverine;
 
 namespace VertexPay.Common.Infrastructure.EventBus;

@@ -1,2 +1,11 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\VertexPay.Common.Contracts\VertexPay.Common.Messages.csproj" />
+    <ProjectReference Include="..\..\..\Common\VertexPay.Common.Infrastructure\VertexPay.Common.Infrastructure.csproj" />
+    <ProjectReference Include="..\VertexPay.Modules.Wallets.Application\VertexPay.Modules.Wallets.Application.csproj" />
+    <ProjectReference Include="..\VertexPay.Modules.Wallets.Presentation\VertexPay.Modules.Wallets.Presentation.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Database\Migrations\" />
+  </ItemGroup>
 </Project>

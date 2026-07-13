@@ -1,6 +1,6 @@
 ﻿namespace VertexPay.Common.Domain;
 
-public abstract class AggregateRoot<TKey> : Entity<TKey> where TKey : notnull
+public abstract class AggregateRoot<TKey> :  AuditableEntity<TKey>, IHasDomainEvents where TKey : notnull
 {
     private readonly List<IDomainEvent> _domainEvents = [];
 

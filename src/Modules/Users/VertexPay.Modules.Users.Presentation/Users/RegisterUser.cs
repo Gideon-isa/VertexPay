@@ -11,7 +11,6 @@ namespace VertexPay.Modules.Users.Presentation.Users;
 
 internal sealed class RegisterUser : IEndpoint
 {
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Major Code Smell", "S125:Sections of code should not be commented out", Justification = "<Pending>")]
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
         app.MapPost("users/register", async (RegisterUserRequest request, IMessageBus bus) =>

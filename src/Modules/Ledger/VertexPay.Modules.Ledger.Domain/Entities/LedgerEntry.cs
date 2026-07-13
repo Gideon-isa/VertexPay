@@ -10,7 +10,7 @@ namespace VertexPay.Modules.Ledger.Domain.Entities;
 /// constructor is internal — the only way a LedgerEntry comes into existence is as one
 /// of the two balanced sides created inside LedgerTransaction.Create.
 /// </summary>
-public sealed class LedgerEntry : Entity<Guid>
+public sealed class LedgerEntry : AuditableEntity<Guid>
 {
     private LedgerEntry()
     {
@@ -23,27 +23,25 @@ public sealed class LedgerEntry : Entity<Guid>
         LedgerEntryType type,
         Money amount,
         Guid ledgerTransactionId,
-        DateTime createdAtUtc)
+        DateTimeOffset createdAt)
         : base(id)
     {
         Account = account;
         Type = type;
         Amount = amount;
         LedgerTransactionId = ledgerTransactionId;
-        CreatedAtUtc = createdAtUtc;
+        CreatedAt = createdAt;
     }
 
-    public LedgerAccountReference Account { get; private set; } = null!;
+    public LedgerAccountReference Account { get; init; } = null!;
 
-    public LedgerEntryType Type { get; private set; }
+    public LedgerEntryType Type { get; init; }
 
-    public Money Amount { get; private set; } = null!;
+    public Money Amount { get; init; } = null!;
 
     /// <summary>
     /// Correlates the two lines of one posting back to their parent LedgerTransaction.
     /// </summary>
     public Guid LedgerTransactionId { get; private set; }
-
-    public DateTime CreatedAtUtc { get; private set; }
 
 }

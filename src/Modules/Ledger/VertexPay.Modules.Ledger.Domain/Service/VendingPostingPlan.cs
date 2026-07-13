@@ -9,4 +9,4 @@ namespace VertexPay.Modules.Ledger.Domain.Service;
 /// </summary>
 public sealed record VendingPostingPlan(
     LedgerTransaction FundingTransaction, 
-    LedgerTransaction? ComissionTransaction);
+    LedgerTransaction? CommissionTransaction);

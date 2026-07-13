@@ -40,7 +40,7 @@ public sealed class VendingPostingPlanner
         // there's nothing to carve out, and LedgerTransaction.Create rejects zero amounts.
         if (calc.CommissionAmount == 0)
         {
-            return new VendingPostingPlan(fundingResult.Value, ComissionTransaction: null);
+            return new VendingPostingPlan(fundingResult.Value, CommissionTransaction: null);
         }
 
         // Transaction 2: redirect the commission slice out of what's payable to the

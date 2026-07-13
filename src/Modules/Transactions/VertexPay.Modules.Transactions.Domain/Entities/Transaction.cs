@@ -28,7 +28,7 @@ public sealed class Transaction : AggregateRoot<Guid>
         // EF Core
     }
 
-    private Transaction(Guid id, Guid userId, TransactionType type, Money amount, IdempotencyKey idempotencyKey, DateTime createdAtUtc)
+    private Transaction(Guid id, Guid userId, TransactionType type, Money amount, IdempotencyKey idempotencyKey, DateTimeOffset createdAtUtc)
         : base(id)
     {
         UserId = userId;
@@ -50,9 +50,9 @@ public sealed class Transaction : AggregateRoot<Guid>
 
     public TransactionStatus Status { get; private set; }
 
-    public DateTime CreatedAtUtc { get; private set; }
+    public DateTimeOffset CreatedAtUtc { get; private set; }
 
-    public DateTime UpdatedAtUtc { get; private set; }
+    public DateTimeOffset UpdatedAtUtc { get; private set; }
 
     public string? FailureReason { get; private set; }
 
@@ -146,7 +146,7 @@ public sealed class Transaction : AggregateRoot<Guid>
         }
 
         FailureReason = reason;
-        UpdatedAtUtc = DateTime.UtcNow;
+        UpdatedAtUtc = DateTimeOffset.UtcNow;
         Status = TransactionStatus.Failed;
 
         Raise(new TransactionFailedDomainEvent(Id, reason));
@@ -199,7 +199,7 @@ public sealed class Transaction : AggregateRoot<Guid>
     {
         TransactionStatus previous = Status;
         Status = newStatus;
-        UpdatedAtUtc = DateTime.UtcNow;
+        UpdatedAtUtc =  DateTimeOffset.Now;
 
         Raise(new TransactionStatusChangedDomainEvent(Id, previous, newStatus));
 
