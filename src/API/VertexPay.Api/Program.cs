@@ -1,4 +1,5 @@
 using Serilog;
+using VertexPay.Api.Constants;
 using VertexPay.Api.Extensions;
 using VertexPay.Api.Middleware;
 using VertexPay.Common.Domain;
@@ -40,7 +41,18 @@ builder.Services.AddWalletModule(builder.Configuration);
 builder.Services.AddLedgerModule(builder.Configuration);
 
 
-builder.Configuration.AddModuleConfiguration(["users", "kyc", "payments", "wallet", "ledger", "admin", "notifications", "providers", "reconciliation", "refunds", "transaction"]);
+builder.Configuration.AddModuleConfiguration([
+    Settings.UserSettings, 
+    Settings.KycSettings, 
+    Settings.PaymentSettings,
+    Settings.WalletSettings,
+    Settings.LedgerSettings,
+    Settings.AdminSettings,
+    Settings.NotificationSettings,
+    Settings.ProviderSettings,
+    Settings.ReconciliationSettings,
+    Settings.RefundSettings,
+    Settings.TransactionSettings]);
 
 builder.Services.AddCommonInfrastructure(
     builder,

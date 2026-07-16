@@ -11,6 +11,7 @@ using VertexPay.Common.Application.Data;
 using VertexPay.Common.Domain.EventBus;
 using VertexPay.Common.Infrastructure.Inbox;
 using VertexPay.Common.Infrastructure.Serializer;
+using VertexPay.Modules.Wallets.Application;
 using VertexPay.Modules.Wallets.Presentation;
 
 namespace VertexPay.Modules.Wallets.Infrastructure.Inbox;
@@ -50,7 +51,7 @@ internal sealed class ProcessInboxJob(
                 IEnumerable<IIntegrationEventHandler> handlers = IntegrationEventHandlersFactory.GetHandlers(
                     integrationEvent.GetType(),
                     scope.ServiceProvider,
-                    WalletPresentaionAssemblyReference.PresentationAssembly);
+                    WalletApplicationAssemblyReference.ApplicationAssembly);
 
                 foreach (IIntegrationEventHandler integrationEventHandler in handlers)
                 {
@@ -67,7 +68,9 @@ internal sealed class ProcessInboxJob(
 
                 exception = caughtException;
             }
+
             await UpdateInboxMessageAsync(connection, transaction, inboxMessage, exception);
+            
         }
 
         await transaction.CommitAsync();
@@ -96,6 +99,7 @@ internal sealed class ProcessInboxJob(
         return inboxMessages.AsList();
     }
 
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Style", "IDE0037:Use inferred member name", Justification = "<Pending>")]
     private async Task UpdateInboxMessageAsync(
         IDbConnection connection,
         IDbTransaction transaction,
@@ -104,15 +108,17 @@ internal sealed class ProcessInboxJob(
     {
         string sql = InboxSql.UpdateInboxMessage;
 
-        await connection.ExecuteAsync(
+        int rowsAffected = await connection.ExecuteAsync(
             sql,
             new
             {
-                inboxMessage.Id,
+                Id = inboxMessage.Id,
                 ProcessedAt = dateTimeProvider.Now,
                 Error = exception?.ToString()
             },
             transaction: transaction);
+
+        Console.WriteLine(rowsAffected);
     }
     #endregion
 }

@@ -9,28 +9,17 @@ using Wolverine;
 
 namespace VertexPay.Modules.Wallets.Application.CloseWallet;
 
-public sealed class CloseWalletHandler
+public sealed class CloseWalletHandler(IWalletRepository walletRepository, IMessageBus messageBus, IUnitOfWork unitOfWork)
 {
-    private readonly IWalletRepository _walletRepository;
-    private readonly IMessageBus _messageBus;
-    private readonly IUnitOfWork _unitOfWork;
-
-    public CloseWalletHandler(IWalletRepository walletRepository, IMessageBus messageBus, IUnitOfWork unitOfWork)
-    {
-        _walletRepository = walletRepository;
-        _messageBus = messageBus;
-        _unitOfWork = unitOfWork;
-    }
-
     public async Task<Result> Handle(CloseWalletCommand cmd, CancellationToken token)
     {
-        Wallet? wallet = await _walletRepository.GetByIdAsync(cmd.WalletId, token);
+        Wallet? wallet = await walletRepository.GetByIdAsync(cmd.WalletId, token);
         if (wallet is null)
         {
             return Result.Failure(WalletErrors.NotFound(cmd.WalletId));
         }
 
-        Result<GetWalletBalanceResponse> walletResponse = await _messageBus
+        Result<GetWalletBalanceResponse> walletResponse = await messageBus
             .InvokeAsync<Result<GetWalletBalanceResponse>>(new GetWalletBalanceQuery(cmd.WalletId, cmd.Currency));
         
         if (walletResponse.IsFailure)
@@ -50,7 +39,7 @@ public sealed class CloseWalletHandler
         {
             return result;
         }
-        await _unitOfWork.SaveChangesAsync(token);
+        await unitOfWork.SaveChangesAsync(token);
         return Result.Success();
     }
 }

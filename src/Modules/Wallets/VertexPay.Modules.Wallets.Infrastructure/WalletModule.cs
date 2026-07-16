@@ -1,4 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System.Reflection;
+using ImTools;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -7,13 +9,17 @@ using VertexPay.Common.Application.Messaging;
 using VertexPay.Common.Domain.EventBus;
 using VertexPay.Common.Domain.Messaging;
 using VertexPay.Common.Infrastructure.Outbox;
-using VertexPay.Modules.Ledger.Infrastructure.Database;
 using VertexPay.Modules.Wallets.Application;
 using VertexPay.Modules.Wallets.Application.Abstractions.Data;
+using VertexPay.Modules.Wallets.Application.Abstractions.Queries;
+using VertexPay.Modules.Wallets.Application.GetWallet;
+using VertexPay.Modules.Wallets.Domain;
 using VertexPay.Modules.Wallets.Infrastructure.Database;
 using VertexPay.Modules.Wallets.Infrastructure.Inbox;
 using VertexPay.Modules.Wallets.Infrastructure.Messaging;
 using VertexPay.Modules.Wallets.Infrastructure.Outbox;
+using VertexPay.Modules.Wallets.Infrastructure.Persistence.Queries;
+using VertexPay.Modules.Wallets.Infrastructure.Persistence.Repositories;
 using VertexPay.Modules.Wallets.Presentation;
 
 namespace VertexPay.Modules.Wallets.Infrastructure;
@@ -43,10 +49,16 @@ public static class WalletModule
             .UseSnakeCaseNamingConvention();
         });
 
-        services.Configure<OutboxOptions>(configuration.GetSection("Wallet:Outbox"));
-
-        services.ConfigureOptions<ConfigureProcessOutboxJob>();
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<WalletDbContext>());
+
+        services.AddScoped<IWalletQuery, WalletQuery>();
+        services.AddScoped<IWalletRepository, WalletRepository>();
+
+        services.Configure<OutboxOptions>(configuration.GetSection("Wallet:Outbox"));
+        services.Configure<InboxOptions>(configuration.GetSection("Wallet:Inbox"));
+        services.ConfigureOptions<ConfigureProcessOutboxJob>();
+        services.ConfigureOptions<ConfigureProcessInboxJob>();
+
     }
 
     private static void AddDomainEventHandlers(this IServiceCollection services)
@@ -71,25 +83,30 @@ public static class WalletModule
 
     private static void AddIntegrationEventHandlers(this IServiceCollection services)
     {
-        Type[] integrationEventHandlers = [.. WalletPresentaionAssemblyReference.PresentationAssembly
-            .GetTypes()
-            .Where(t => t.IsAssignableTo(typeof(IIntegrationEventHandler)))];
+
+        Type[] integrationEventHandlers = GetTypeAssignableTo<IIntegrationEventHandler>(WalletApplicationAssemblyReference.ApplicationAssembly);
 
         foreach (Type integrationEventHandler in integrationEventHandlers)
         {
-            services.TryAddScoped(integrationEventHandler);
-
+            services.TryAddScoped(integrationEventHandler);        
+           
             Type integrationEvent = integrationEventHandler
                 .GetInterfaces()
                 .Single(i => i.IsGenericType)
                 .GetGenericArguments()
                 .Single();
 
-            Type closedIdempotentHandler =
-                typeof(IdempotentIntegrationEventHandler<>).MakeGenericType(integrationEvent);
-
+            Type closedIdempotentHandler = typeof(IdempotentIntegrationEventHandler<>).MakeGenericType(integrationEvent);
             services.Decorate(integrationEventHandler, closedIdempotentHandler);
         }
+    }
+
+    private static Type[] GetTypeAssignableTo<TInterface>(params Assembly[] assemblies)
+    {
+        return assemblies
+            .SelectMany(assembly => assembly.GetTypes())
+            .Where(type => type.IsAssignableTo(typeof(TInterface)))
+            .ToArray();
     }
     #endregion
 }

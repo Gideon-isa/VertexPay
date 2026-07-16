@@ -1,4 +1,4 @@
-﻿using VertexPay.Modules.Ledger.Infrastructure.Database;
+﻿using VertexPay.Modules.Wallets.Infrastructure.Database;
 
 namespace VertexPay.Modules.Wallets.Infrastructure.Inbox;
 
@@ -18,8 +18,8 @@ internal static class InboxSql
 
     public const string InserInboxMessage =
             $"""
-            INSERT INTO {Schemas.Wallet}.inbox_messages(id, type, content, occurred_on_utc)
-            VALUES (@Id, @Type, @Content::json, @OccurredOnUtc)
+            INSERT INTO {Schemas.Wallet}.inbox_messages(id, type, content, occurred_at)
+            VALUES (@Id, @Type, @Content::json, @OccurredAt)
             """;
 
     public const string UpdateInboxMessage =

@@ -28,6 +28,7 @@ where TIntegrationEvent : IIntegrationEvent
         await InsertInboxConsumerAsync(connection, inboxMessageConsumer);
     }
 
+    #region
     private static async Task<bool> InboxConsumerExistsAsync(
         DbConnection dbConnection,
         InboxMessageConsumer inboxMessageConsumer)
@@ -43,6 +44,7 @@ where TIntegrationEvent : IIntegrationEvent
         string sql = InboxSql.InsertInboxConsumer;
         await dbConnection.ExecuteAsync(sql, inboxMessageConsumer);
     }
+    #endregion
 }
 
 

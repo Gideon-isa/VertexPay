@@ -1,4 +1,4 @@
-﻿using VertexPay.Modules.Ledger.Infrastructure.Database;
+﻿using VertexPay.Modules.Wallets.Infrastructure.Database;
 
 namespace VertexPay.Modules.Wallets.Infrastructure.Outbox;
 

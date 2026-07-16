@@ -1,7 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using VertexPay.Common.Infrastructure.Inbox;
 using VertexPay.Common.Infrastructure.Outbox;
-using VertexPay.Modules.Ledger.Infrastructure.Database;
 using VertexPay.Modules.Wallets.Application.Abstractions.Data;
 using VertexPay.Modules.Wallets.Infrastructure.Configuration;
 
@@ -21,8 +20,5 @@ public class WalletDbContext(DbContextOptions<WalletDbContext> options) : DbCont
         modelBuilder.ApplyConfiguration(new OutboxMessageConsumerConfiguration());
 
         modelBuilder.ApplyConfiguration(new WalletConfiguration());
-
-
-        base.OnModelCreating(modelBuilder);
     }
 }

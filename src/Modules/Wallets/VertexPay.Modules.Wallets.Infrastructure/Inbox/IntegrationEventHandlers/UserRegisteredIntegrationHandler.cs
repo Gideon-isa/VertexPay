@@ -3,25 +3,18 @@ using Dapper;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 using VertexPay.Common.Application.Data;
+using VertexPay.Common.Domain.EventBus;
 using VertexPay.Common.Infrastructure.Inbox;
 using VertexPay.Common.Infrastructure.Serializer;
 using VertexPay.Common.Messages.Users;
-using VertexPay.Modules.Ledger.Infrastructure.Database;
 
 namespace VertexPay.Modules.Wallets.Infrastructure.Inbox.IntegrationEventHandlers;
 
-public sealed class UserRegisteredIntegrationHandler
+public sealed class UserRegisteredIntegrationHandler(IDbConnectionFactory dbConnectionFactory) 
 {
-    private readonly IDbConnectionFactory _dbConnectionFactory;
-
-    public UserRegisteredIntegrationHandler(IDbConnectionFactory dbConnectionFactory)
-    {
-        _dbConnectionFactory = dbConnectionFactory;
-    }
-
     public async Task Handle(UserRegisteredIntegrationEvent userRegistered)
     {
-        await using DbConnection connection = await _dbConnectionFactory.OpenConnectionAsync();
+        await using DbConnection connection = await dbConnectionFactory.OpenConnectionAsync();
 
 
         var inboxMessage = new InboxMessage

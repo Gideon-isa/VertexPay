@@ -18,7 +18,12 @@ public static class IntegrationEventHandlersFactory
             $"{assembly.GetName().Name}-{type.Name}",
             _ =>
             {
-                Type[] integrationEventHandlers = [.. assembly.GetTypes().Where(t => t.IsAssignableTo(typeof(IIntegrationEventHandler<>).MakeGenericType(type)))];
+                Type[] integrationEventHandlers = 
+                [.. assembly
+                .GetTypes()
+                .Where(t => t.IsAssignableTo(typeof(IIntegrationEventHandler<>)
+                .MakeGenericType(type)))
+                ];
 
                 return integrationEventHandlers;
             });

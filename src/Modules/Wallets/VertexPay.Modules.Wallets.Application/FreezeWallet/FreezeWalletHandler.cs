@@ -1,5 +1,6 @@
 ﻿using VertexPay.Common.Application.Execution;
 using VertexPay.Common.Domain;
+using VertexPay.Modules.Wallets.Application.Abstractions.Data;
 using VertexPay.Modules.Wallets.Domain;
 using VertexPay.Modules.Wallets.Domain.Entities;
 using VertexPay.Modules.Wallets.Domain.Errors;
@@ -7,23 +8,17 @@ using VertexPay.Modules.Wallets.Domain.Errors;
 
 namespace VertexPay.Modules.Wallets.Application.FreezeWallet;
 
-public sealed class FreezeWalletHandler
+public sealed class FreezeWalletHandler(IWalletRepository walletRepository, IUnitOfWork unitOfWork)
 {
-    private readonly IWalletRepository _walletRepository;
-
-    public FreezeWalletHandler(IWalletRepository walletRepository)
-    {
-        _walletRepository = walletRepository;
-    }
     
-    public async Task<Result> Handle(FreezeWalletCommand cmd, CancellationToken token)
+    public async Task<Result> Handle(FreezeWalletCommand cmd, CancellationToken cancelToken)
     {
         if (cmd.Initaitor is UserContext)
         {
             return Result.Failure(WalletErrors.UsersCannotFreezeOwnWallet);
         }
 
-        Wallet? wallet = await _walletRepository.GetByUserIdAsync(cmd.WalletId, token);
+        Wallet? wallet = await walletRepository.GetByIdAsync(cmd.WalletId, cancelToken);
         if (wallet is null)
         {
             return Result.Failure(WalletErrors.NotFound(cmd.WalletId));
@@ -35,7 +30,7 @@ public sealed class FreezeWalletHandler
             return result;
         }
 
-        await _walletRepository.AddAsync(wallet, token);
+        await unitOfWork.SaveChangesAsync(cancelToken);
         return Result.Success();
     }
 }
