@@ -23,6 +23,127 @@ namespace VertexPay.Modules.Users.Infrastructure.Database.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("PermissionRole", b =>
+                {
+                    b.Property<string>("PermissionCode")
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("permission_code");
+
+                    b.Property<string>("RoleName")
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("role_name");
+
+                    b.HasKey("PermissionCode", "RoleName")
+                        .HasName("pk_role_permissions");
+
+                    b.HasIndex("RoleName")
+                        .HasDatabaseName("ix_role_permissions_role_name");
+
+                    b.ToTable("role_permissions", "users");
+
+                    b.HasData(
+                        new
+                        {
+                            PermissionCode = "wallet:fund",
+                            RoleName = "Member"
+                        },
+                        new
+                        {
+                            PermissionCode = "wallet:read-balance",
+                            RoleName = "Member"
+                        },
+                        new
+                        {
+                            PermissionCode = "transaction:create",
+                            RoleName = "Member"
+                        },
+                        new
+                        {
+                            PermissionCode = "transaction:read-own-transaction",
+                            RoleName = "Member"
+                        },
+                        new
+                        {
+                            PermissionCode = "profile:read",
+                            RoleName = "Member"
+                        },
+                        new
+                        {
+                            PermissionCode = "profile:update",
+                            RoleName = "Member"
+                        },
+                        new
+                        {
+                            PermissionCode = "kyc:update",
+                            RoleName = "Member"
+                        },
+                        new
+                        {
+                            PermissionCode = "kyc:submit",
+                            RoleName = "Member"
+                        },
+                        new
+                        {
+                            PermissionCode = "notification:read-own",
+                            RoleName = "Member"
+                        },
+                        new
+                        {
+                            PermissionCode = "user:read-all",
+                            RoleName = "Administrator"
+                        },
+                        new
+                        {
+                            PermissionCode = "transaction:read-all",
+                            RoleName = "Administrator"
+                        },
+                        new
+                        {
+                            PermissionCode = "ledger:read-all",
+                            RoleName = "Administrator"
+                        },
+                        new
+                        {
+                            PermissionCode = "reconciliation:read",
+                            RoleName = "Administrator"
+                        },
+                        new
+                        {
+                            PermissionCode = "refund:initiate",
+                            RoleName = "Administrator"
+                        },
+                        new
+                        {
+                            PermissionCode = "provider:disable",
+                            RoleName = "Administrator"
+                        },
+                        new
+                        {
+                            PermissionCode = "provider:enable",
+                            RoleName = "Administrator"
+                        },
+                        new
+                        {
+                            PermissionCode = "kyc:review",
+                            RoleName = "Administrator"
+                        },
+                        new
+                        {
+                            PermissionCode = "kyc:approve-tier",
+                            RoleName = "Administrator"
+                        },
+                        new
+                        {
+                            PermissionCode = "wallet:freeze",
+                            RoleName = "Administrator"
+                        },
+                        new
+                        {
+                            PermissionCode = "wallet:unfreeze",
+                            RoleName = "Administrator"
+                        });
+                });
+
             modelBuilder.Entity("RoleUser", b =>
                 {
                     b.Property<string>("RolesName")
@@ -40,6 +161,137 @@ namespace VertexPay.Modules.Users.Infrastructure.Database.Migrations
                         .HasDatabaseName("ix_user_roles_user_id");
 
                     b.ToTable("user_roles", "users");
+                });
+
+            modelBuilder.Entity("VertexPay.Common.Domain.Authorization.Permission", b =>
+                {
+                    b.Property<string>("Code")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("code");
+
+                    b.HasKey("Code")
+                        .HasName("pk_permissions");
+
+                    b.ToTable("permissions", "users");
+
+                    b.HasData(
+                        new
+                        {
+                            Code = "kyc:approve-tier"
+                        },
+                        new
+                        {
+                            Code = "kyc:submit"
+                        },
+                        new
+                        {
+                            Code = "kyc:review"
+                        },
+                        new
+                        {
+                            Code = "kyc:update"
+                        },
+                        new
+                        {
+                            Code = "wallet:read-balance"
+                        },
+                        new
+                        {
+                            Code = "refund:auto-trigger"
+                        },
+                        new
+                        {
+                            Code = "refund:initiate"
+                        },
+                        new
+                        {
+                            Code = "wallet:fund"
+                        },
+                        new
+                        {
+                            Code = "transaction:credit"
+                        },
+                        new
+                        {
+                            Code = "transaction:debit"
+                        },
+                        new
+                        {
+                            Code = "wallet:freeze"
+                        },
+                        new
+                        {
+                            Code = "wallet:unfreeze"
+                        },
+                        new
+                        {
+                            Code = "provider:enable"
+                        },
+                        new
+                        {
+                            Code = "provider:disable"
+                        },
+                        new
+                        {
+                            Code = "provider:read"
+                        },
+                        new
+                        {
+                            Code = "fulfillment:execute"
+                        },
+                        new
+                        {
+                            Code = "transaction:create"
+                        },
+                        new
+                        {
+                            Code = "user:read-all"
+                        },
+                        new
+                        {
+                            Code = "transaction:read-all"
+                        },
+                        new
+                        {
+                            Code = "transaction:read-own-transaction"
+                        },
+                        new
+                        {
+                            Code = "transaction:update-status"
+                        },
+                        new
+                        {
+                            Code = "ledger:read-all"
+                        },
+                        new
+                        {
+                            Code = "ledger:write"
+                        },
+                        new
+                        {
+                            Code = "notification:read-own"
+                        },
+                        new
+                        {
+                            Code = "profile:read"
+                        },
+                        new
+                        {
+                            Code = "profile:update"
+                        },
+                        new
+                        {
+                            Code = "reconciliation:read"
+                        },
+                        new
+                        {
+                            Code = "reconciliation:resolve"
+                        },
+                        new
+                        {
+                            Code = "reconciliation:run"
+                        });
                 });
 
             modelBuilder.Entity("VertexPay.Common.Infrastructure.Inbox.InboxMessage", b =>
@@ -200,137 +452,6 @@ namespace VertexPay.Modules.Users.Infrastructure.Database.Migrations
                     b.ToTable("users", "users");
                 });
 
-            modelBuilder.Entity("VertexPay.Modules.Users.Domain.Users.ValueObjects.Permission", b =>
-                {
-                    b.Property<string>("Code")
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)")
-                        .HasColumnName("code");
-
-                    b.HasKey("Code")
-                        .HasName("pk_permissions");
-
-                    b.ToTable("permissions", "users");
-
-                    b.HasData(
-                        new
-                        {
-                            Code = "kyc:approve-tier"
-                        },
-                        new
-                        {
-                            Code = "kyc:submit"
-                        },
-                        new
-                        {
-                            Code = "kyc:review"
-                        },
-                        new
-                        {
-                            Code = "kyc:update"
-                        },
-                        new
-                        {
-                            Code = "wallet:read-balance"
-                        },
-                        new
-                        {
-                            Code = "refund:auto-trigger"
-                        },
-                        new
-                        {
-                            Code = "refund:initiate"
-                        },
-                        new
-                        {
-                            Code = "wallet:fund"
-                        },
-                        new
-                        {
-                            Code = "transaction:credit"
-                        },
-                        new
-                        {
-                            Code = "transaction:debit"
-                        },
-                        new
-                        {
-                            Code = "wallet:freeze"
-                        },
-                        new
-                        {
-                            Code = "wallet:unfreeze"
-                        },
-                        new
-                        {
-                            Code = "provider:enable"
-                        },
-                        new
-                        {
-                            Code = "provider:disable"
-                        },
-                        new
-                        {
-                            Code = "provider:read"
-                        },
-                        new
-                        {
-                            Code = "fulfillment:execute"
-                        },
-                        new
-                        {
-                            Code = "transaction:create"
-                        },
-                        new
-                        {
-                            Code = "user:read-all"
-                        },
-                        new
-                        {
-                            Code = "transaction:read-all"
-                        },
-                        new
-                        {
-                            Code = "transaction:read-own-transaction"
-                        },
-                        new
-                        {
-                            Code = "transaction:update-status"
-                        },
-                        new
-                        {
-                            Code = "ledger:read-all"
-                        },
-                        new
-                        {
-                            Code = "ledger:write"
-                        },
-                        new
-                        {
-                            Code = "notification:read-own"
-                        },
-                        new
-                        {
-                            Code = "profile:read"
-                        },
-                        new
-                        {
-                            Code = "profile:update"
-                        },
-                        new
-                        {
-                            Code = "reconciliation:read"
-                        },
-                        new
-                        {
-                            Code = "reconciliation:resolve"
-                        },
-                        new
-                        {
-                            Code = "reconciliation:run"
-                        });
-                });
-
             modelBuilder.Entity("VertexPay.Modules.Users.Domain.Users.ValueObjects.Role", b =>
                 {
                     b.Property<string>("Name")
@@ -352,6 +473,23 @@ namespace VertexPay.Modules.Users.Infrastructure.Database.Migrations
                         {
                             Name = "Administrator"
                         });
+                });
+
+            modelBuilder.Entity("PermissionRole", b =>
+                {
+                    b.HasOne("VertexPay.Common.Domain.Authorization.Permission", null)
+                        .WithMany()
+                        .HasForeignKey("PermissionCode")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_role_permissions_permissions_permission_code");
+
+                    b.HasOne("VertexPay.Modules.Users.Domain.Users.ValueObjects.Role", null)
+                        .WithMany()
+                        .HasForeignKey("RoleName")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_role_permissions_roles_role_name");
                 });
 
             modelBuilder.Entity("RoleUser", b =>

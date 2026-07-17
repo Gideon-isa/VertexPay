@@ -30,6 +30,7 @@ namespace VertexPay.Common.Infrastructure;
 
 public static class InfrastructureConfiguration
 {
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Major Code Smell", "S125:Sections of code should not be commented out", Justification = "<Pending>")]
     public static IServiceCollection AddCommonInfrastructure(
         this IServiceCollection services, 
         WebApplicationBuilder builder,
@@ -48,7 +49,7 @@ public static class InfrastructureConfiguration
         services.TryAddSingleton<InsertOutboxMessagesInterceptor>();
         services.TryAddSingleton<IDateTimeProvider, DateTimeProvider>();
 
-        services.AddQuartz();
+        //services.AddQuartz();
         services.AddQuartzHostedService(options => options.WaitForJobsToComplete = true);
 
         try

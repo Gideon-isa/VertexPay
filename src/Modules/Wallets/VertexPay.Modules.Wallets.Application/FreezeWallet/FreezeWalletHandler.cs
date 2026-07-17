@@ -1,5 +1,5 @@
-﻿using VertexPay.Common.Application.Execution;
-using VertexPay.Common.Domain;
+﻿using VertexPay.Common.Domain;
+using VertexPay.Common.Domain.Authorization;
 using VertexPay.Modules.Wallets.Application.Abstractions.Data;
 using VertexPay.Modules.Wallets.Domain;
 using VertexPay.Modules.Wallets.Domain.Entities;

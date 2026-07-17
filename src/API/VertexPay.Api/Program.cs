@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authentication;
 using Serilog;
 using VertexPay.Api.Constants;
 using VertexPay.Api.Extensions;
@@ -62,6 +63,9 @@ builder.Services.AddCommonInfrastructure(
     redisConnectionString);
 
 WebApplication app = builder.Build();
+
+IClaimsTransformation resolvedTransform = app.Services.GetRequiredService<IClaimsTransformation>();
+Console.WriteLine($"Resolved IClaimsTransformation: {resolvedTransform.GetType().Name}");
 
 app.UseExceptionHandler();
 
