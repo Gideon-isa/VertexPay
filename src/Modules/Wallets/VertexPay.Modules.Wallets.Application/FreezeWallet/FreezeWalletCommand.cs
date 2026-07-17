@@ -1,4 +1,4 @@
-﻿using VertexPay.Common.Application.Execution;
+﻿using VertexPay.Common.Domain.Authorization;
 using Wolverine.ErrorHandling;
 
 

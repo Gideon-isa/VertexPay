@@ -7,7 +7,7 @@ internal static class AuthenticationExtensions
     internal static IServiceCollection AddAuthenticationInternal(this IServiceCollection services)
     {
         services.AddAuthorization();
-        services.AddAuthentication().AddBearerToken();
+        services.AddAuthentication().AddJwtBearer();
         services.AddHttpContextAccessor();
         services.ConfigureOptions<JwtBearerConfigureOption>();
                 

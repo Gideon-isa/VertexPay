@@ -5,6 +5,7 @@ using VertexPay.Common.Domain.Authorization;
 using VertexPay.Common.Domain;
 using VertexPay.Common.Infrastructure.Authentication;
 using VertexPay.Common.Application.Exceptions;
+using VertexPay.Common.Application.Authorization;
 
 namespace VertexPay.Common.Infrastructure.Authorization;
 
@@ -19,6 +20,7 @@ internal sealed class CustomClaimsTransformation(IServiceScopeFactory serviceSco
 
         using IServiceScope scope = serviceScopeFactory.CreateScope();
         IPermissionService permissionService = scope.ServiceProvider.GetRequiredService<IPermissionService>();
+
         string identityId = principal.GetIdentityId();
 
         Result<PermissionsResponse> result = await permissionService.GetUserPermissionsAsync(identityId);

@@ -1,15 +1,16 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using VertexPay.Common.Domain.Authorization;
+using VertexPay.Common.Application.Authorization;
 using VertexPay.Common.Domain;
+using VertexPay.Common.Domain.Authorization;
+using VertexPay.Modules.Users.Application.Abstractions.Queries;
+using VertexPay.Modules.Users.Domain.Repositories;
 
 namespace VertexPay.Modules.Users.Infrastructure.Authorization;
 
-internal sealed class PermissionService : IPermissionService
+internal sealed class PermissionService(IUserQuery userQuery) : IPermissionService
 {
-    public Task<Result<PermissionsResponse>> GetUserPermissionsAsync(string identityId)
+    public async Task<Result<PermissionsResponse>> GetUserPermissionsAsync(string identityId)
     {
-        throw new NotImplementedException();
+        return await userQuery.GetPermissionsResponseAsync(identityId, CancellationToken.None);
     }
 }
