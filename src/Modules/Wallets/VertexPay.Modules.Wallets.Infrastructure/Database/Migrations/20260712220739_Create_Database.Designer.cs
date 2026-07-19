@@ -151,7 +151,7 @@ namespace VertexPay.Modules.Wallets.Infrastructure.Database.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("created_by");
 
-                    b.Property<string>("FreezeReason")
+                    b.Property<string>("FreezeReasonType")
                         .HasColumnType("text")
                         .HasColumnName("freeze_reason");
 

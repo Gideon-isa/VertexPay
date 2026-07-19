@@ -14,11 +14,13 @@ public sealed class GetUserHandler
 
     public async Task<Result<UserResponse>> Handle(GetUserQuery query, CancellationToken cancelToken)
     {
-        Result<UserResponse> user = await _userQuery.GetAsync(query.UserId, cancelToken);
+
+        UserResponse user = await _userQuery.GetAsync(query.UserId, cancelToken);
         if (user is null)
         {
-            return Result.Failure<UserResponse>(new DomainError("400", "user not found", ErrorType.Failure));
+            return Result.Failure<UserResponse>(DomainError.NotFound("400", "user not found"));
         }
-        return user;
+
+        return Result.Success(user);
     }
 }

@@ -1,4 +1,6 @@
-﻿namespace VertexPay.Common.Application.Authorization;
+﻿using VertexPay.Common.Domain.Authorization;
 
-public sealed record PermissionsResponse(Guid UserId, HashSet<string> Permissions);
+namespace VertexPay.Common.Application.Authorization;
+
+public sealed record PermissionsResponse(Guid UserId, string UserRole ,HashSet<string> Permissions);
 

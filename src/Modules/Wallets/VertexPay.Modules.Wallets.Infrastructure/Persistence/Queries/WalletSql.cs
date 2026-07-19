@@ -25,4 +25,15 @@ internal static class WalletSql
         FROM {WalletTable.Wallet}
         WHERE user_id = @UserId
         """;
+
+
+    public const string GetWalletsSql =
+    $"""
+        SELECT 
+        id As {nameof(WalletResponse.Id)}, 
+        user_id AS {nameof(WalletResponse.UserId)},
+        status As {nameof(WalletResponse.Status)}
+        FROM {WalletTable.Wallet}
+        """;
+
 }

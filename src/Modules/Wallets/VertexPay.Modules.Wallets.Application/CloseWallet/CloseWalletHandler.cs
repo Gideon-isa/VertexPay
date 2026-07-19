@@ -20,7 +20,7 @@ public sealed class CloseWalletHandler(IWalletRepository walletRepository, IMess
         }
 
         Result<GetWalletBalanceResponse> walletResponse = await messageBus
-            .InvokeAsync<Result<GetWalletBalanceResponse>>(new GetWalletBalanceQuery(cmd.WalletId, cmd.Currency));
+            .InvokeAsync<Result<GetWalletBalanceResponse>>(new GetWalletBalanceQuery(cmd.WalletId, cmd.Currency.ToString()));
         
         if (walletResponse.IsFailure)
         {
@@ -34,7 +34,7 @@ public sealed class CloseWalletHandler(IWalletRepository walletRepository, IMess
             return currentBalance;
         }
 
-        Result result = wallet.Close(currentBalance.Value);
+        Result result = wallet.Close(currentBalance.Value, cmd.ReasonType, cmd.Description);
         if (result.IsFailure)
         {
             return result;

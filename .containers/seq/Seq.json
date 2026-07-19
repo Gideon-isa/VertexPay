@@ -99,7 +99,7 @@
     "servicesBaseUri": null
   },
   "storage": {
-    "secretKey": "2/lj0VjCqyYftUoNFPkx0exLxIJ+Ut2elZQY26OVPFs=",
+    "secretKey": "xcAWxsr+pdL2P36ZAD2+7EvNkWxn7jXW4xW456mvXpI=",
     "flare": {
       "concurrentQueryLimit": null,
       "queryThreadPoolSize": null

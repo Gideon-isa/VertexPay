@@ -140,6 +140,14 @@ namespace VertexPay.Modules.Wallets.Infrastructure.Database.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("closed_at_utc");
 
+                    b.Property<string>("ClosureReason")
+                        .HasColumnType("text")
+                        .HasColumnName("closure_reason");
+
+                    b.Property<int?>("ClosureType")
+                        .HasColumnType("integer")
+                        .HasColumnName("closure_type");
+
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
@@ -151,6 +159,10 @@ namespace VertexPay.Modules.Wallets.Infrastructure.Database.Migrations
                     b.Property<string>("FreezeReason")
                         .HasColumnType("text")
                         .HasColumnName("freeze_reason");
+
+                    b.Property<int?>("FreezeType")
+                        .HasColumnType("integer")
+                        .HasColumnName("freeze_type");
 
                     b.Property<DateTimeOffset?>("FrozenAtUtc")
                         .HasColumnType("timestamp with time zone")

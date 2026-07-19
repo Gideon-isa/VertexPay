@@ -13,4 +13,6 @@ public interface IWalletQuery
     /// WalletErrors.AlreadyExistsForUser if it does.
     /// </summary>
     Task<WalletResponse?> GetByUserIdAsync(Guid userId);
+
+    Task<IEnumerable<WalletResponse>> GetWalletsAsync(GetWalletsQuery query);
 }

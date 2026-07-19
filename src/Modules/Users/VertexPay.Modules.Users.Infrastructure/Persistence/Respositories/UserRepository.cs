@@ -1,6 +1,6 @@
-﻿using VertexPay.Modules.Users.Domain.Repositories;
+﻿using VertexPay.Common.Domain.Authorization;
+using VertexPay.Modules.Users.Domain.Repositories;
 using VertexPay.Modules.Users.Domain.Users.Entities;
-using VertexPay.Modules.Users.Domain.Users.ValueObjects;
 using VertexPay.Modules.Users.Infrastructure.Database;
 
 namespace VertexPay.Modules.Users.Infrastructure.Persistence.Respositories;

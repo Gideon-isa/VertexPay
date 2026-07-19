@@ -49,6 +49,11 @@ namespace VertexPay.Modules.Users.Infrastructure.Database.Migrations
                         },
                         new
                         {
+                            PermissionCode = "wallet:close",
+                            RoleName = "Member"
+                        },
+                        new
+                        {
                             PermissionCode = "wallet:read-balance",
                             RoleName = "Member"
                         },
@@ -214,6 +219,10 @@ namespace VertexPay.Modules.Users.Infrastructure.Database.Migrations
                         },
                         new
                         {
+                            Code = "wallet:close"
+                        },
+                        new
+                        {
                             Code = "transaction:debit"
                         },
                         new
@@ -291,6 +300,29 @@ namespace VertexPay.Modules.Users.Infrastructure.Database.Migrations
                         new
                         {
                             Code = "reconciliation:run"
+                        });
+                });
+
+            modelBuilder.Entity("VertexPay.Common.Domain.Authorization.Role", b =>
+                {
+                    b.Property<string>("Name")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("name");
+
+                    b.HasKey("Name")
+                        .HasName("pk_roles");
+
+                    b.ToTable("roles", "users");
+
+                    b.HasData(
+                        new
+                        {
+                            Name = "Member"
+                        },
+                        new
+                        {
+                            Name = "Administrator"
                         });
                 });
 
@@ -452,29 +484,6 @@ namespace VertexPay.Modules.Users.Infrastructure.Database.Migrations
                     b.ToTable("users", "users");
                 });
 
-            modelBuilder.Entity("VertexPay.Modules.Users.Domain.Users.ValueObjects.Role", b =>
-                {
-                    b.Property<string>("Name")
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("name");
-
-                    b.HasKey("Name")
-                        .HasName("pk_roles");
-
-                    b.ToTable("roles", "users");
-
-                    b.HasData(
-                        new
-                        {
-                            Name = "Member"
-                        },
-                        new
-                        {
-                            Name = "Administrator"
-                        });
-                });
-
             modelBuilder.Entity("PermissionRole", b =>
                 {
                     b.HasOne("VertexPay.Common.Domain.Authorization.Permission", null)
@@ -484,7 +493,7 @@ namespace VertexPay.Modules.Users.Infrastructure.Database.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_role_permissions_permissions_permission_code");
 
-                    b.HasOne("VertexPay.Modules.Users.Domain.Users.ValueObjects.Role", null)
+                    b.HasOne("VertexPay.Common.Domain.Authorization.Role", null)
                         .WithMany()
                         .HasForeignKey("RoleName")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -494,7 +503,7 @@ namespace VertexPay.Modules.Users.Infrastructure.Database.Migrations
 
             modelBuilder.Entity("RoleUser", b =>
                 {
-                    b.HasOne("VertexPay.Modules.Users.Domain.Users.ValueObjects.Role", null)
+                    b.HasOne("VertexPay.Common.Domain.Authorization.Role", null)
                         .WithMany()
                         .HasForeignKey("RolesName")
                         .OnDelete(DeleteBehavior.Cascade)

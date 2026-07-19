@@ -1,4 +1,6 @@
 ﻿using System.Reflection;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using Asp.Versioning;
 using Asp.Versioning.ApiExplorer;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -13,6 +15,7 @@ namespace VertexPay.Api.Extensions;
 
 internal static class OpenApiConguration
 {
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Major Code Smell", "S125:Sections of code should not be commented out", Justification = "<Pending>")]
     internal static IServiceCollection AddOpenApiDocumentation(this IServiceCollection services, IConfiguration config)
     {
         SwaggerSettings swaggerSettings = config.GetSection(nameof(SwaggerSettings)).Get<SwaggerSettings>()!;
@@ -28,6 +31,13 @@ internal static class OpenApiConguration
 
         services.AddOpenApiDocument(document =>
         {
+            // Correct property name — SerializerSettings is Newtonsoft-based and legacy;
+            // for System.Text.Json enum-as-string in NSwag schema generation specifically,
+            // use a schema processor instead:
+            //document.SchemaSettings.SchemaProcessors.Add(
+            //    new NJsonSchema.Generation.SchemaProcessors.SchemaProcessor());
+
+            document.SchemaSettings.SchemaNameGenerator = new CustomSchemaNameGenerator();
             document.DocumentName = "v1";
 
             document.SchemaSettings.UseXmlDocumentation = true;
@@ -78,6 +88,12 @@ internal static class OpenApiConguration
                 Name = swaggerSettings?.LicenseName,
                 Url = swaggerSettings?.LicenseUrl,
             };
+
+            doc.Servers.Clear();
+            doc.Servers.Add(new NSwag.OpenApiServer
+            {
+                Url = swaggerSettings?.ServerUrl
+            });
         };
         document.AddSecurity(JwtBearerDefaults.AuthenticationScheme, new NSwag.OpenApiSecurityScheme
         {

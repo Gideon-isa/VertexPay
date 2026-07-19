@@ -9,4 +9,5 @@ internal sealed class SwaggerSettings
     public string ContactUrl { get; set; } = string.Empty;
     public string LicenseName { get; set; } = string.Empty;
     public string LicenseUrl { get; set; } = string.Empty;
+    public string ServerUrl { get; set; } = string.Empty;
 }

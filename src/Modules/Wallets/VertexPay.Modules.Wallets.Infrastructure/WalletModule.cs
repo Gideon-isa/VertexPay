@@ -9,6 +9,7 @@ using VertexPay.Common.Application.Messaging;
 using VertexPay.Common.Domain.EventBus;
 using VertexPay.Common.Domain.Messaging;
 using VertexPay.Common.Infrastructure.Outbox;
+using VertexPay.Common.Presentation.Endpoints;
 using VertexPay.Modules.Wallets.Application;
 using VertexPay.Modules.Wallets.Application.Abstractions.Data;
 using VertexPay.Modules.Wallets.Application.Abstractions.Queries;
@@ -32,6 +33,7 @@ public static class WalletModule
         services.AddDomainEventHandlers();
         services.AddIntegrationEventHandlers(); 
         services.AddSingleton<IModuleMessagingConfiguration, WalletModuleMessagingConfiguration>();
+        services.AddEndpoints(WalletPresentaionAssemblyReference.PresentationAssembly);
         return services;
     }
 

@@ -13,7 +13,7 @@ internal sealed class RegisterUser : IEndpoint
 {
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
-        app.MapPost("users/register", async (RegisterUserRequest request, IMessageBus bus) =>
+        app.MapPost("users/", async (RegisterUserRequest request, IMessageBus bus) =>
         {
            Result<Guid> result = await bus.InvokeAsync<Result<Guid>>(new Application.Users.RegisterUser.RegisterUser(
                 request.Email,

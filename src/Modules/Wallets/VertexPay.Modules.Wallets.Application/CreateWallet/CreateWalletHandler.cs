@@ -7,9 +7,11 @@ using VertexPay.Modules.Wallets.Application.Abstractions.Queries;
 using VertexPay.Modules.Wallets.Application.GetWallet;
 using VertexPay.Modules.Wallets.Domain;
 using VertexPay.Modules.Wallets.Domain.Entities;
+using Wolverine.Attributes;
 
 namespace VertexPay.Modules.Wallets.Application.CreateWallet;
 
+[WolverineIgnore]
 public sealed class CreateWalletHandler(IWalletRepository walletRepository, IWalletQuery walletQuery, IUnitOfWork unitOfWork) : IntegrationEventHandler<UserRegisteredIntegrationEvent>
 {
     public override async Task Handle(UserRegisteredIntegrationEvent cmd, CancellationToken cancellationToken = default)

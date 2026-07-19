@@ -24,7 +24,7 @@ public sealed class FreezeWalletHandler(IWalletRepository walletRepository, IUni
             return Result.Failure(WalletErrors.NotFound(cmd.WalletId));
         }
 
-        Result result = wallet.Freeze(cmd.Reason);
+        Result result = wallet.Freeze(cmd.Reason, cmd.ReasonType);
         if (result.IsFailure)
         {
             return result;

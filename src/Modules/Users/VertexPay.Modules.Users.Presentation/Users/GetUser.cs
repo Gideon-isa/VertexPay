@@ -1,7 +1,9 @@
-﻿using Microsoft.AspNetCore.Builder;
+﻿using System.Runtime.ConstrainedExecution;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using VertexPay.Common.Domain;
+using VertexPay.Common.Domain.Authorization;
 using VertexPay.Common.Presentation.ApiResult;
 using VertexPay.Common.Presentation.Endpoints;
 using VertexPay.Modules.Users.Application.Users.GetUser;
@@ -20,7 +22,7 @@ internal sealed class GetUser : IEndpoint
 
             return result.Match(Results.Ok, ApiResults.Problem);
         })
-         .RequireAuthorization("profile:read")
+         .RequireAuthorization(Permission.ReadOwnProfile.Code)
          .WithTags(Tags.Users)
          .WithName("GetUser")
          .WithSummary("Get User user")

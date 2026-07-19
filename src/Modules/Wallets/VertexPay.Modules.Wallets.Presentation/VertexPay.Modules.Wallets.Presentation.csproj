@@ -4,4 +4,8 @@
     <ProjectReference Include="..\..\..\Common\VertexPay.Common.Presentation\VertexPay.Common.Presentation.csproj" />
     <ProjectReference Include="..\VertexPay.Modules.Wallets.Application\VertexPay.Modules.Wallets.Application.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="NewFolder\" />
+    <Folder Include="Requests\" />
+  </ItemGroup>
 </Project>

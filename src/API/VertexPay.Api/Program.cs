@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authentication;
 using Serilog;
 using VertexPay.Api.Constants;
@@ -23,7 +24,19 @@ builder.Host.UseSerilog((context, loggerConfig) => loggerConfig
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 
+builder.Services.ConfigureHttpJsonOptions(option =>
+{
+    option.SerializerOptions.Converters.Add(new JsonStringEnumConverter());
+});
+
 builder.Services.AddOpenApiDocumentation(builder.Configuration);
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("SwaggerUi", policy =>
+        policy.WithOrigins("http://localhost:5003")
+              .AllowAnyMethod()
+              .AllowAnyHeader());
+});
 
 string databaseConnectionString = builder.Configuration.GetConnectionString("Database")!;
 string redisConnectionString = builder.Configuration.GetConnectionString("Cache")!;
@@ -64,10 +77,8 @@ builder.Services.AddCommonInfrastructure(
 
 WebApplication app = builder.Build();
 
-IClaimsTransformation resolvedTransform = app.Services.GetRequiredService<IClaimsTransformation>();
-Console.WriteLine($"Resolved IClaimsTransformation: {resolvedTransform.GetType().Name}");
-
 app.UseExceptionHandler();
+
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -77,6 +88,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseCors("SwaggerUi");
 
 app.UseAuthentication();
 

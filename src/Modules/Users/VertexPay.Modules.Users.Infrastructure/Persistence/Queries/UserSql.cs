@@ -19,6 +19,7 @@ internal static class UserSql
         $"""
         SELECT 
             u.id,
+            ur.role_name,
             rp.permission_code
         FROM
             users.users As u

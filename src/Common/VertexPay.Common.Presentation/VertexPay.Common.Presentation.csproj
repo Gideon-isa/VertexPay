@@ -6,6 +6,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\VertexPay.Common.Application\VertexPay.Common.Application.csproj" />
+    <ProjectReference Include="..\VertexPay.Common.Infrastructure\VertexPay.Common.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

@@ -32,11 +32,16 @@ public sealed class Wallet : AggregateRoot<Guid>
 
     public WalletStatus Status { get; private set; }
 
+    public ClosureReasonType? ClosureType  { get; private set; }
+
+    public FreezeReasonType? FreezeType { get; private set; }
+
     public DateTimeOffset? FrozenAtUtc { get; private set; }
 
     public DateTimeOffset? ClosedAtUtc { get; private set; }
 
     public string? FreezeReason { get; private set; }
+    public string? ClosureReason { get; private set; }
 
     /// <summary>
     /// Creates a new, Active wallet for a user. Call this right after registration —
@@ -63,7 +68,7 @@ public sealed class Wallet : AggregateRoot<Guid>
     /// permitted (PRD §4.2 marks that as configurable — enforce that policy in
     /// EnsureCanCredit/EnsureCanDebit below, not by the caller re-checking Status).
     /// </summary>
-    public Result Freeze(string reason)
+    public Result Freeze(string reason, FreezeReasonType freezeType)
     {
         if (Status == WalletStatus.Closed)
         {
@@ -83,6 +88,7 @@ public sealed class Wallet : AggregateRoot<Guid>
         Status = WalletStatus.Frozen;
         FrozenAtUtc = DateTimeOffset.Now;
         FreezeReason = reason;
+        FreezeType = freezeType;
 
         Raise(new WalletFrozenDomainEvent(Id, reason));
 
@@ -110,7 +116,7 @@ public sealed class Wallet : AggregateRoot<Guid>
     /// querying the Ledger module for the current balance and passing it in — the
     /// aggregate enforces the rule, but does not and cannot compute the balance itself.
     /// </summary>
-    public Result Close(Money currentBalance)
+    public Result Close(Money currentBalance, ClosureReasonType closureReasonType, string? closeReason)
     {
         if (Status == WalletStatus.Closed)
         {
@@ -123,6 +129,8 @@ public sealed class Wallet : AggregateRoot<Guid>
         }
 
         Status = WalletStatus.Closed;
+        ClosureType = closureReasonType;
+        ClosureReason = closeReason;
         ClosedAtUtc = DateTimeOffset.Now;
 
         Raise(new WalletClosedDomainEvent(Id));
@@ -158,4 +166,19 @@ public sealed class Wallet : AggregateRoot<Guid>
             : Result.Success();
     }
 
+}
+
+public enum FreezeReasonType
+{
+    KycRejected,
+    Dormant,
+    FraudSuspected,
+}
+
+public enum ClosureReasonType
+{
+    UserRequested,
+    KycRejected,
+    Dormant,
+    FraudSuspected,
 }

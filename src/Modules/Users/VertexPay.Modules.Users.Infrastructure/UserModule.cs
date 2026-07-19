@@ -38,9 +38,9 @@ public static class UserModule
 
         services.AddInfrastructure(configuration);
 
-        services.AddEndpoints(Presentation.UserPresentationAssemblyReference.PresentationAssembly);
-
         services.AddSingleton<IModuleMessagingConfiguration, UsersModuleMessagingConfiguration>();
+
+        services.AddEndpoints(Presentation.UserPresentationAssemblyReference.PresentationAssembly);
 
         return services;
 

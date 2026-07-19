@@ -3,6 +3,7 @@
 public sealed class Permission
 {
     public static readonly Permission FundWallet = new("wallet:fund");
+    public static readonly Permission CloseWallet = new("wallet:close");
     public static readonly Permission ReadFundBalance = new("wallet:read-balance");
     public static readonly Permission MakeTransaction = new("transaction:create");
     public static readonly Permission ReadTransaction = new("transaction:read-own-transaction");

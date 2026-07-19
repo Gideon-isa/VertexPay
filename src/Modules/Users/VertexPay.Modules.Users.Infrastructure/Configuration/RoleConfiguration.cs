@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using VertexPay.Common.Domain.Authorization;
 using VertexPay.Modules.Users.Domain.Users.Entities;
-using VertexPay.Modules.Users.Domain.Users.ValueObjects;
 
 namespace VertexPay.Modules.Users.Infrastructure.Configuration;
 

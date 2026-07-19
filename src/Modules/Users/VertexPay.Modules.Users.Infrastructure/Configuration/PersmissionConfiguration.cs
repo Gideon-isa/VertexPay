@@ -1,7 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using VertexPay.Common.Domain.Authorization;
-using VertexPay.Modules.Users.Domain.Users.ValueObjects;
 
 namespace VertexPay.Modules.Users.Infrastructure.Configuration;
 
@@ -25,6 +24,7 @@ internal sealed class PersmissionConfiguration : IEntityTypeConfiguration<Permis
             Permission.TriggerManualRefund,
             Permission.FundWallet,
             Permission.CreditWallet,
+            Permission.CloseWallet,
             Permission.DebitWallet,
             Permission.FreezeWallet,
             Permission.UnfreezeWallet,
@@ -62,6 +62,7 @@ internal sealed class PersmissionConfiguration : IEntityTypeConfiguration<Permis
                     joinBuilder.HasData(
                         //Member permissions
                         CreateRolePermissiom(Role.Member, Permission.FundWallet),
+                        CreateRolePermissiom(Role.Member, Permission.CloseWallet),
                         CreateRolePermissiom(Role.Member, Permission.ReadFundBalance),
                         CreateRolePermissiom(Role.Member, Permission.MakeTransaction),
                         CreateRolePermissiom(Role.Member, Permission.ReadTransaction),
