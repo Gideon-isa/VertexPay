@@ -5,7 +5,6 @@
     <ProjectReference Include="..\VertexPay.Modules.Wallets.Application\VertexPay.Modules.Wallets.Application.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="NewFolder\" />
     <Folder Include="Requests\" />
   </ItemGroup>
 </Project>

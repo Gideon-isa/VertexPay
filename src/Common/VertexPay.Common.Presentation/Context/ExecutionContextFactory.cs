@@ -11,14 +11,12 @@ public static class ExecutionContextFactory
 {
     public static Result<VertexExecutionContext> BuildExecutionContext(ClaimsPrincipal principal)
     {
-        string userId = principal.FindFirst(CustomClaims.Sub)?.Value 
-            ?? throw new Exception("Sub claim not found in principal");
-
-        string role = principal.FindFirst(CustomClaims.Role)?.Value 
-            ?? throw new Exception("Role claim not found in principal");
+        Guid userId = principal.GetUserId();
+        string role = principal.GetUserRole();
+        string userName = principal.GetUserName();
 
         return role == Role.Administrator.Name
-            ? new AdminContext(userId)
-            : new UserContext(userId);
+            ? new AdminContext(userId, userName)
+            : new UserContext(userId, userName);
     }
 }

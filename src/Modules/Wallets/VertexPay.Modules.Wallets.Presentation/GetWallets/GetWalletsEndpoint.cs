@@ -15,7 +15,7 @@ internal sealed class GetWalletsEndpoint : IEndpoint
 {
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
-        app.MapGet("wallets/", async (IMessageBus bus, HttpContext httpContext) =>
+        app.MapGet("wallets", async (IMessageBus bus, HttpContext httpContext) =>
         {
             Result<VertexExecutionContext> ctxResult = ExecutionContextFactory.BuildExecutionContext(httpContext.User);
             if (ctxResult.IsFailure)

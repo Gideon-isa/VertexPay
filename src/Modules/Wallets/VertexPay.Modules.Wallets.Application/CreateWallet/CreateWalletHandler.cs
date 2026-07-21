@@ -11,6 +11,12 @@ using Wolverine.Attributes;
 
 namespace VertexPay.Modules.Wallets.Application.CreateWallet;
 
+/// <summary>
+/// Create handler is triggered from the IdempotencyHandler's decorated handle method.
+/// </summary>
+/// <param name="walletRepository"></param>
+/// <param name="walletQuery"></param>
+/// <param name="unitOfWork"></param>
 [WolverineIgnore]
 public sealed class CreateWalletHandler(IWalletRepository walletRepository, IWalletQuery walletQuery, IUnitOfWork unitOfWork) : IntegrationEventHandler<UserRegisteredIntegrationEvent>
 {

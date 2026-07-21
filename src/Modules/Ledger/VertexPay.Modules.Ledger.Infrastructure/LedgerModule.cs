@@ -5,12 +5,16 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using VertexPay.Common.Application.Messaging;
 using VertexPay.Common.Domain.EventBus;
+using VertexPay.Common.Domain.Messaging;
 using VertexPay.Common.Infrastructure.Outbox;
 using VertexPay.Modules.Ledger.Application.Abstractions.Data;
+using VertexPay.Modules.Ledger.Application.Abstractions.Queries;
 using VertexPay.Modules.Ledger.Domain.Repositories;
 using VertexPay.Modules.Ledger.Infrastructure.Database;
 using VertexPay.Modules.Ledger.Infrastructure.Inbox;
+using VertexPay.Modules.Ledger.Infrastructure.Messaging;
 using VertexPay.Modules.Ledger.Infrastructure.Outbox;
+using VertexPay.Modules.Ledger.Infrastructure.Persistence.Queries;
 using VertexPay.Modules.Ledger.Infrastructure.Persistence.Repositories;
 
 namespace VertexPay.Modules.Ledger.Infrastructure;
@@ -21,7 +25,8 @@ public static class LedgerModule
     {
         services.AddInfrastructure(configuration);
         services.AddDomainEventHandlers();
-        services.AddIntegrationEventHandlers(); 
+        services.AddIntegrationEventHandlers();
+        services.AddSingleton<IModuleMessagingConfiguration, LedgerModuleMessagingConfiguration>();
         return services;
     }
 
@@ -42,6 +47,7 @@ public static class LedgerModule
         services.Configure<OutboxOptions>(configuration.GetSection("Ledger:Outbox"));
         services.AddScoped<ICommissionPolicyRepository, CommissionPolicyRespository>();
         services.AddScoped<ILedgerRepository, LedgerRepository>();
+        services.AddScoped<ILedgerQuery, LedgerQuery>();
         services.ConfigureOptions<ConfigureProcessOutboxJob>();
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<LedgerDbContext>());
     }

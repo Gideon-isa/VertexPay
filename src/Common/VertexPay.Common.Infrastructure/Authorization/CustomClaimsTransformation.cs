@@ -1,7 +1,6 @@
 ﻿using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.Extensions.DependencyInjection;
-using VertexPay.Common.Domain.Authorization;
 using VertexPay.Common.Domain;
 using VertexPay.Common.Infrastructure.Authentication;
 using VertexPay.Common.Application.Exceptions;
@@ -29,6 +28,7 @@ internal sealed class CustomClaimsTransformation(
         var claimsIdentity = new ClaimsIdentity();
         claimsIdentity.AddClaim(new Claim(CustomClaims.Sub, permissionsResponse.UserId.ToString()));
         claimsIdentity.AddClaim(new Claim(CustomClaims.Role, permissionsResponse.UserRole!));
+
 
         foreach (string permission in permissionsResponse.Permissions)
         {

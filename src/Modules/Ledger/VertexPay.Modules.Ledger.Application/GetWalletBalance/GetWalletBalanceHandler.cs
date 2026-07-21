@@ -2,6 +2,7 @@
 using VertexPay.Common.Domain;
 using VertexPay.Common.Domain.ValueObjects;
 using VertexPay.Common.Messages.Ledger;
+using VertexPay.Modules.Ledger.Application.Abstractions.Queries;
 using VertexPay.Modules.Ledger.Domain.Entities;
 using VertexPay.Modules.Ledger.Domain.Errors;
 using VertexPay.Modules.Ledger.Domain.Repositories;
@@ -11,11 +12,11 @@ namespace VertexPay.Modules.Ledger.Application.GetWalletBalance;
 
 public sealed class GetWalletBalanceHandler
 {
-    private readonly ILedgerRepository _ledgerRepository;
+    private readonly ILedgerQuery _ledgerQuery;
 
-    public GetWalletBalanceHandler(ILedgerRepository ledgerRepository)
+    public GetWalletBalanceHandler(ILedgerQuery ledgerRepository)
     {
-        _ledgerRepository = ledgerRepository;
+        _ledgerQuery = ledgerRepository;
     }
 
     public async Task<Result<GetWalletBalanceResponse>> Handle(GetWalletBalanceQuery cmd, CancellationToken cancellationToken)
@@ -32,7 +33,7 @@ public sealed class GetWalletBalanceHandler
             return Result.Failure<GetWalletBalanceResponse>(accountResult.Error);
         }
 
-        IReadOnlyList<LedgerEntry> entries = await _ledgerRepository.GetEntriesForAccountAsync(accountResult.Value, cancellationToken);
+        IReadOnlyList<LedgerEntry> entries = await _ledgerQuery.GetEntriesForAccountAsync(accountResult.Value, cancellationToken);
 
         Result<Money> balanceResult = LedgerBalanceCalculator.Compute([.. entries], currency);
 

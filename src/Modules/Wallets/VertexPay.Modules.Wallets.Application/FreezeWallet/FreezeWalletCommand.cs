@@ -5,4 +5,4 @@ using Wolverine.ErrorHandling;
 
 namespace VertexPay.Modules.Wallets.Application.FreezeWallet;
 
-public sealed record FreezeWalletCommand(Guid WalletId, FreezeReasonType ReasonType,string Reason, VertexExecutionContext Initaitor);
+public sealed record FreezeWalletCommand(Guid WalletId, FreezeReasonType ReasonType, string ReasonDetails, VertexExecutionContext Initaitor);

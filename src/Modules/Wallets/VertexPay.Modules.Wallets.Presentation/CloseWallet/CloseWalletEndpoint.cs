@@ -48,7 +48,7 @@ internal sealed class CloseWalletEndpoint : IEndpoint
                 request.ClosureReason, 
                 request.Currency, 
                 ctxResult.Value));
-
+        
         return result.Match(Results.Ok, ApiResults.Problem);
     }
 }

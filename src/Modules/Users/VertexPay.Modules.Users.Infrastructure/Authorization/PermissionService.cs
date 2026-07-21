@@ -1,7 +1,6 @@
 ﻿using System;
 using VertexPay.Common.Application.Authorization;
 using VertexPay.Common.Domain;
-using VertexPay.Common.Domain.Authorization;
 using VertexPay.Modules.Users.Application.Abstractions.Queries;
 using VertexPay.Modules.Users.Domain.Repositories;
 

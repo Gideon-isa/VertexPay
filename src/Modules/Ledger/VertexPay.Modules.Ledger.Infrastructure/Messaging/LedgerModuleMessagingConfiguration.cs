@@ -13,7 +13,11 @@ namespace VertexPay.Modules.Ledger.Infrastructure.Messaging;
 
 public class LedgerModuleMessagingConfiguration : IModuleMessagingConfiguration
 {
-    public Assembly[] HandlerAssemblies => [ LedgerApplicationAssemblyReference.ApplicationAssembly, LedgerPresentaionAssemblyReference.PresentationAssembly];
+    public Assembly[] HandlerAssemblies => 
+        [ 
+        LedgerApplicationAssemblyReference.ApplicationAssembly, 
+        LedgerPresentaionAssemblyReference.PresentationAssembly
+        ];
 
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Major Code Smell", "S125:Sections of code should not be commented out", Justification = "<Pending>")]
     public void Configure(WolverineOptions opts)
