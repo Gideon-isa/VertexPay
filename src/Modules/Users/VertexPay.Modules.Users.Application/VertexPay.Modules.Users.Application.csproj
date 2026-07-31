@@ -3,7 +3,6 @@
     <ProjectReference Include="..\..\..\Common\VertexPay.Common.Application\VertexPay.Common.Application.csproj" />
     <ProjectReference Include="..\..\..\Common\VertexPay.Common.Contracts\VertexPay.Common.Messages.csproj" />
     <ProjectReference Include="..\VertexPay.Modules.Users.Domain\VertexPay.Modules.Users.Domain.csproj" />
-    <ProjectReference Include="..\VertexPay.Modules.Users.IntegrationEvents\VertexPay.Modules.Users.IntegrationEvents.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Users\GetUserPermissions\" />

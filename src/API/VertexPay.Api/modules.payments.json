@@ -8,5 +8,12 @@
       "IntervalInSeconds": 5,
       "BatchSize": 50
     }
+  },
+
+  "Paystack": {
+    "BaseUrl": "",
+    "SecretKey": "",
+    "CallbackUrl": "",
+    "WebhookSecret": ""
   }
 }

@@ -14,6 +14,11 @@ public static class ResultExtensions
         return next(result.Value);
     }
 
+    public static Result Bind<TValue>(this Result<TValue> result, Func<TValue, Result> next)
+    {
+        return result.IsFailure? Result.Failure(result.Error) : next(result.Value);
+    }
+
     public static Result<TOut> Map<TValue, TOut>(this Result<TValue> result, Func<TValue, TOut> map)
     {
         if (result.IsFailure)

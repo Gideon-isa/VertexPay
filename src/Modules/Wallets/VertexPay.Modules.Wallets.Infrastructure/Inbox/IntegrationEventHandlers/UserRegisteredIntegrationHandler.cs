@@ -3,7 +3,6 @@ using Dapper;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 using VertexPay.Common.Application.Data;
-using VertexPay.Common.Domain.EventBus;
 using VertexPay.Common.Infrastructure.Inbox;
 using VertexPay.Common.Infrastructure.Serializer;
 using VertexPay.Common.Messages.Users;
@@ -25,7 +24,7 @@ public sealed class UserRegisteredIntegrationHandler(IDbConnectionFactory dbConn
             OccurredAt = userRegistered.OccurredAt
         };
 
-        const string sql = InboxSql.InserInboxMessage;
+        const string sql = InboxSql.InsertInboxMessage;
 
         _ = await connection.ExecuteAsync(sql, inboxMessage);
     }

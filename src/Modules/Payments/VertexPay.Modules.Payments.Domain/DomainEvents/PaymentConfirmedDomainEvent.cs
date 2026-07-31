@@ -10,10 +10,16 @@ namespace VertexPay.Modules.Payments.Domain.DomainEvents;
 /// Engine needs something to react to in order to call Transaction.Fail()/MarkReversed(),
 /// so they exist as this module's own internal events regardless.
 /// </summary>
-public sealed class PaymentConfirmedDomainEvent(Guid PaymentId, Guid TransactionId, Money Amount) : DomainEvent
+public sealed class PaymentConfirmedDomainEvent : DomainEvent
 {
-    public Guid PaymentId { get; set; } = PaymentId;
-    public Guid TransactionId { get; set; } = TransactionId;
-    public Money Amount { get; set; } = Amount;
+    public PaymentConfirmedDomainEvent(Guid paymentId, Guid transactionId, Money amount)
+    {
+        PaymentId = paymentId;
+        TransactionId = transactionId;
+        Amount = amount;
+    }
+    public Guid PaymentId { get; init; }
+    public Guid TransactionId { get; init; }
+    public Money Amount { get; init; }
 
 }

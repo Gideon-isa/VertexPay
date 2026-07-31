@@ -6,8 +6,7 @@ namespace VertexPay.Common.Messages.Payments;
 public sealed record PaymentConfirmedIntegrationEvent(
     Guid TransactionId, 
     Guid PaymentId, 
-    Guid WalletId,
-    Guid UserId,
     decimal Amount, 
+    Guid UserId,
     string Currency, 
     DateTimeOffset ConfirmedAt) : IntegrationEvent;

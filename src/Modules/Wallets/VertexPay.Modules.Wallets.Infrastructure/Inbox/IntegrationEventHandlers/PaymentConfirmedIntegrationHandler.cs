@@ -5,7 +5,6 @@ using VertexPay.Common.Application.Data;
 using VertexPay.Common.Infrastructure.Inbox;
 using VertexPay.Common.Infrastructure.Serializer;
 using VertexPay.Common.Messages.Payments;
-using VertexPay.Modules.Wallets.Infrastructure.Inbox;
 
 namespace VertexPay.Modules.Wallets.Infrastructure.Inbox.IntegrationEventHandlers;
 
@@ -15,7 +14,6 @@ public sealed class PaymentConfirmedIntegrationHandler
 
     public PaymentConfirmedIntegrationHandler(IDbConnectionFactory dbConnectionFactory)
     {
-
         _dbConnectionFactory = dbConnectionFactory;
     }
 
@@ -31,7 +29,7 @@ public sealed class PaymentConfirmedIntegrationHandler
             OccurredAt = paymentEvent.OccurredAt,
         };
 
-        string sql = InboxSql.InserInboxMessage;
+        string sql = InboxSql.InsertInboxMessage;
 
         _ = await connection.ExecuteAsync(sql, inboxMessage);
 

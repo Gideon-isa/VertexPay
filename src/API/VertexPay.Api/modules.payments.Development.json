@@ -8,5 +8,12 @@
       "IntervalInSeconds": 15,
       "BatchSize": 20
     }
+  },
+
+  "Paystack": {
+    "BaseUrl": "https://api.paystack.co",
+    "SecretKey": "...",
+    "CallbackUrl": "https://vertexpay.com/payment/callback",
+    "WebhookSecret": "..."
   }
 }

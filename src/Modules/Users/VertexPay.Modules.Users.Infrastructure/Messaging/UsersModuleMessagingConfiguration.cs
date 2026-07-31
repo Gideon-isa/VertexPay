@@ -38,9 +38,6 @@ public sealed class UsersModuleMessagingConfiguration : IModuleMessagingConfigur
 
                 // THIS is the binding — connecting the exchange to each subscriber's queue
                 configure.BindQueue(MessagingTopology.Queues.UserRegistered_Wallets);
-
-
-
             });
 
         // What User LISTENS TO

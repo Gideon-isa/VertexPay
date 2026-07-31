@@ -16,7 +16,7 @@ internal static class InboxSql
         FOR UPDATE SKIP LOCKED
         """;
 
-    public const string InserInboxMessage =
+    public const string InsertInboxMessage =
             $"""
             INSERT INTO {Schemas.Wallet}.inbox_messages(id, type, content, occurred_at)
             VALUES (@Id, @Type, @Content::json, @OccurredAt)

@@ -3,5 +3,6 @@
 public interface IPaymentQuery
 {
     Task<bool> TransactionExistAsync(Guid transactionId, CancellationToken cancelToken);
+    
 
 }

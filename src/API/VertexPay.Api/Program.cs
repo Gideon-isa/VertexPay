@@ -4,11 +4,12 @@ using Serilog;
 using VertexPay.Api.Constants;
 using VertexPay.Api.Extensions;
 using VertexPay.Api.Middleware;
-using VertexPay.Common.Domain;
+using VertexPay.Common.Application;
 using VertexPay.Common.Infrastructure;
 using VertexPay.Common.Infrastructure.EventBus;
 using VertexPay.Common.Presentation.Endpoints;
 using VertexPay.Modules.Ledger.Infrastructure;
+using VertexPay.Modules.Payments.Infrastructure;
 using VertexPay.Modules.Users.Infrastructure;
 using VertexPay.Modules.Wallets.Infrastructure;
 using Wolverine;
@@ -53,6 +54,7 @@ builder.Services.AddApplication([
 builder.Services.AddUsersModule(builder.Configuration);
 builder.Services.AddWalletModule(builder.Configuration);
 builder.Services.AddLedgerModule(builder.Configuration);
+builder.Services.AddPaymentModule(builder.Configuration);
 
 
 builder.Configuration.AddModuleConfiguration([

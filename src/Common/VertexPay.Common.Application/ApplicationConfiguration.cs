@@ -2,7 +2,7 @@
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace VertexPay.Common.Domain;
+namespace VertexPay.Common.Application;
 
 public static class ApplicationConfiguration
 {

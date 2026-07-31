@@ -1,4 +1,14 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-
-
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\VertexPay.Common.Contracts\VertexPay.Common.Messages.csproj" />
+    <ProjectReference Include="..\..\..\Common\VertexPay.Common.Infrastructure\VertexPay.Common.Infrastructure.csproj" />
+    <ProjectReference Include="..\VertexPay.Modules.Payments.Application\VertexPay.Modules.Payments.Application.csproj" />
+    <ProjectReference Include="..\VertexPay.Modules.Payments.Presentation\VertexPay.Modules.Payments.Presentation.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Database\Migrations\" />
+    <Folder Include="Gateways\Stripe\" />
+    <Folder Include="Persistence\Queries\" />
+    <Folder Include="Persistence\Repositories\" />
+  </ItemGroup>
 </Project>
