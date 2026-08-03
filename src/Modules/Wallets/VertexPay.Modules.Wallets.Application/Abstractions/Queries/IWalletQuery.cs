@@ -14,5 +14,7 @@ public interface IWalletQuery
     /// </summary>
     Task<WalletResponse?> GetByUserIdAsync(Guid userId);
 
-    Task<IEnumerable<WalletResponse>> GetWalletsAsync(GetWalletsQuery query);
+    Task<IEnumerable<WalletResponse>> GetWalletsAsync();
+
+    Task<Guid> GetWalletIdAsync(Guid userId);
 }

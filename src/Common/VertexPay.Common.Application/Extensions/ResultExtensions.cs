@@ -106,4 +106,5 @@ public static class ResultExtensions
 
         return result;
     }
+
 }

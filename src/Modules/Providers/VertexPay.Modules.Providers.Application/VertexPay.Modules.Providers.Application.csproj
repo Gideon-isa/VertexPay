@@ -1,3 +1,15 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\VertexPay.Common.Application\VertexPay.Common.Application.csproj" />
+    <ProjectReference Include="..\VertexPay.Modules.Providers.Domain\VertexPay.Modules.Providers.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="ActivateProvider\" />
+    <Folder Include="CheckProviderVailability\" />
+    <Folder Include="EventHandlers\" />
+    <Folder Include="RecordProviderHealthStatus\" />
+    <Folder Include="UpdateProviderConfig\" />
+    <Folder Include="DeactivateProvider\" />
+    <Folder Include="CreateProvider\" />
+  </ItemGroup>
 </Project>

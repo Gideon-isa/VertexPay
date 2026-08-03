@@ -1,6 +1,7 @@
 ﻿using VertexPay.Common.Application.Extensions;
 using VertexPay.Common.Domain;
 using VertexPay.Common.Domain.ValueObjects;
+using VertexPay.Common.Messages.Payments;
 using VertexPay.Modules.Payments.Application.Abstractions;
 using VertexPay.Modules.Payments.Application.Abstractions.Queries;
 using VertexPay.Modules.Payments.Application.Models;
@@ -19,23 +20,28 @@ public sealed class InitiatePaymentHandler(
 
     public async Task<Result<InitiatePaymentResult>> Handle(InitiatePaymentCommand cmd, CancellationToken cancleToken)
     {
+        if (!Enum.TryParse<Currency>(cmd.Currency, true, out Currency currency))
+        {
+            return Result.Failure<InitiatePaymentResult>(PaymentErrors.InvalidCurrency(cmd.Currency));
+        }
+
+        if (!Enum.TryParse<PaymentProvider>(cmd.PaymentProvider, true, out PaymentProvider paymentProvider))
+        {
+            return Result.Failure<InitiatePaymentResult>(PaymentErrors.InvalidPaymentProvider(cmd.Currency));
+        }
+
         if (await paymentQuery.TransactionExistAsync(cmd.TransactionId, cancleToken))
         {
             return Result.Failure<InitiatePaymentResult>(PaymentErrors.AlreadyInitiated(cmd.TransactionId));
         }
-        Result<IPaymentGatewayClient> paymentClient = gatewayClientResolver.Resolve(cmd.PaymentProvider);
-        if (paymentClient.IsFailure)
-        {
-            return Result.Failure<InitiatePaymentResult>(paymentClient.Error);
-        }
 
-        Result<IPaymentGatewayClient> gatewayClient = gatewayClientResolver.Resolve(cmd.PaymentProvider);
+        Result<IPaymentGatewayClient> gatewayClient = gatewayClientResolver.Resolve(paymentProvider);
         if (gatewayClient.IsFailure)
         {
-            return Result.Failure<InitiatePaymentResult>(PaymentErrors.UnsupportedProvider(cmd.PaymentProvider));
+            return Result.Failure<InitiatePaymentResult>(PaymentErrors.UnsupportedProvider(paymentProvider));
         }
 
-        Result<InitiatePaymentResult> result = await Money.Create(cmd.Amount, cmd.Currency)
+        Result<InitiatePaymentResult> result = await Money.Create(cmd.Amount, currency)
             .BindAsync(async money =>
             {
                 Result<GatewaySessionResult> sessionResult = await gatewayClient.Value.InitializeSessionAsync(new(), cancleToken);

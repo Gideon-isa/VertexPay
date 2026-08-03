@@ -23,7 +23,14 @@ public sealed class WalletQuery(IDbConnectionFactory dbConnectionFactory) : IWal
         return await connection.QueryFirstOrDefaultAsync<WalletResponse>(sql, new { UserId = userId });
     }
 
-    public async Task<IEnumerable<WalletResponse>> GetWalletsAsync(GetWalletsQuery query)
+    public async Task<Guid> GetWalletIdAsync(Guid userId)
+    {
+        await using DbConnection connection = await dbConnectionFactory.OpenConnectionAsync();
+        string sql = WalletSql.GetWalletIdSql;
+        return await connection.QueryFirstOrDefaultAsync<Guid>(sql, new { UserId = userId });
+    }
+
+    public async Task<IEnumerable<WalletResponse>> GetWalletsAsync()
     {
         await using DbConnection connection = await dbConnectionFactory.OpenConnectionAsync();
         string sql = WalletSql.GetWalletsSql;

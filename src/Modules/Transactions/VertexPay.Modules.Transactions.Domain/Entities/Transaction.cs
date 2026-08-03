@@ -1,10 +1,9 @@
-﻿using System.Transactions;
-using VertexPay.Common.Domain;
+﻿using VertexPay.Common.Domain;
 using VertexPay.Common.Domain.ValueObjects;
 using VertexPay.Modules.Transactions.Domain.DomainEvents;
 using VertexPay.Modules.Transactions.Domain.Enum;
+using VertexPay.Modules.Transactions.Domain.Errors;
 using VertexPay.Modules.Transactions.Domain.ValueObjects;
-using static VertexPay.Modules.Transactions.Domain.DomainEvents.TransactionCreatedDomainEvent;
 using TransactionStatus = VertexPay.Modules.Transactions.Domain.Enum.TransactionStatus;
 
 namespace VertexPay.Modules.Transactions.Domain.Entities;
@@ -77,7 +76,7 @@ public sealed class Transaction : AggregateRoot<Guid>
 
         var transaction = new Transaction(Guid.NewGuid(), userId, type, amount, idempotencyKey, DateTime.UtcNow);
 
-        transaction.Raise(new TransactionCreatedDomainEvent(transaction.Id, type, userId, amount));
+        transaction.Raise(new TransactionCreatedDomainEvent(transaction.Id, type, userId, amount, transaction.CreatedAt));
 
         return transaction;
     }
@@ -94,6 +93,22 @@ public sealed class Transaction : AggregateRoot<Guid>
         }
 
         return Transition(TransactionStatus.Paid);
+    }
+
+    public Result MarkAsPaidRequiringFulfillment(Guid providerId, string recipientReference, string? additionalDetail, Guid walletId)
+    {
+        if (!RequiresFulfillment)
+        {
+            return Result.Failure(TransactionErrors.FulfilmentNotApplicable(Type));
+        }
+
+        Result result = MarkAsPaid();
+        if (result.IsFailure)
+        {
+            return result;
+        }
+        Raise(new TransactionRequiresFulfillmentDomainEvent(Id, providerId, Type, Amount, recipientReference, additionalDetail, IdempotencyKey, walletId));
+        return Result.Success();
     }
 
     /// <summary>

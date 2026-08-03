@@ -1,4 +1,5 @@
 ﻿using VertexPay.Common.Application.Exceptions;
+using VertexPay.Common.Application.ExecutionContext;
 using VertexPay.Common.Domain;
 using VertexPay.Common.Domain.Authorization;
 using VertexPay.Common.Domain.ValueObjects;
@@ -52,29 +53,13 @@ public sealed class CloseWalletHandler(IWalletRepository walletRepository, IMess
         return Result.Success<string>("account successfully closed");
     }
 
-    #region
-    private static Guid GetLoginUserId(VertexExecutionContext executionContext)
-    {
-        return executionContext switch
-        {
-            UserContext usContext => usContext.UserId,
-            AdminContext adminContext => adminContext.AdminId,
-            _ => Guid.Empty,
-        };
-    }
+    #region Private Methods
 
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Major Code Smell", "S125:Sections of code should not be commented out", Justification = "<Pending>")]
     private static Result ValidateUser(VertexExecutionContext executionContext, Wallet wallet)
     {
         bool isUser = executionContext is UserContext;
-        Guid userId = GetLoginUserId(executionContext);
-        //bool isValidGuid = Guid.TryParse(userId, out Guid userGuid);
-
-        //if (!isValidGuid)
-        //{
-        //    return Result.Failure(new DomainError("400", $"invalid id {userId}", ErrorType.Failure));
-        //}
-
+        Guid userId = UserExecutionContext.GetLoginUserId(executionContext);
         if (!(isUser && userId == wallet.UserId))
         {
             return Result.Failure(new DomainError("400", $"You are not authorized to close this account", ErrorType.Failure));

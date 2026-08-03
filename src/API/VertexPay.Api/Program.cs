@@ -10,6 +10,7 @@ using VertexPay.Common.Infrastructure.EventBus;
 using VertexPay.Common.Presentation.Endpoints;
 using VertexPay.Modules.Ledger.Infrastructure;
 using VertexPay.Modules.Payments.Infrastructure;
+using VertexPay.Modules.Transactions.Infrastructure;
 using VertexPay.Modules.Users.Infrastructure;
 using VertexPay.Modules.Wallets.Infrastructure;
 using Wolverine;
@@ -31,6 +32,7 @@ builder.Services.ConfigureHttpJsonOptions(option =>
 });
 
 builder.Services.AddOpenApiDocumentation(builder.Configuration);
+builder.Services.AddOpenApi();
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("SwaggerUi", policy =>
@@ -41,21 +43,6 @@ builder.Services.AddCors(options =>
 
 string databaseConnectionString = builder.Configuration.GetConnectionString("Database")!;
 string redisConnectionString = builder.Configuration.GetConnectionString("Cache")!;
-
-RabbitMqSettings rabbitMqSettings = builder
-    .Configuration
-    .GetSection(nameof(RabbitMqSettings))
-    .Get<RabbitMqSettings>()!;
-
-builder.Services.AddApplication([
-    VertexPay.Modules.Users.Application.UserApplicationAssemblyReference.ApplicationAssembly,
-    VertexPay.Modules.Ledger.Application.LedgerApplicationAssemblyReference.ApplicationAssembly]);
-
-builder.Services.AddUsersModule(builder.Configuration);
-builder.Services.AddWalletModule(builder.Configuration);
-builder.Services.AddLedgerModule(builder.Configuration);
-builder.Services.AddPaymentModule(builder.Configuration);
-
 
 builder.Configuration.AddModuleConfiguration([
     Settings.UserSettings, 
@@ -69,6 +56,24 @@ builder.Configuration.AddModuleConfiguration([
     Settings.ReconciliationSettings,
     Settings.RefundSettings,
     Settings.TransactionSettings]);
+
+RabbitMqSettings rabbitMqSettings = builder
+    .Configuration
+    .GetSection(nameof(RabbitMqSettings))
+    .Get<RabbitMqSettings>()!;
+
+builder.Services.AddApplication([
+    VertexPay.Modules.Users.Application.UserApplicationAssemblyReference.ApplicationAssembly,
+    VertexPay.Modules.Ledger.Application.LedgerApplicationAssemblyReference.ApplicationAssembly,
+    VertexPay.Modules.Payments.Application.PaymentApplicationAssemblyReference.ApplicationAssembly,
+    VertexPay.Modules.Transactions.Application.TransactionApplicationAssemblyReference.ApplicationAssembly]);
+
+builder.Services.AddUsersModule(builder.Configuration);
+builder.Services.AddWalletModule(builder.Configuration);
+builder.Services.AddLedgerModule(builder.Configuration);
+builder.Services.AddPaymentModule(builder.Configuration);
+builder.Services.AddTransactionModule(builder.Configuration);
+
 
 builder.Services.AddCommonInfrastructure(
     builder,

@@ -1,3 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\VertexPay.Common.Presentation\VertexPay.Common.Presentation.csproj" />
+    <ProjectReference Include="..\VertexPay.Modules.Transactions.Application\VertexPay.Modules.Transactions.Application.csproj" />
+  </ItemGroup>
 </Project>

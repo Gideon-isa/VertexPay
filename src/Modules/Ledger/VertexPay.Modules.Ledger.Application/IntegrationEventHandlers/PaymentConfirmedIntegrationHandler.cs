@@ -1,9 +1,9 @@
 ﻿using VertexPay.Common.Application.EventBus;
 using VertexPay.Common.Domain;
+using VertexPay.Common.Domain.Abstractions;
 using VertexPay.Common.Messages.Payments;
 using VertexPay.Common.Messages.Wallets;
 using VertexPay.Modules.Ledger.Application.PostWalletFunding;
-using VertexPay.Modules.Ledger.Domain.Abstractions;
 using Wolverine.Attributes;
 
 namespace VertexPay.Modules.Ledger.Application.IntegrationEventHandlers;

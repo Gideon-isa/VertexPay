@@ -44,12 +44,16 @@ public static class LedgerModule
             .UseSnakeCaseNamingConvention();
         });
 
-        services.Configure<OutboxOptions>(configuration.GetSection("Ledger:Outbox"));
         services.AddScoped<ICommissionPolicyRepository, CommissionPolicyRespository>();
         services.AddScoped<ILedgerRepository, LedgerRepository>();
         services.AddScoped<ILedgerQuery, LedgerQuery>();
-        services.ConfigureOptions<ConfigureProcessOutboxJob>();
+
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<LedgerDbContext>());
+
+        services.Configure<OutboxOptions>(configuration.GetSection("Ledger:Outbox"));
+        services.Configure<InboxOptions>(configuration.GetSection("Ledger:Inbox"));
+        services.ConfigureOptions<ConfigureProcessOutboxJob>();
+        services.ConfigureOptions<ConfigureProcessInboxJob>();
     }
 
     private static void AddDomainEventHandlers(this IServiceCollection services)

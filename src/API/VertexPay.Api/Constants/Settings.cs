@@ -12,5 +12,5 @@ internal static class Settings
     public const string ProviderSettings = "providers";
     public const string ReconciliationSettings = "reconciliation";
     public const string RefundSettings = "refunds";
-    public const string TransactionSettings = "transaction";
+    public const string TransactionSettings = "transactions";
 }

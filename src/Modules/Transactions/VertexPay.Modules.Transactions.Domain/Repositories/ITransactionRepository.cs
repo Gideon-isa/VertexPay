@@ -15,5 +15,5 @@ public interface ITransactionRepository
     /// </summary>
     Task<Transaction?> GetByIdempotencyKeyAsync(IdempotencyKey idempotencyKey, CancellationToken cancellationToken = default);
 
-    void Insert(Transaction transaction);
+    Task AddAsync(Transaction transactionc, CancellationToken cancellationToken);
 }

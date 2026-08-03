@@ -1,13 +1,9 @@
 ﻿using System.Reflection;
-using System.Text.Json;
-using System.Text.Json.Serialization;
 using Asp.Versioning;
-using Asp.Versioning.ApiExplorer;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using NJsonSchema.Generation;
 using NSwag.Generation.AspNetCore;
 using NSwag.Generation.Processors.Security;
-using RabbitMQ.Client;
 using VertexPay.Api.OpenApi.Options;
 using VertexPay.Api.OpenApi.Processors;
 

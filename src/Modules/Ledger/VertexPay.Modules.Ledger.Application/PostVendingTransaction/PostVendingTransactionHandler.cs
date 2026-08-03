@@ -1,5 +1,6 @@
 ﻿using VertexPay.Common.Domain;
 using VertexPay.Common.Domain.ValueObjects;
+using VertexPay.Common.Messages.Ledger;
 using VertexPay.Modules.Ledger.Domain.Entities;
 using VertexPay.Modules.Ledger.Domain.Enums;
 using VertexPay.Modules.Ledger.Domain.Errors;

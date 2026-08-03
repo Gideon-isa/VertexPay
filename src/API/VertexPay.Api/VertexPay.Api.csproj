@@ -8,6 +8,7 @@
     <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
     <DockerfileContext>..\..\..</DockerfileContext>
     <DockerComposeProjectPath>..\..\..\docker-compose.dcproj</DockerComposeProjectPath>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
   </PropertyGroup>
 
   <ItemGroup>
@@ -30,6 +31,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Modules\Ledger\VertexPay.Modules.Ledger.Infrastructure\VertexPay.Modules.Ledger.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Modules\Payments\VertexPay.Modules.Payments.Infrastructure\VertexPay.Modules.Payments.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Transactions\VertexPay.Modules.Transactions.Infrastructure\VertexPay.Modules.Transactions.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Modules\Users\VertexPay.Modules.Users.Infrastructure\VertexPay.Modules.Users.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Modules\Wallets\VertexPay.Modules.Wallets.Infrastructure\VertexPay.Modules.Wallets.Infrastructure.csproj" />
   </ItemGroup>

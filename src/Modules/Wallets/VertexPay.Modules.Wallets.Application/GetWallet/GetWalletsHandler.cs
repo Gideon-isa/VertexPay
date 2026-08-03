@@ -13,7 +13,7 @@ public sealed class GetWalletsHandler(IWalletQuery walletQuery)
         {
             return Result.Failure<List<WalletResponse>>(new DomainError("401", "Not Authorized", ErrorType.Failure));
         }
-        IEnumerable<WalletResponse> wallets = await walletQuery.GetWalletsAsync(query);
+        IEnumerable<WalletResponse> wallets = await walletQuery.GetWalletsAsync();
         return wallets.ToList();
     }
 }
