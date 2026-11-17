@@ -1,7 +1,7 @@
 ﻿using System.Collections.Concurrent;
 using System.Reflection;
 using Microsoft.Extensions.DependencyInjection;
-using VertexPay.Common.Domain.EventBus;
+using VertexPay.Common.Application.EventBus;
 
 namespace VertexPay.Common.Infrastructure.Inbox;
 

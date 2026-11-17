@@ -1,7 +1,7 @@
 ﻿using System.Reflection;
 using Wolverine;
 
-namespace VertexPay.Common.Domain.Messaging;
+namespace VertexPay.Common.Application.Messaging;
 
 public interface IModuleMessagingConfiguration
 {

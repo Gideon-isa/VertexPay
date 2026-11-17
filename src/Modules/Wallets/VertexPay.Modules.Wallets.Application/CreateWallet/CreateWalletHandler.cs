@@ -1,6 +1,6 @@
-﻿using VertexPay.Common.Application.Exceptions;
+﻿using VertexPay.Common.Application.EventBus;
+using VertexPay.Common.Application.Exceptions;
 using VertexPay.Common.Domain;
-using VertexPay.Common.Domain.EventBus;
 using VertexPay.Common.Messages.Users;
 using VertexPay.Modules.Wallets.Application.Abstractions.Data;
 using VertexPay.Modules.Wallets.Application.Abstractions.Queries;

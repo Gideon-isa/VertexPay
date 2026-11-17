@@ -1,8 +1,8 @@
 ﻿using VertexPay.Common.Domain;
 
-namespace VertexPay.Modules.Users.Domain.User.ValueObjects;
+namespace VertexPay.Modules.Users.Domain.Users.ValueObjects;
 
-public sealed class FullName
+public sealed record FullName
 {
     public string FirstName { get; }
     public string MiddleName { get; }

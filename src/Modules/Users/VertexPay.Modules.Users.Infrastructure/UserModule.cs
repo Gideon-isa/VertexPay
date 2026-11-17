@@ -7,7 +7,6 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 using VertexPay.Common.Application.Authorization;
 using VertexPay.Common.Application.Messaging;
-using VertexPay.Common.Domain.Messaging;
 using VertexPay.Common.Infrastructure.Outbox;
 using VertexPay.Common.Presentation.Endpoints;
 using VertexPay.Modules.Users.Application;

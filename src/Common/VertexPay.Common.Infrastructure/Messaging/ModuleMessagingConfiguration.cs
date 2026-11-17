@@ -1,6 +1,6 @@
 ﻿using ImTools;
 using Microsoft.Extensions.DependencyInjection;
-using VertexPay.Common.Domain.Messaging;
+using VertexPay.Common.Application.Messaging;
 using Wolverine;
 
 namespace VertexPay.Common.Infrastructure.Messaging;

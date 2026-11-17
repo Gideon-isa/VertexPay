@@ -2,7 +2,7 @@
 
 namespace VertexPay.Modules.Users.Domain.Users.ValueObjects;
 
-public sealed class EmailAddress
+public sealed record EmailAddress
 {
     public string Value { get; }
 

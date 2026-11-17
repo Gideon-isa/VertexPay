@@ -1,5 +1,5 @@
 ﻿using System.Reflection;
-using VertexPay.Common.Domain.Messaging;
+using VertexPay.Common.Application.Messaging;
 using VertexPay.Common.Messages.Topology;
 using VertexPay.Common.Messages.Users;
 using VertexPay.Modules.Users.Application;

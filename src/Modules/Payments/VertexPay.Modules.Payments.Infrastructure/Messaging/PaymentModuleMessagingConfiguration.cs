@@ -1,5 +1,5 @@
 ﻿using System.Reflection;
-using VertexPay.Common.Domain.Messaging;
+using VertexPay.Common.Application.Messaging;
 using VertexPay.Modules.Payments.Application;
 using VertexPay.Modules.Payments.Presentation;
 using Wolverine;

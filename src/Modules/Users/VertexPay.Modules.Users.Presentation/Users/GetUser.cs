@@ -8,7 +8,6 @@ using VertexPay.Common.Presentation.ApiResult;
 using VertexPay.Common.Presentation.Endpoints;
 using VertexPay.Modules.Users.Application.Users.GetUser;
 using Wolverine;
-using static VertexPay.Modules.Users.Presentation.Users.RegisterUser;
 
 namespace VertexPay.Modules.Users.Presentation.Users;
 

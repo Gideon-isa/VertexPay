@@ -1,6 +1,6 @@
 ﻿using VertexPay.Common.Domain;
 
-namespace VertexPay.Modules.Users.Domain.User.ValueObjects;
+namespace VertexPay.Modules.Users.Domain.Users.ValueObjects;
 
 public sealed class Address
 {

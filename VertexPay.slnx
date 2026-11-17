@@ -6,89 +6,89 @@
   </Folder>
   <Folder Name="/src/" />
   <Folder Name="/src/API/">
-    <Project Path="src/API/VertexPay.Api/VertexPay.Api.csproj" Id="44ab81fd-9cd5-486a-ad1b-c6f2a084c5d2" />
+    <Project Path="../../../source/repos/VertexPay/src/API/VertexPay.Api/VertexPay.Api.csproj" Id="44ab81fd-9cd5-486a-ad1b-c6f2a084c5d2" />
   </Folder>
   <Folder Name="/src/Common/">
-    <Project Path="src/Common/VertexPay.Common.Application/VertexPay.Common.Application.csproj" Id="8cc38ce2-3b15-420e-a229-fa89d9bb2a4e" />
-    <Project Path="src/Common/VertexPay.Common.Contracts/VertexPay.Common.Messages.csproj" Id="d1e21773-2bb1-402a-8f46-e66f8ba84143" />
-    <Project Path="src/Common/VertexPay.Common.Infrastructure/VertexPay.Common.Infrastructure.csproj" Id="28100358-a351-446f-96a7-8bb332dbf6b3" />
-    <Project Path="src/Common/VertexPay.Common.Presentation/VertexPay.Common.Presentation.csproj" Id="841e4405-5c28-4b70-a98a-f550fa83c61f" />
-    <Project Path="src/Common/VertextPay.Common.Domain/VertexPay.Common.Domain.csproj" Id="c4ecf847-aae1-40b8-a2e6-29264b631c33" />
+    <Project Path="../../../source/repos/VertexPay/src/Common/VertexPay.Common.Application/VertexPay.Common.Application.csproj" Id="8cc38ce2-3b15-420e-a229-fa89d9bb2a4e" />
+    <Project Path="../../../source/repos/VertexPay/src/Common/VertexPay.Common.Contracts/VertexPay.Common.Messages.csproj" Id="d1e21773-2bb1-402a-8f46-e66f8ba84143" />
+    <Project Path="../../../source/repos/VertexPay/src/Common/VertexPay.Common.Infrastructure/VertexPay.Common.Infrastructure.csproj" Id="28100358-a351-446f-96a7-8bb332dbf6b3" />
+    <Project Path="../../../source/repos/VertexPay/src/Common/VertexPay.Common.Presentation/VertexPay.Common.Presentation.csproj" Id="841e4405-5c28-4b70-a98a-f550fa83c61f" />
+    <Project Path="../../../source/repos/VertexPay/src/Common/VertextPay.Common.Domain/VertexPay.Common.Domain.csproj" Id="c4ecf847-aae1-40b8-a2e6-29264b631c33" />
   </Folder>
   <Folder Name="/src/Modules/" />
   <Folder Name="/src/Modules/Admin/">
-    <Project Path="src/Modules/Admin/VertexPay.Modules.Admin.Application/VertexPay.Modules.Admin.Application.csproj" Id="f3f88f6d-1476-40e8-9b35-04d02a05265f" />
-    <Project Path="src/Modules/Admin/VertexPay.Modules.Admin.Domain/VertexPay.Modules.Admin.Domain.csproj" Id="d47da770-7e97-4613-b4aa-10e388019d3d" />
-    <Project Path="src/Modules/Admin/VertexPay.Modules.Admin.Infrastructure/VertexPay.Modules.Admin.Infrastructure.csproj" Id="36d0d938-b668-4851-8469-b2b7c3e3a82d" />
-    <Project Path="src/Modules/Admin/VertexPay.Modules.Admin.Presentation/VertexPay.Modules.Admin.Presentation.csproj" Id="ec453e28-b8be-44a0-b044-9c2651f8eabf" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Admin/VertexPay.Modules.Admin.Application/VertexPay.Modules.Admin.Application.csproj" Id="f3f88f6d-1476-40e8-9b35-04d02a05265f" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Admin/VertexPay.Modules.Admin.Domain/VertexPay.Modules.Admin.Domain.csproj" Id="d47da770-7e97-4613-b4aa-10e388019d3d" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Admin/VertexPay.Modules.Admin.Infrastructure/VertexPay.Modules.Admin.Infrastructure.csproj" Id="36d0d938-b668-4851-8469-b2b7c3e3a82d" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Admin/VertexPay.Modules.Admin.Presentation/VertexPay.Modules.Admin.Presentation.csproj" Id="ec453e28-b8be-44a0-b044-9c2651f8eabf" />
   </Folder>
   <Folder Name="/src/Modules/KYC/">
-    <Project Path="src/Modules/KYC/VertexPay.Modules.KYC.Application/VertexPay.Modules.KYC.Application.csproj" Id="be741bea-2e45-4b61-b786-04b180d903ab" />
-    <Project Path="src/Modules/KYC/VertexPay.Modules.KYC.Domain/VertexPay.Modules.KYC.Domain.csproj" Id="6116047a-07be-47b1-bf65-fd9439ea53a8" />
-    <Project Path="src/Modules/KYC/VertexPay.Modules.KYC.Infrastructure/VertexPay.Modules.KYC.Infrastructure.csproj" Id="dc2362ad-b0ea-4c80-9610-63bf9503189e" />
-    <Project Path="src/Modules/KYC/VertexPay.Modules.KYC.Presentation/VertexPay.Modules.KYC.Presentation.csproj" Id="6f592e43-8c71-4ced-8a52-d71a39cb0590" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/KYC/VertexPay.Modules.KYC.Application/VertexPay.Modules.KYC.Application.csproj" Id="be741bea-2e45-4b61-b786-04b180d903ab" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/KYC/VertexPay.Modules.KYC.Domain/VertexPay.Modules.KYC.Domain.csproj" Id="6116047a-07be-47b1-bf65-fd9439ea53a8" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/KYC/VertexPay.Modules.KYC.Infrastructure/VertexPay.Modules.KYC.Infrastructure.csproj" Id="dc2362ad-b0ea-4c80-9610-63bf9503189e" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/KYC/VertexPay.Modules.KYC.Presentation/VertexPay.Modules.KYC.Presentation.csproj" Id="6f592e43-8c71-4ced-8a52-d71a39cb0590" />
   </Folder>
   <Folder Name="/src/Modules/Ledger/">
-    <Project Path="src/Modules/Ledger/VertexPay.Modules.Ledger.Application/VertexPay.Modules.Ledger.Application.csproj" Id="74c1345a-5010-4fb6-872f-ef97806fa83c" />
-    <Project Path="src/Modules/Ledger/VertexPay.Modules.Ledger.Domain/VertexPay.Modules.Ledger.Domain.csproj" Id="805f0f31-41e2-4330-8d0f-c91f2d81082c" />
-    <Project Path="src/Modules/Ledger/VertexPay.Modules.Ledger.Infrastructure/VertexPay.Modules.Ledger.Infrastructure.csproj" Id="7701db87-dbfe-407d-903d-b06c4f917170" />
-    <Project Path="src/Modules/Ledger/VertexPay.Modules.Ledger.Presentation/VertexPay.Modules.Ledger.Presentation.csproj" Id="83fd53d4-c0e0-46a6-bbd0-934b37d3f797" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Ledger/VertexPay.Modules.Ledger.Application/VertexPay.Modules.Ledger.Application.csproj" Id="74c1345a-5010-4fb6-872f-ef97806fa83c" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Ledger/VertexPay.Modules.Ledger.Domain/VertexPay.Modules.Ledger.Domain.csproj" Id="805f0f31-41e2-4330-8d0f-c91f2d81082c" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Ledger/VertexPay.Modules.Ledger.Infrastructure/VertexPay.Modules.Ledger.Infrastructure.csproj" Id="7701db87-dbfe-407d-903d-b06c4f917170" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Ledger/VertexPay.Modules.Ledger.Presentation/VertexPay.Modules.Ledger.Presentation.csproj" Id="83fd53d4-c0e0-46a6-bbd0-934b37d3f797" />
   </Folder>
   <Folder Name="/src/Modules/Notifications/">
-    <Project Path="src/Modules/Notifications/VertexPay.Modules.Notifications.Application/VertexPay.Modules.Notifications.Application.csproj" Id="4992708d-350e-4d2e-8f00-13bc93a8736a" />
-    <Project Path="src/Modules/Notifications/VertexPay.Modules.Notifications.Domain/VertexPay.Modules.Notifications.Domain.csproj" Id="b54596c9-c70e-44b7-9f80-c0074587d8e1" />
-    <Project Path="src/Modules/Notifications/VertexPay.Modules.Notifications.Infrastructure/VertexPay.Modules.Notifications.Infrastructure.csproj" Id="bf6f4541-b27a-4aca-8d05-f86be2570c9b" />
-    <Project Path="src/Modules/Notifications/VertexPay.Modules.Notifications.Presentation/VertexPay.Modules.Notifications.Presentation.csproj" Id="3a0c84cd-3dfe-413c-a179-5e0bd1b946a2" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Notifications/VertexPay.Modules.Notifications.Application/VertexPay.Modules.Notifications.Application.csproj" Id="4992708d-350e-4d2e-8f00-13bc93a8736a" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Notifications/VertexPay.Modules.Notifications.Domain/VertexPay.Modules.Notifications.Domain.csproj" Id="b54596c9-c70e-44b7-9f80-c0074587d8e1" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Notifications/VertexPay.Modules.Notifications.Infrastructure/VertexPay.Modules.Notifications.Infrastructure.csproj" Id="bf6f4541-b27a-4aca-8d05-f86be2570c9b" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Notifications/VertexPay.Modules.Notifications.Presentation/VertexPay.Modules.Notifications.Presentation.csproj" Id="3a0c84cd-3dfe-413c-a179-5e0bd1b946a2" />
   </Folder>
   <Folder Name="/src/Modules/Payments/">
-    <Project Path="src/Modules/Payments/VertexPay.Modules.Payments.Application/VertexPay.Modules.Payments.Application.csproj" Id="6549999e-b9f4-4503-a60c-f5da97479271" />
-    <Project Path="src/Modules/Payments/VertexPay.Modules.Payments.Domain/VertexPay.Modules.Payments.Domain.csproj" Id="590f02bd-dfdc-4196-85dc-28196583629d" />
-    <Project Path="src/Modules/Payments/VertexPay.Modules.Payments.Infrastructure/VertexPay.Modules.Payments.Infrastructure.csproj" Id="34818cae-cd34-4949-acaa-ac9ccb1caad2" />
-    <Project Path="src/Modules/Payments/VertexPay.Modules.Payments.Presentation/VertexPay.Modules.Payments.Presentation.csproj" Id="f6b02c8c-3a6d-4a5c-a981-37af2b61ac21" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Payments/VertexPay.Modules.Payments.Application/VertexPay.Modules.Payments.Application.csproj" Id="6549999e-b9f4-4503-a60c-f5da97479271" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Payments/VertexPay.Modules.Payments.Domain/VertexPay.Modules.Payments.Domain.csproj" Id="590f02bd-dfdc-4196-85dc-28196583629d" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Payments/VertexPay.Modules.Payments.Infrastructure/VertexPay.Modules.Payments.Infrastructure.csproj" Id="34818cae-cd34-4949-acaa-ac9ccb1caad2" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Payments/VertexPay.Modules.Payments.Presentation/VertexPay.Modules.Payments.Presentation.csproj" Id="f6b02c8c-3a6d-4a5c-a981-37af2b61ac21" />
   </Folder>
   <Folder Name="/src/Modules/Providers/">
-    <Project Path="src/Modules/Providers/VertexPay.Modules.Providers.Application/VertexPay.Modules.Providers.Application.csproj" Id="f4981cd0-d27b-40a2-b6ff-1cfa7b6e9209" />
-    <Project Path="src/Modules/Providers/VertexPay.Modules.Providers.Domain/VertexPay.Modules.Providers.Domain.csproj" Id="be04256e-7ec7-4d7c-97e1-cb66cfdea71a" />
-    <Project Path="src/Modules/Providers/VertexPay.Modules.Providers.Infrastructure/VertexPay.Modules.Providers.Infrastructure.csproj" Id="df452014-96eb-45d6-85e9-03aad9d836f3" />
-    <Project Path="src/Modules/Providers/VertexPay.Modules.Providers.Presentation/VertexPay.Modules.Providers.Presentation.csproj" Id="23005004-41c6-4434-812d-0b3e78ca1e1e" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Providers/VertexPay.Modules.Providers.Application/VertexPay.Modules.Providers.Application.csproj" Id="f4981cd0-d27b-40a2-b6ff-1cfa7b6e9209" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Providers/VertexPay.Modules.Providers.Domain/VertexPay.Modules.Providers.Domain.csproj" Id="be04256e-7ec7-4d7c-97e1-cb66cfdea71a" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Providers/VertexPay.Modules.Providers.Infrastructure/VertexPay.Modules.Providers.Infrastructure.csproj" Id="df452014-96eb-45d6-85e9-03aad9d836f3" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Providers/VertexPay.Modules.Providers.Presentation/VertexPay.Modules.Providers.Presentation.csproj" Id="23005004-41c6-4434-812d-0b3e78ca1e1e" />
   </Folder>
   <Folder Name="/src/Modules/Reconciliation/">
-    <Project Path="src/Modules/Reconciliation/VertexPay.Modules.Reconciliation.Application/VertexPay.Modules.Reconciliation.Application.csproj" Id="79b42ae8-f261-4c37-8232-5d790de45252" />
-    <Project Path="src/Modules/Reconciliation/VertexPay.Modules.Reconciliation.Domain/VertexPay.Modules.Reconciliation.Domain.csproj" Id="0d55a3d4-082b-4bad-ae6a-b5c1d153476e" />
-    <Project Path="src/Modules/Reconciliation/VertexPay.Modules.Reconciliation.Infrastructure/VertexPay.Modules.Reconciliation.Infrastructure.csproj" Id="c2db653f-0853-422b-82bc-6ac1c50c218d" />
-    <Project Path="src/Modules/Reconciliation/VertexPay.Modules.Reconciliation.Presentation/VertexPay.Modules.Reconciliation.Presentation.csproj" Id="dfe431c6-1d7b-49e0-bcaa-3d2954e2acd1" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Reconciliation/VertexPay.Modules.Reconciliation.Application/VertexPay.Modules.Reconciliation.Application.csproj" Id="79b42ae8-f261-4c37-8232-5d790de45252" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Reconciliation/VertexPay.Modules.Reconciliation.Domain/VertexPay.Modules.Reconciliation.Domain.csproj" Id="0d55a3d4-082b-4bad-ae6a-b5c1d153476e" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Reconciliation/VertexPay.Modules.Reconciliation.Infrastructure/VertexPay.Modules.Reconciliation.Infrastructure.csproj" Id="c2db653f-0853-422b-82bc-6ac1c50c218d" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Reconciliation/VertexPay.Modules.Reconciliation.Presentation/VertexPay.Modules.Reconciliation.Presentation.csproj" Id="dfe431c6-1d7b-49e0-bcaa-3d2954e2acd1" />
   </Folder>
   <Folder Name="/src/Modules/Refunds/">
-    <Project Path="src/Modules/Refunds/VertexPay.Modules.Refunds.Application/VertexPay.Modules.Refunds.Application.csproj" Id="ca17f4e5-9a1a-467a-b6cb-1525b9502449" />
-    <Project Path="src/Modules/Refunds/VertexPay.Modules.Refunds.Domain/VertexPay.Modules.Refunds.Domain.csproj" Id="83e77691-fc88-435c-a5d2-60e6adb5c304" />
-    <Project Path="src/Modules/Refunds/VertexPay.Modules.Refunds.Infrastructure/VertexPay.Modules.Refunds.Infrastructure.csproj" Id="fa3fc6be-ced7-4ffd-8957-f8e2a7f2a32d" />
-    <Project Path="src/Modules/Refunds/VertexPay.Modules.Refunds.Presentation/VertexPay.Modules.Refunds.Presentation.csproj" Id="db5d35a9-5f31-4bb4-8aa2-f1f230970b7f" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Refunds/VertexPay.Modules.Refunds.Application/VertexPay.Modules.Refunds.Application.csproj" Id="ca17f4e5-9a1a-467a-b6cb-1525b9502449" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Refunds/VertexPay.Modules.Refunds.Domain/VertexPay.Modules.Refunds.Domain.csproj" Id="83e77691-fc88-435c-a5d2-60e6adb5c304" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Refunds/VertexPay.Modules.Refunds.Infrastructure/VertexPay.Modules.Refunds.Infrastructure.csproj" Id="fa3fc6be-ced7-4ffd-8957-f8e2a7f2a32d" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Refunds/VertexPay.Modules.Refunds.Presentation/VertexPay.Modules.Refunds.Presentation.csproj" Id="db5d35a9-5f31-4bb4-8aa2-f1f230970b7f" />
   </Folder>
   <Folder Name="/src/Modules/Transactions/">
-    <Project Path="src/Modules/Transactions/VertexPay.Modules.Transactions.Application/VertexPay.Modules.Transactions.Application.csproj" Id="9a9805c7-773d-4119-b3df-4374ae132e4f" />
-    <Project Path="src/Modules/Transactions/VertexPay.Modules.Transactions.Domain/VertexPay.Modules.Transactions.Domain.csproj" Id="6fc98a5e-48bb-4869-be3c-711fad368736" />
-    <Project Path="src/Modules/Transactions/VertexPay.Modules.Transactions.Infrastructure/VertexPay.Modules.Transactions.Infrastructure.csproj" Id="5512b134-8283-4e63-a486-f13af2d99e69" />
-    <Project Path="src/Modules/Transactions/VertexPay.Modules.Transactions.Presentation/VertexPay.Modules.Transactions.Presentation.csproj" Id="654075d9-03b1-4123-8096-b1c0681abe48" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Transactions/VertexPay.Modules.Transactions.Application/VertexPay.Modules.Transactions.Application.csproj" Id="9a9805c7-773d-4119-b3df-4374ae132e4f" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Transactions/VertexPay.Modules.Transactions.Domain/VertexPay.Modules.Transactions.Domain.csproj" Id="6fc98a5e-48bb-4869-be3c-711fad368736" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Transactions/VertexPay.Modules.Transactions.Infrastructure/VertexPay.Modules.Transactions.Infrastructure.csproj" Id="5512b134-8283-4e63-a486-f13af2d99e69" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Transactions/VertexPay.Modules.Transactions.Presentation/VertexPay.Modules.Transactions.Presentation.csproj" Id="654075d9-03b1-4123-8096-b1c0681abe48" />
   </Folder>
   <Folder Name="/src/Modules/Users/">
-    <Project Path="src/Modules/Users/VertexPay.Modules.Users.Application/VertexPay.Modules.Users.Application.csproj" Id="de76b019-7810-4716-9702-1edaa468f75d" />
-    <Project Path="src/Modules/Users/VertexPay.Modules.Users.Domain/VertexPay.Modules.Users.Domain.csproj" Id="84a95682-81ab-43d2-a874-31a1fd9cd24b" />
-    <Project Path="src/Modules/Users/VertexPay.Modules.Users.Infrastructure/VertexPay.Modules.Users.Infrastructure.csproj" Id="97b01e7c-6e51-40b4-b334-c31b2bba0c2f" />
-    <Project Path="src/Modules/Users/VertexPay.Modules.Users.Presentation/VertexPay.Modules.Users.Presentation.csproj" Id="cdc87637-9f1f-4ef3-ae82-fcea19fb3be5" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Users/VertexPay.Modules.Users.Application/VertexPay.Modules.Users.Application.csproj" Id="de76b019-7810-4716-9702-1edaa468f75d" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Users/VertexPay.Modules.Users.Domain/VertexPay.Modules.Users.Domain.csproj" Id="84a95682-81ab-43d2-a874-31a1fd9cd24b" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Users/VertexPay.Modules.Users.Infrastructure/VertexPay.Modules.Users.Infrastructure.csproj" Id="97b01e7c-6e51-40b4-b334-c31b2bba0c2f" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Users/VertexPay.Modules.Users.Presentation/VertexPay.Modules.Users.Presentation.csproj" Id="cdc87637-9f1f-4ef3-ae82-fcea19fb3be5" />
   </Folder>
   <Folder Name="/src/Modules/UtilityVending/">
-    <Project Path="src/Modules/UtilityVending/VertexPay.Modules.UtilityVending.Application/VertexPay.Modules.UtilityVending.Application.csproj" Id="78d1adde-9de9-4d0a-a460-4045bafbd1fc" />
-    <Project Path="src/Modules/UtilityVending/VertexPay.Modules.UtilityVending.Domain/VertexPay.Modules.UtilityVending.Domain.csproj" Id="86c3fff5-402c-424a-a1b9-7b95f6b5dd9a" />
-    <Project Path="src/Modules/UtilityVending/VertexPay.Modules.UtilityVending.Infrastructure/VertexPay.Modules.UtilityVending.Infrastructure.csproj" Id="51b27991-88aa-46f4-a192-9e5d344238c8" />
-    <Project Path="src/Modules/UtilityVending/VertexPay.Modules.UtilityVending.Presentation/VertexPay.Modules.UtilityVending.Presentation.csproj" Id="f0b7d447-dc81-4b1d-8491-3b8112e83536" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/UtilityVending/VertexPay.Modules.UtilityVending.Application/VertexPay.Modules.UtilityVending.Application.csproj" Id="78d1adde-9de9-4d0a-a460-4045bafbd1fc" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/UtilityVending/VertexPay.Modules.UtilityVending.Domain/VertexPay.Modules.UtilityVending.Domain.csproj" Id="86c3fff5-402c-424a-a1b9-7b95f6b5dd9a" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/UtilityVending/VertexPay.Modules.UtilityVending.Infrastructure/VertexPay.Modules.UtilityVending.Infrastructure.csproj" Id="51b27991-88aa-46f4-a192-9e5d344238c8" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/UtilityVending/VertexPay.Modules.UtilityVending.Presentation/VertexPay.Modules.UtilityVending.Presentation.csproj" Id="f0b7d447-dc81-4b1d-8491-3b8112e83536" />
   </Folder>
   <Folder Name="/src/Modules/Wallets/">
-    <Project Path="src/Modules/Wallets/VertexPay.Modules.Wallets.Application/VertexPay.Modules.Wallets.Application.csproj" Id="5b72e80e-d82f-473e-b3ec-8eed9071764f" />
-    <Project Path="src/Modules/Wallets/VertexPay.Modules.Wallets.Domain/VertexPay.Modules.Wallets.Domain.csproj" Id="5cc25bb1-0bb9-4e61-afa6-36b3c07f1f39" />
-    <Project Path="src/Modules/Wallets/VertexPay.Modules.Wallets.Infrastructure/VertexPay.Modules.Wallets.Infrastructure.csproj" Id="a775a6ab-60a6-472a-a445-c76809be68b8" />
-    <Project Path="src/Modules/Wallets/VertexPay.Modules.Wallets.Presentation/VertexPay.Modules.Wallets.Presentation.csproj" Id="6a4a26e4-f43b-480a-a3f1-79f7c7809e7a" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Wallets/VertexPay.Modules.Wallets.Application/VertexPay.Modules.Wallets.Application.csproj" Id="5b72e80e-d82f-473e-b3ec-8eed9071764f" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Wallets/VertexPay.Modules.Wallets.Domain/VertexPay.Modules.Wallets.Domain.csproj" Id="5cc25bb1-0bb9-4e61-afa6-36b3c07f1f39" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Wallets/VertexPay.Modules.Wallets.Infrastructure/VertexPay.Modules.Wallets.Infrastructure.csproj" Id="a775a6ab-60a6-472a-a445-c76809be68b8" />
+    <Project Path="../../../source/repos/VertexPay/src/Modules/Wallets/VertexPay.Modules.Wallets.Presentation/VertexPay.Modules.Wallets.Presentation.csproj" Id="6a4a26e4-f43b-480a-a3f1-79f7c7809e7a" />
   </Folder>
-  <Project Path="docker-compose.dcproj">
+  <Project Path="../../../source/repos/VertexPay/docker-compose.dcproj">
     <Build />
   </Project>
 </Solution>

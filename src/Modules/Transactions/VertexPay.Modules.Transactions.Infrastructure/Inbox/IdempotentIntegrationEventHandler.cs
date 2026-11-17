@@ -1,6 +1,7 @@
 ﻿using System.Data.Common;
 using Dapper;
 using VertexPay.Common.Application.Data;
+using VertexPay.Common.Application.EventBus;
 using VertexPay.Common.Domain.EventBus;
 using VertexPay.Common.Infrastructure.Inbox;
 

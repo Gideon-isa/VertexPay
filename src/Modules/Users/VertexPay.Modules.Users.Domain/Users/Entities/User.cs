@@ -1,7 +1,6 @@
 ﻿using VertexPay.Common.Domain;
 using VertexPay.Common.Domain.Authorization;
 using VertexPay.Modules.Users.Domain.User.Enum;
-using VertexPay.Modules.Users.Domain.User.ValueObjects;
 using VertexPay.Modules.Users.Domain.Users.DomainEvents;
 using VertexPay.Modules.Users.Domain.Users.ValueObjects;
 

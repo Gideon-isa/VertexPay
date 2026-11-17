@@ -8,6 +8,7 @@ using Newtonsoft.Json;
 using Quartz;
 using VertexPay.Common.Application.Clock;
 using VertexPay.Common.Application.Data;
+using VertexPay.Common.Application.EventBus;
 using VertexPay.Common.Domain.EventBus;
 using VertexPay.Common.Infrastructure.Inbox;
 using VertexPay.Common.Infrastructure.Serializer;

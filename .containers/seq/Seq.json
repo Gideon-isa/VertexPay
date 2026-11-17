@@ -19,6 +19,7 @@
       "https://localhost:45341"
     ],
     "redirectHttpToHttps": false,
+    "enableHsts": false,
     "minRequestBodyDataRateBytesPerSecond": 240.0,
     "minRequestBodyDataRateGracePeriodMilliseconds": 5000,
     "globalRateLimit": null,
@@ -102,9 +103,11 @@
     "secretKey": "xcAWxsr+pdL2P36ZAD2+7EvNkWxn7jXW4xW456mvXpI=",
     "flare": {
       "concurrentQueryLimit": null,
-      "queryThreadPoolSize": null
+      "queryThreadPoolSize": null,
+      "queryThreadMaxWorkingSetBytes": null
     },
     "disableFreeDiskSpaceChecking": false,
-    "maximumFutureTimestampDriftSeconds": 3420
+    "maximumFutureTimestampDriftSeconds": 3420,
+    "metricsIngestionWindowSeconds": null
   }
 }
